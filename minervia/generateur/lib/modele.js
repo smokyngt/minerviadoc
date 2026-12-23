@@ -70,34 +70,9 @@ module.exports = function modele(lignes) {
     return { ht, tva, mt, ttc: cent(ht + mt) };
   }
 
-  // ---- Comptes bancaires ----
-  const COMPTES = { '01': { nom: 'Compte courant fournisseurs', solde: 214380.55 }, '02': { nom: 'Compte encaissements clients', solde: 96512.18 }, '03': { nom: 'Compte charges et salaires', solde: 58240.9 } };
-  let ops = null;
-  function operations() {
-    if (ops) return ops; const o = { '01': [], '02': [], '03': [] };
-    const add = (c, d, lib, det, m, ref) => { if (d.getUTCFullYear() === 2026) o[c].push({ d, lib, det, m: cent(m), ref }); };
-    for (const num of Object.keys(moisDe)) { const c = chaine(num);
-      if (c.achat) add('01', c.d.paie, `VIR SEPA EMIS ${c.tiers.court.toUpperCase()}`, `REF ${c.no.facture} ${c.no.vir}`, -c.regle, num);
-      else add('02', c.d.paie, `VIR SEPA RECU ${c.tiers.nom.toUpperCase()}`, `MOTIF ${c.no.facture}`, c.regle, num); }
-    for (let m = 1; m <= 12; m++) { const r = rng('banque' + m), v = (a, b) => cent(r.int(a * 100, b * 100) / 100);
-      const j = (n) => ouvre(jour(2026, m, n));
-      const v1 = r.int(28, 46) * 1000, v2 = r.int(30, 38) * 1000;
-      add('02', j(5), 'VIR INTERNE EMIS', 'VERS COMPTE 01 APPRO FOURNISSEURS', -v1); add('01', j(5), 'VIR INTERNE RECU', 'DU COMPTE 02 APPRO FOURNISSEURS', v1);
-      add('02', j(24), 'VIR INTERNE EMIS', 'VERS COMPTE 03 PAIE', -v2); add('03', j(24), 'VIR INTERNE RECU', 'DU COMPTE 02 PAIE', v2);
-      for (const dd of [2, 7, 12, 17, 22, 27]) add('02', j(dd), 'REMISE CARTES BANCAIRES', `TPE 0${r.int(1, 4)} NB OPER ${r.int(28, 140)}`, v(3900, 11800));
-      add('02', j(11), 'REMISE DE CHEQUES', `BORDEREAU ${r.int(4100, 4999)} 3 CHEQUES`, v(900, 4200));
-      add('02', plus(jour(2026, m, 25), 0), 'COMMISSION MONETIQUE', '', -v(110, 290));
-      add('01', j(15), 'FRAIS TENUE DE COMPTE', '', -18.5); add('01', j(20), 'PRLV SEPA ECHEANCE PRET 4471', 'CAPITAL ET INTERETS', -2840.12);
-      add('03', j(26), 'VIR SALAIRES', `LOT PAIE ${p2(m)}/2026 14 BENEFICIAIRES`, -v(21800, 24600)); add('03', j(15), 'PRLV CHARGES SOCIALES', `PERIODE ${p2(m === 1 ? 12 : m - 1)}`, -v(6900, 7800));
-      add('03', j(3), 'PRLV LOYER ENTREPOT B', '', -3150); add('03', j(9), 'PRLV ENERGIE', `CONTRAT ${r.int(10000, 99999)}`, -v(640, 1480)); add('03', j(13), 'PRLV TELECOM', '', -v(118, 164)); add('03', j(18), 'CB CARBURANT', 'CARTE 00X4', -v(62, 118)); add('03', j(21), 'CB PEAGE', 'CARTE 00X4', -v(9, 46)); }
-    for (const k in o) o[k].sort((a, b) => a.d - b.d || (a.lib < b.lib ? -1 : 1));
-    return (ops = o);
-  }
-  function releve(cpt, mois) {
-    const o = operations()[cpt]; let s = COMPTES[cpt].solde; for (const x of o) if (x.d.getUTCMonth() + 1 < mois) s = cent(s + x.m);
-    const l = o.filter((x) => x.d.getUTCMonth() + 1 === mois), deb = cent(l.filter((x) => x.m < 0).reduce((a, x) => a - x.m, 0)), cre = cent(l.filter((x) => x.m > 0).reduce((a, x) => a + x.m, 0));
-    return { cpt, mois, compte: COMPTES[cpt], ouverture: s, l, deb, cre, cloture: cent(s + cre - deb), iban: iban('compte' + +cpt) };
-  }
+  // ---- Comptabilité : banque, paie, TVA, balance (compta.js) ----
+  let cp = null; const K = () => cp || (cp = require('./compta')({ chaine, moisDe }));
+  const { COMPTES } = require('./compta'), releve = (c, m) => K().releve(c, m);
 
   // ---- Contenu d'un document commercial ----
   const ferme = (c) => c.achat || c.n % 2 === 1; // livraison de biens, sinon prestation
@@ -114,11 +89,11 @@ module.exports = function modele(lignes) {
       case 'BDL': { const st = { ...vend.style, g: vend.style.bl || vend.style.g }; const frais = c.L.some(denree);
         return o(vend, ach, st, { titre: 'Bon de livraison', no: c.no.bl, date: c.d.bl, tot: null, cols: frais ? ['ref', 'des', 'q', 'un', 'lot', 'dlc', 'temp'] : ['ref', 'des', 'q', 'un', 'lot'], meta: [['Commande', c.no.bdc], ['Expédié le', c.d.bl], ['Tournée', 'T' + (1 + c.n % 6)]], encarts: frais ? [['Conservation', 'Produits frais : entre 0 et +4 °C. Surgelés : -18 °C. Respecter la date limite indiquée sur l’étiquette.']] : [], note: 'Réserves à noter sur ce bon au moment de la livraison.', signe: ['Livreur', 'Réception, nom et cachet'], paraphe: vend.contact, paraphe2: ach.contact, tampon: ['Reçu', O.date(c.d.bl)], bl: true }); }
       case 'BDS': return o(vend, ach, vend.style, { titre: 'Bon de service', no: c.no.bl.replace('BL', 'BS'), date: c.d.bl, tot: null, cols: ['ref', 'des', 'q', 'un', 'fait'], meta: [['Commande', c.no.bdc], ['Intervenant', vend.contact], ['Horaires', `${8 + c.n % 3} h 00 – ${15 + c.n % 4} h 30`]], encarts: [['Lieu d’exécution', [ach.court, ...ach.adresse].join(', ')], ['Observations', 'Prestation réalisée conformément à la commande. Aucune réserve du client.']], signe: ['Intervenant', 'Client, service fait'], paraphe: vend.contact, paraphe2: ach.contact, bl: true });
-      case 'Facture': return o(vend, ach, vend.style, { titre: 'Facture', no: c.no.facture, date: c.d.facture, ech: c.d.ech, meta: [['Commande', c.no.bdc], [ferme(c) ? 'Livraison' : 'Bon de service', ferme(c) ? c.no.bl : c.no.bl.replace('BL', 'BS')], [ferme(c) ? 'Livré le' : 'Réalisé le', c.d.bl], ['Échéance', c.d.ech]], pay, talon: O.hash(vend.nom + 't') % 2 === 0 && c.L.length < 7, note: `${cond} Tout retard entraîne des intérêts au taux légal en vigueur à Monaco.`, net: true });
+      case 'Facture': return o(vend, ach, vend.style, { titre: 'Facture', no: c.no.facture, date: c.d.facture, ech: c.d.ech, meta: [['Commande', c.no.bdc], [ferme(c) ? 'Livraison' : 'Bon de service', ferme(c) ? c.no.bl : c.no.bl.replace('BL', 'BS')], [ferme(c) ? 'Livré le' : 'Achevé le', c.d.bl], ['Échéance', c.d.ech]], pay, talon: O.hash(vend.nom + 't') % 2 === 0 && c.L.length < 7, note: `${cond} Tout retard entraîne des intérêts au taux légal en vigueur à Monaco.`, net: true });
       case 'Demande d’achat': return o(G, { ...G, nom: 'Service achats', adresse: [C.SOCIETE.nom] }, { ...G.style, g: 'formulaire' }, { titre: 'Demande d’achat', no: c.no.da, date: c.d.da, meta: [['Demandeur', G.contact], ['Besoin pour le', c.d.bl], ['Fournisseur envisagé', F.court]], cols: ['des', 'q', 'un', 'ht'], note: 'Montant estimé, à confirmer par devis.', signe: ['Demandeur', 'Responsable budget'], paraphe: G.contact, paraphe2: 'Alix Montferran', tampon: ['Accordé', O.date(plus(c.d.da, 1))], budget: true });
       case 'Bon de réception': return o(G, F, { ...G.style, g: 'reception' }, { titre: 'Bon de réception', no: c.no.br, date: c.d.bl, tot: null, meta: [['Commande', c.no.bdc], ['Bon de livraison', c.no.bl], ['Quai', 'Q' + (1 + c.n % 4)]], cols: c.L.some(denree) ? ['ref', 'des', 'q', 'recu', 'ecart', 'un', 'lot', 'dlc', 'temp'] : ['ref', 'des', 'q', 'recu', 'ecart', 'un', 'lot'], signe: ['Réceptionnaire'], paraphe: 'Morgan Estival', destTitre: 'Reçu de', encarts: c.av ? [['Écart constaté', `${O.qte(c.av.k)} ${c.L[0].un} en moins sur « ${c.L[0].des} ». Avoir à demander.`]] : [] });
       case 'Demande d’avoir': return o(G, F, { ...G.style, g: 'courrier' }, { titre: 'Demande d’avoir', no: 'DAV-' + c.num, date: plus(c.d.facture, 3), lignes: c.av.l, tot: c.av.tot, meta: [['Facture', c.no.facture], ['Réception', c.no.br]], intro: `Votre facture ${c.no.facture} du ${O.date(c.d.facture, 'long')} porte sur une quantité supérieure à celle que nous avons acceptée à la livraison. Merci de nous adresser un avoir pour la différence.`, fin: 'Le règlement sera effectué déduction faite de cet avoir.', paraphe: G.contact });
-      case 'Avoir fournisseur': case 'Avoir client': return o(vend, ach, vend.style, { titre: 'Avoir', no: c.no.avoir, date: plus(c.d.facture, 7), lignes: c.av.l, tot: c.av.tot, meta: [['Facture d’origine', c.no.facture], ['Du', c.d.facture], [ferme(c) ? 'Livré le' : 'Réalisé le', c.d.bl]], note: `Avoir à déduire de la facture ${c.no.facture}. Motif : ${c.achat ? 'quantité livrée inférieure' : 'retour de marchandise accepté'}.`, avoir: true });
+      case 'Avoir fournisseur': case 'Avoir client': return o(vend, ach, vend.style, { titre: 'Avoir', no: c.no.avoir, date: plus(c.d.facture, 7), lignes: c.av.l, tot: c.av.tot, meta: [['Facture d’origine', c.no.facture], ['Du', c.d.facture], [ferme(c) ? 'Livré le' : 'Achevé le', c.d.bl]], note: `Avoir à déduire de la facture ${c.no.facture}. Motif : ${c.achat ? 'quantité livrée inférieure' : 'retour de marchandise accepté'}.`, avoir: true });
       case 'Relance de paiement': return o(G, F, { ...G.style, g: 'courrier' }, { titre: 'Relance de paiement', no: 'REL-' + c.num, date: c.d.relance, lignes: null, tot: null, meta: [['Facture', c.no.facture], ['Échéance', c.d.ech]], intro: `Sauf erreur de notre part, la facture ${c.no.facture} du ${O.date(c.d.facture, 'long')}, arrivée à échéance le ${O.date(c.d.ech, 'long')}, reste impayée. Merci de procéder à son règlement sous huit jours.`, somme: c.tot.ttc, pay, fin: 'Si votre paiement a été émis entre-temps, merci de ne pas tenir compte de ce courrier.', paraphe: G.contact });
       case 'Bon d’expédition et transport': return o(G, F, { ...G.style, g: 'expedition' }, { titre: 'Bon d’expédition et transport', poids: O.cent(c.L.reduce((s, l) => s + (l.un === 'kg' ? l.q : l.q * 1.8), 4)), no: 'EXP26-' + String(c.n).padStart(4, '0'), date: c.d.bl, tot: null, cols: ['ref', 'des', 'q', 'un', 'lot'], meta: [['Commande', c.no.bdc], ['Véhicule', 'Frigo ' + (1 + c.n % 5)], ['Colis', String(2 + c.n % 9)], ['Température', '+2 °C']], signe: ['Expéditeur', 'Transporteur', 'Destinataire'], paraphe: G.contact, destTitre: 'Livrer à' });
       case 'Avis de paiement': return { genre: 'avis', typ, em: G, de: F, chaine: c, s: G.style, no: c.no.vir, date: c.d.paie, variante: c.n % 3, tot: c.tot };
@@ -127,7 +102,11 @@ module.exports = function modele(lignes) {
   }
 
   // Aiguillage d'une ligne du classeur vers un document. Renvoie null si la typologie n'est pas encore prise en charge.
+  // Modèles ajoutés par famille : un fichier par famille dans lib/documents (voir documents/LISEZMOI.md)
+  let libres = null; const dossierDocs = require('path').join(__dirname, 'documents');
+  const charger = () => { if (libres) return; libres = {}; for (const f of require('fs').readdirSync(dossierDocs).filter((x) => x.endsWith('.js')).sort()) Object.assign(libres, require('./documents/' + f)(api)); };
   function construire(l) {
+    charger(); const f = libres[l.typologie]; if (f) { const n = l.nom.match(/ ([FC]\d{3})-/), t = l.nom.match(/^T(\d)-/), mm = l.nom.match(/^(\d\d)-2026/); const d = f(l, { mois: mm ? +mm[1] : null, trimestre: t ? +t[1] : null, chaine: n && moisDe[n[1]] ? chaine(n[1]) : null, tiers: l.dossier === 'Interne' ? null : tiers(l.tiers) }); return d && (d.genre ? d : { genre: 'libre', ...d, typ: l.typologie }); }
     const m = l.nom.match(/ ([FC]\d{3})-/);
     if (m && moisDe[m[1]]) return commercial(l.typologie, chaine(m[1]));
     if (l.dossier === 'Interne') {
@@ -137,6 +116,6 @@ module.exports = function modele(lignes) {
     } else if (l.typologie.startsWith('RIB ')) { const t = tiers(l.tiers), b = l.typologie.slice(4); return { genre: 'rib', typ: 'RIB', b, tit: t, iban: t.iban, bic: t.bic, variante: 3 + Object.keys(C.BANQUES).indexOf(b), compte: 'Compte professionnel' }; }
     return null;
   }
-  return { construire, chaine, releve, tiers };
+  const api = { construire, chaine, releve, tiers, enseigne, commercial, compta: K, nomsF, nomsC, moisDe }; return api;
 };
 module.exports.LIBELLES = LIBELLES;

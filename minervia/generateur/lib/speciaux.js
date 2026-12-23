@@ -56,8 +56,7 @@ S.avis = { css: `
     return { classe: 'avis avis' + d.variante, pages: [H[d.variante]()] }; } };
 
 /* Note de frais : récapitulatif puis justificatifs collés sur une feuille */
-const FRAIS = [['Restaurant', 'LA TABLE D’AUBE', 10, 38, 126], ['Parking', 'PARC DU FANAL', 20, 6, 28], ['Taxi', 'TAXI BLEU 00', 10, 18, 62], ['Fournitures', 'PAPETERIE LUSSAN', 20, 9, 48], ['Carburant', 'STATION DU CAP', 20, 45, 96]];
-function frais(mois) { const r = rng('frais' + mois); return r.melange(FRAIS).slice(0, 4).map(([cat, ens, tva, a, b]) => { const ttc = cent(r.int(a * 100, b * 100) / 100), ht = cent(ttc / (1 + tva / 100)); return { cat, ens, tva, ttc, ht, mt: cent(ttc - ht), d: jour(2026, mois, r.int(2, 26)), no: r.int(1000, 9999), h: `${r.int(8, 22)}:${p2(r.int(0, 59))}`, a: r.int(-5, 5) }; }).sort((x, y) => x.d - y.d); }
+const frais = require('./compta').calculFrais;
 S.frais = { css: `
 .frais{padding:14mm 15mm;font-family:'IBM Plex Sans'}.frais h1{font:600 20pt 'IBM Plex Sans';margin:0}.frais table{width:100%;border-collapse:collapse;margin-top:8mm}.frais th{background:#dbe5dc;border:1px solid #8a9b8c;padding:2mm;text-align:left}.frais td{border:1px solid #b9c4ba;padding:2.2mm 2mm}.frais .m{text-align:right}
 .frais.colle{background:#fff;display:block}.frais .tk{position:absolute;width:71mm;padding:6mm 5mm;font:13.5pt/1.05 VT323;color:#222;background:#fdfcf7;box-shadow:.6mm .9mm 2.5mm #0005}.frais .tk::before{content:'';position:absolute;top:-4mm;left:24mm;width:23mm;height:8mm;background:#f3e6a8b0}.frais .r{display:flex;justify-content:space-between}`,

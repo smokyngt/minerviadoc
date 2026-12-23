@@ -8,6 +8,7 @@ const SORTIE = path.resolve(opt('sortie') || path.join(ICI, '../clients', C.SOCI
 
 let choix = lignes;
 if (opt('echantillon')) { const noms = JSON.parse(fs.readFileSync(path.join(ICI, 'donnees/echantillon.json'), 'utf8')); const inconnus = noms.filter((n) => !lignes.some((l) => l.nom === n)); if (inconnus.length) throw new Error('Noms absents du classeur : ' + inconnus.join(', ')); choix = lignes.filter((l) => noms.includes(l.nom)); }
+else if (opt('typologie')) choix = lignes.filter((l) => opt('typologie').split(',').includes(l.typologie)).filter((l, i, t) => !opt('max') || t.slice(0, i).filter((x) => x.typologie === l.typologie).length < +opt('max'));
 else if (opt('filtre')) choix = lignes.filter((l) => (l.dossier + '/' + l.tiers + '/' + l.nom).includes(opt('filtre')));
 else if (!opt('tout')) { console.log('Usage : node generer.js --echantillon | --filtre <texte> | --tout   [--part 1/4] [--controle] [--sortie <dossier>]'); process.exit(1); }
 
@@ -32,6 +33,7 @@ const PAPIERS = ['#fffdf5', '#fdf3b8', '#fbdfe3', '#dcebf7'];
 function dessiner(d) {
   let s, classe, classes, pages, css, format = [794, 1123];
   if (d.genre === 'commercial') { const g = G[d.s.g]; s = d.s; classe = d.s.g; pages = [g.h(d)]; css = g.css; if (g.format) format = g.format; }
+  else if (d.genre === 'libre') { s = d.s || C.ENSEIGNES.viandes; classe = d.classe; classes = d.classes; pages = d.pages; css = d.css; if (d.format) format = d.format; }
   else { const g = S[d.genre], r = g.h(d); s = d.s || C.BANQUES[d.b] || C.ENSEIGNES.viandes; ({ classe, classes, pages } = r); css = g.css; }
   const papier = PAPIERS[O.hash(d.no || '') % 4];
   const html = `<!doctype html><html lang="fr"><meta charset="utf-8"><title>${O.esc(d.typ)} ${O.esc(d.no || '')}</title><style>${BASE}${css}</style><body style="--c1:${s.c1};--c2:${s.c2};--t:'${s.t}';--x:'${s.x || s.t}';--papier:${papier}">${pages.map((p, i) => `<section class="page ${classes ? classes[i] : classe}">${p}<div class="spec">SPÉCIMEN – document fictif de démonstration, sans valeur</div></section>`).join('')}</body></html>`;
@@ -53,14 +55,17 @@ const mesurer = () => [...document.querySelectorAll('.page')].map((p) => { const
 // Nom de fichier en toutes lettres : « 01-2026-BDC C001-… » devient « 01-2026-Bon de commande C001-… »
 const complet = (l) => { const t = /^RIB/.test(l.typologie) ? C.NOMS.RIB : /^Relevé bancaire/.test(l.typologie) ? 'Relevé bancaire' : null; let s = l.nom.replace(/\b(BDC|BDL|BDS|RIB)\b/, (x) => C.NOMS[x]); if (t && !s.includes(t)) s = s.replace(/^(\d\d-2026-)?/, (x) => x + t + ' '); return s; };
 // Mentions attendues sur chaque type de document (voir MENTIONS.md) ; contrôlées sur la page dessinée
-function mentionsDe(d) { const c = d.chaine, e = d.em || C.SOCIETE, a = ['au capital de', 'RCI Monaco ' + e.rci, e.denom || C.SOCIETE.denom]; if (d.genre === 'rib' || d.genre === 'releve') return []; if (d.genre === 'frais') return a;
+function mentionsDe(d) { const c = d.chaine, e = d.em || C.SOCIETE, a = ['au capital de', 'RCI Monaco ' + e.rci, e.denom || C.SOCIETE.denom]; if (d.genre === 'rib' || d.genre === 'releve') return []; if (d.genre === 'frais') return a; if (d.genre === 'libre') return [...(d.em ? ['au capital de', 'RCI Monaco ' + d.em.rci, d.em.denom] : []), ...(d.no ? [d.no] : []), ...(d.mentions || [])];
   if (d.no) a.push(d.no); if (d.de) a.push(d.de.denom, ...d.de.adresse); if (d.genre === 'commercial') a.push(d.titre);
-  if (/^(Facture|Avoir)/.test(d.typ)) a.push(d.em.tva, d.de.tva, c.no.facture, d.em.enseigne ? C.SOCIETE.adresse[0] : d.em.adresse[0], c.achat || c.n % 2 ? 'Livré le' : 'Réalisé le', '@lignes'); if (d.typ === 'Facture') a.push('Échéance', c.no.bdc, /BS/.test(d.meta[1][1]) ? 'Réalisé le' : 'Livré le'); if (d.typ === 'BDC') a.push(d.s.tag, 'Paiement à', c.no.devis, 'souhaitée', 'Lieu d'); if (/^(BDL|BDS|Bon de réception|Bon d’expédition)/.test(d.typ)) a.push(c.no.bdc);
+  if (/^(Facture|Avoir)/.test(d.typ)) a.push(d.em.tva, d.de.tva, c.no.facture, d.em.enseigne ? C.SOCIETE.adresse[0] : d.em.adresse[0], c.achat || c.n % 2 ? 'Livré le' : 'Achevé le', '@lignes'); if (d.typ === 'Facture') a.push('Échéance', c.no.bdc, /BS/.test(d.meta[1][1]) ? 'Achevé le' : 'Livré le'); if (d.typ === 'BDC') a.push(d.s.tag, 'Paiement à', c.no.devis, 'souhaitée', 'Lieu d'); if (/^(BDL|BDS|Bon de réception|Bon d’expédition)/.test(d.typ)) a.push(c.no.bdc);
   if (d.typ === 'BDS') a.push('Lieu d’exécution', 'Horaires'); if (d.typ === 'BDL') a.push('Expédié le', d.lignes[0].lot); if (/^Bon d’exp/.test(d.typ)) a.push('Voiturier', 'Poids brut', 'Délai', 'Marques des colis', 'Prix du transport', 'Indemnité de retard'); if (d.genre === 'commercial' && d.lignes) for (const l of d.lignes) a.push(l.des); return a; }
 const verifier = (a) => { const N = (s) => String(s).toLowerCase().replace(/\s+/g, ' '); const p = document.querySelector('.page'), t = N(p.textContent), out = a.filter((x) => x[0] !== '@' && !t.includes(N(x)));
   const T = document.querySelector('table.lignes'); if (a.includes('@lignes') && T) { const n = T.querySelectorAll('tbody tr:not(.vide)').length, pu = T.querySelector('th.c-pu'), vu = (e) => e && e.getClientRects().length; if ([...T.querySelectorAll('td.c-tva')].filter(vu).length < n) out.push('taux de TVA par ligne'); if (!vu(pu) || !/HT/.test(pu.textContent)) out.push('prix unitaire HT'); }
   const R = p.getBoundingClientRect(), W = document.createTreeWalker(p, 4); let y = null; while (W.nextNode()) { const i = W.currentNode.data.toLowerCase().indexOf('rci monaco'); if (i >= 0) { const g = document.createRange(); g.setStart(W.currentNode, i); g.setEnd(W.currentNode, i + 10); y = (g.getBoundingClientRect().bottom - R.top) / R.height; break; } }
-  if (a.length && (y === null || y > 0.34)) out.push('RCI hors en-tête (' + y + ')'); return out; };
+  if (a.some((x) => x.startsWith('RCI Monaco')) && (y === null || y > 0.34)) out.push('RCI hors en-tête (' + y + ')'); return out; };
+// Valeurs attendues d'un modèle libre : colonnes communes si elles existent, le reste dans « valeurs »
+const COMMUNS = ['numero', 'date', 'echeance', 'ht', 'tva', 'ttc', 'solde_final', 'iban', 'chaine', 'facture_liee', 'date_paiement', 'montant_paye'];
+const champsDe = (d) => { if (!d.champs) return {}; const v = (x) => x instanceof Date ? O.iso(x) : typeof x === 'number' && !Number.isInteger(x) ? x.toFixed(2) : x, o = {}, r = {}; for (const [k, x] of Object.entries(d.champs)) (COMMUNS.includes(k) ? o : r)[k] = COMMUNS.includes(k) && ['ht', 'tva', 'ttc', 'solde_final', 'montant_paye'].includes(k) ? (+x).toFixed(2) : v(x); if (Object.keys(r).length) o.valeurs = JSON.stringify(r); return o; };
 const net = (s) => s.replace(/[\\/:*?"<>|]/g, '-').trim();
 const csv = (v) => { v = String(v ?? ''); return /[;"\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v; };
 (async () => {
@@ -79,7 +84,7 @@ const csv = (v) => { v = String(v ?? ''); return /[;"\n]/.test(v) ? `"${v.replac
     if (opt('controle')) { n++; continue; }
     const boite = await pg.evaluate(() => { const r = document.querySelector('.page').getBoundingClientRect(); return [Math.ceil(r.width), Math.ceil(r.height)]; });
     const r = O.rng('support' + l.nom), em = d.em && d.em.style, recu = d.em && d.em.code !== 'GIR';
-    let support = recu && em ? em.support || r.un(['pdf', 'pdf', 'scan', 'photo']) : 'pdf'; if (d.bl && recu) support = r.un(['scan', 'photo']); if (d.typ === 'Bon de réception' || d.typ === 'BDS') support = 'scan'; if (d.genre === 'frais') support = 'scan'; if (gabarit === 'ticket') support = 'photo'; if (gabarit === 'carnet' && support === 'pdf') support = 'scan'; if (d.typ === 'Devis' && recu) support = 'pdf';
+    let support = recu && em ? em.support || r.un(['pdf', 'pdf', 'scan', 'photo']) : 'pdf'; if (d.bl && recu) support = r.un(['scan', 'photo']); if (d.typ === 'Bon de réception' || d.typ === 'BDS') support = 'scan'; if (d.genre === 'frais') support = 'scan'; if (gabarit === 'ticket') support = 'photo'; if (d.genre === 'libre') support = d.support || 'pdf'; if (gabarit === 'carnet' && support === 'pdf') support = 'scan'; if (d.typ === 'Devis' && recu) support = 'pdf';
     const dos = path.join(SORTIE, net(l.dossier), l.dossier === 'Interne' ? '' : M.tiers(l.tiers).code + ' - ' + net(l.tiers), net(l.groupe)); fs.mkdirSync(dos, { recursive: true });
     const ext = support === 'photo' ? '.jpg' : '.pdf', f = path.join(dos, net(complet(l)) + ext);
     if (support === 'pdf') await pg.pdf({ path: f, width: boite[0] + 'px', height: boite[1] + 'px', printBackground: true, pageRanges: nb === 1 ? '1' : '' });
@@ -90,7 +95,7 @@ const csv = (v) => { v = String(v ?? ''); return /[;"\n]/.test(v) ? `"${v.replac
     // Vérité terrain : ce qu'un lecteur automatique doit retrouver
     const t = d.tot || d.fr, c = d.chaine, visible = d.genre === 'commercial' && d.typ !== 'Relance de paiement';
     index.push({ fichier: path.relative(SORTIE, f), dossier: l.dossier, tiers: l.tiers, typologie: C.NOMS[l.typologie] || l.typologie.replace(/^RIB/, C.NOMS.RIB), nom_classeur: l.nom, support: { pdf: 'PDF texte', scan: 'PDF scanné', photo: 'Photo JPG' }[support], gabarit, pages: nb, emetteur: d.em ? d.em.denom : d.b ? C.BANQUES[d.b].nom : C.SOCIETE.denom, rci_emetteur: d.b ? '' : d.em ? d.em.rci : C.SOCIETE.rci, numero: d.no || (d.r ? `${d.r.mois}/2026` : ''), date: d.date ? O.iso(d.date) : '', echeance: d.ech ? O.iso(d.ech) : '',
-      ht: visible && t ? t.ht.toFixed(2) : d.fr ? t.ht.toFixed(2) : '', tva: visible && t ? t.mt.toFixed(2) : d.fr ? t.mt.toFixed(2) : '', ttc: d.genre === 'avis' ? c.regle.toFixed(2) : d.somme ? d.somme.toFixed(2) : t ? t.ttc.toFixed(2) : '', solde_final: d.r ? d.r.cloture.toFixed(2) : '', iban: d.iban || (d.r && d.r.iban) || (d.pay && d.pay.iban) || '', chaine: c ? c.num : '', facture_liee: c ? c.no.facture : '', date_paiement: c && c.d.paie.getUTCFullYear() === 2026 ? O.iso(c.d.paie) : '', montant_paye: c ? c.regle.toFixed(2) : '' });
+      ht: visible && t ? t.ht.toFixed(2) : d.fr ? t.ht.toFixed(2) : '', tva: visible && t ? t.mt.toFixed(2) : d.fr ? t.mt.toFixed(2) : '', ttc: d.genre === 'avis' ? c.regle.toFixed(2) : d.somme ? d.somme.toFixed(2) : t ? t.ttc.toFixed(2) : '', solde_final: d.r ? d.r.cloture.toFixed(2) : '', iban: d.iban || (d.r && d.r.iban) || (d.pay && d.pay.iban) || '', chaine: c ? c.num : '', facture_liee: c ? c.no.facture : '', date_paiement: c && c.d.paie.getUTCFullYear() === 2026 ? O.iso(c.d.paie) : '', montant_paye: c ? c.regle.toFixed(2) : '', valeurs: '', ...champsDe(d) });
     if (++n % 50 === 0) console.log(n, 'documents');
   }
   await nav.close(); fs.rmSync(tmp, { force: true });
