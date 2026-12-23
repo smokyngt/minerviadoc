@@ -26,7 +26,7 @@ table{border-spacing:0}.lignes{width:100%;border-collapse:collapse;table-layout:
 .tot{border-collapse:collapse}.tot td{padding:1.5mm 2mm}.tot td+td{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.tot .g{font-weight:700}.rtva{border-collapse:collapse;font-size:8pt}.rtva th,.rtva td{padding:1mm 3mm;text-align:right}
 .note{margin:3mm 0;max-width:120mm}.pay{line-height:1.5;margin:2mm 0}.encart{border:1px solid currentColor;padding:2.5mm 3.5mm;margin:4mm 0;max-width:110mm}
 .signes{display:flex;gap:6mm;margin:6mm 0 3mm}.signes>div{flex:1;max-width:88mm;height:31mm;border:1px solid #9a9a9a;border-radius:1mm;padding:1.8mm 2.5mm;position:relative;font-size:8pt}.signes span{display:block}.signes .tampon{position:absolute;right:3mm;bottom:4mm}.signes .sig{height:21mm;width:auto}
-svg{flex:none}`;
+svg{flex:none}.id{display:block;font:400 7.7pt/1.4 var(--x),'Work Sans',sans-serif;letter-spacing:0;text-transform:none;margin-top:1.2mm}.ticket .id,.matrice .id{font:inherit}`;
 
 const PAPIERS = ['#fffdf5', '#fdf3b8', '#fbdfe3', '#dcebf7'];
 function dessiner(d) {
@@ -46,13 +46,25 @@ function photo(b64, r, w, h) { const W = 1100, H = Math.min(1500, Math.round(W *
 
 // Écarts en pixels entre le contenu et le bord de la page, cellules tronquées, pied de page recouvert
 const mesurer = () => [...document.querySelectorAll('.page')].map((p) => { const R = p.getBoundingClientRect(); let y = 0, x = 0; for (const e of p.querySelectorAll('td,p,b,span,dd,footer,.tot,.signes>div')) { const q = e.getBoundingClientRect(); y = Math.max(y, q.bottom - R.bottom); x = Math.max(x, q.right - R.right); }
+      const T = document.createTreeWalker(p, 4), lim = p.classList.contains('ticket') ? 0 : p.classList.contains('artisan') ? 40 : 21; // zone réservée à la mention SPÉCIMEN
+      while (T.nextNode()) { if (!T.currentNode.data.trim() || T.currentNode.parentElement.closest('.spec,svg,style')) continue; const g = document.createRange(); g.selectNodeContents(T.currentNode); y = Math.max(y, g.getBoundingClientRect().bottom - R.bottom + lim); }
       const c = [...p.querySelectorAll('.lignes td,.tot td,dd')].filter((e) => e.scrollWidth > e.clientWidth + 2 && getComputedStyle(e).display !== 'inline').length; const f = p.querySelector('footer'), prev = f && f.previousElementSibling; const ch = f && prev && getComputedStyle(f).position !== 'absolute' && prev.getBoundingClientRect().bottom > f.getBoundingClientRect().top + 2; return [Math.round(y), Math.round(x), c, ch]; });
 
+// Nom de fichier en toutes lettres : « 01-2026-BDC C001-… » devient « 01-2026-Bon de commande C001-… »
+const complet = (l) => { const t = /^RIB/.test(l.typologie) ? C.NOMS.RIB : /^Relevé bancaire/.test(l.typologie) ? 'Relevé bancaire' : null; let s = l.nom.replace(/\b(BDC|BDL|BDS|RIB)\b/, (x) => C.NOMS[x]); if (t && !s.includes(t)) s = s.replace(/^(\d\d-2026-)?/, (x) => x + t + ' '); return s; };
+// Mentions attendues sur chaque type de document (voir MENTIONS.md) ; contrôlées sur la page dessinée
+function mentionsDe(d) { const c = d.chaine, e = d.em || C.SOCIETE, a = ['au capital de', 'RCI Monaco ' + e.rci, e.denom || C.SOCIETE.denom]; if (d.genre === 'rib' || d.genre === 'releve') return []; if (d.genre === 'frais') return a;
+  if (d.no) a.push(d.no); if (d.de) a.push(d.de.denom, d.de.adresse[d.de.adresse.length - 1]); if (d.genre === 'commercial') a.push(d.titre);
+  if (/^(Facture|Avoir)/.test(d.typ)) a.push(d.em.tva, d.de.tva, c.no.facture); if (d.typ === 'Facture') a.push('Échéance', c.no.bdc, /BS/.test(d.meta[1][1]) ? 'Réalisé le' : 'Livré le'); if (d.typ === 'BDC') a.push('Paiement à', c.no.devis, 'souhaitée', 'Lieu d'); if (/^(BDL|BDS|Bon de réception|Bon d’expédition)/.test(d.typ)) a.push(c.no.bdc);
+  if (d.typ === 'BDS') a.push('Lieu d’exécution', 'Horaires'); if (d.typ === 'BDL') a.push('Expédié le', d.lignes[0].lot); if (/^Bon d’exp/.test(d.typ)) a.push('Voiturier', 'Poids brut', 'Délai', 'Marques des colis', 'Prix du transport', 'Indemnité de retard'); if (d.genre === 'commercial' && d.lignes) for (const l of d.lignes) a.push(l.des); return a; }
+const verifier = (a) => { const N = (s) => String(s).toLowerCase().replace(/\s+/g, ' '); const p = document.querySelector('.page'), t = N(p.textContent), out = a.filter((x) => !t.includes(N(x)));
+  const R = p.getBoundingClientRect(), W = document.createTreeWalker(p, 4); let y = null; while (W.nextNode()) { const i = W.currentNode.data.toLowerCase().indexOf('rci monaco'); if (i >= 0) { const g = document.createRange(); g.setStart(W.currentNode, i); g.setEnd(W.currentNode, i + 10); y = (g.getBoundingClientRect().bottom - R.top) / R.height; break; } }
+  if (a.length && (y === null || y > 0.34)) out.push('RCI hors en-tête (' + y + ')'); return out; };
 const net = (s) => s.replace(/[\\/:*?"<>|]/g, '-').trim();
 const csv = (v) => { v = String(v ?? ''); return /[;"\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v; };
 (async () => {
   const nav = await chromium.launch(), pg = await nav.newPage({ deviceScaleFactor: 2 }), tmp = path.join(require('os').tmpdir(), `doc-${process.pid}.html`);
-  const index = [], refus = {}, soucis = []; let n = 0;
+  const index = [], refus = {}, soucis = [], manques = []; let n = 0;
   for (const l of choix) {
     const d = M.construire(l); if (!d) { refus[l.typologie] = (refus[l.typologie] || 0) + 1; continue; }
     const { html, format, gabarit, nb } = dessiner(d); fs.writeFileSync(tmp, html);
@@ -62,12 +74,13 @@ const csv = (v) => { v = String(v ?? ''); return /[;"\n]/.test(v) ? `"${v.replac
     if (deb.some((q) => q[0] > 1 || q[3])) { await pg.evaluate(() => document.querySelectorAll('.talon').forEach((e) => e.remove())); deb = await pg.evaluate(mesurer); }
     for (let k = 0.95; k > 0.68 && format[1] && deb.some((q) => q[0] > 1 || q[3]); k -= 0.05) { await pg.evaluate(([k, w, h]) => document.querySelectorAll('.page').forEach((p) => { p.style.cssText += `;zoom:${k};width:${w / k}px!important;height:${h / k}px!important`; }), [k, format[0], format[1]]); deb = await pg.evaluate(mesurer); }
     deb.forEach((q, i) => { if (q[0] > 1 || q[1] > 1 || q[2] || q[3]) soucis.push(`${l.nom} p.${i + 1} [${gabarit}] bas ${q[0]} droite ${q[1]} cellules ${q[2]} pied ${!!q[3]}`); });
+    const abs = await pg.evaluate(verifier, mentionsDe(d)); if (abs.length) manques.push(`${l.nom} [${gabarit}] ${abs.join(' | ')}`);
     if (opt('controle')) { n++; continue; }
     const boite = await pg.evaluate(() => { const r = document.querySelector('.page').getBoundingClientRect(); return [Math.ceil(r.width), Math.ceil(r.height)]; });
     const r = O.rng('support' + l.nom), em = d.em && d.em.style, recu = d.em && d.em.code !== 'GIR';
     let support = recu && em ? em.support || r.un(['pdf', 'pdf', 'scan', 'photo']) : 'pdf'; if (d.bl && recu) support = r.un(['scan', 'photo']); if (d.typ === 'Bon de réception' || d.typ === 'BDS') support = 'scan'; if (d.genre === 'frais') support = 'scan'; if (gabarit === 'ticket') support = 'photo'; if (gabarit === 'carnet' && support === 'pdf') support = 'scan'; if (d.typ === 'Devis' && recu) support = 'pdf';
     const dos = path.join(SORTIE, net(l.dossier), l.dossier === 'Interne' ? '' : M.tiers(l.tiers).code + ' - ' + net(l.tiers), net(l.groupe)); fs.mkdirSync(dos, { recursive: true });
-    const ext = support === 'photo' ? '.jpg' : '.pdf', f = path.join(dos, net(l.nom) + ext);
+    const ext = support === 'photo' ? '.jpg' : '.pdf', f = path.join(dos, net(complet(l)) + ext);
     if (support === 'pdf') await pg.pdf({ path: f, width: boite[0] + 'px', height: boite[1] + 'px', printBackground: true, pageRanges: nb === 1 ? '1' : '' });
     else { const im = []; for (const e of await pg.$$('.page')) im.push((await e.screenshot()).toString('base64'));
       if (support === 'photo') { const p = photo(im[0], r, boite[0], boite[1]); await pg.setViewportSize({ width: p.W, height: p.H }); await pg.setContent(p.html); await pg.screenshot({ path: f, type: 'jpeg', quality: 78 }); }
@@ -75,11 +88,11 @@ const csv = (v) => { v = String(v ?? ''); return /[;"\n]/.test(v) ? `"${v.replac
         await pg.setContent(`<style>*{margin:0}img{display:block;width:${boite[0]}px;height:${boite[1]}px;break-after:page}img:last-child{break-after:auto}</style>` + o.map((b) => `<img src="data:image/jpeg;base64,${b}">`).join('')); await pg.pdf({ path: f, width: boite[0] + 'px', height: boite[1] + 'px', printBackground: true, pageRanges: `1-${o.length}` }); } }
     // Vérité terrain : ce qu'un lecteur automatique doit retrouver
     const t = d.tot || d.fr, c = d.chaine, visible = d.genre === 'commercial' && d.typ !== 'Relance de paiement';
-    index.push({ fichier: path.relative(SORTIE, f), dossier: l.dossier, tiers: l.tiers, typologie: l.typologie, support: { pdf: 'PDF texte', scan: 'PDF scanné', photo: 'Photo JPG' }[support], gabarit, pages: nb, emetteur: d.em ? d.em.nom : d.b ? C.BANQUES[d.b].nom : C.SOCIETE.nom, numero: d.no || (d.r ? `${d.r.mois}/2026` : ''), date: d.date ? O.iso(d.date) : '', echeance: d.ech ? O.iso(d.ech) : '',
+    index.push({ fichier: path.relative(SORTIE, f), dossier: l.dossier, tiers: l.tiers, typologie: C.NOMS[l.typologie] || l.typologie.replace(/^RIB/, C.NOMS.RIB), nom_classeur: l.nom, support: { pdf: 'PDF texte', scan: 'PDF scanné', photo: 'Photo JPG' }[support], gabarit, pages: nb, emetteur: d.em ? d.em.denom : d.b ? C.BANQUES[d.b].nom : C.SOCIETE.denom, rci_emetteur: d.b ? '' : d.em ? d.em.rci : C.SOCIETE.rci, numero: d.no || (d.r ? `${d.r.mois}/2026` : ''), date: d.date ? O.iso(d.date) : '', echeance: d.ech ? O.iso(d.ech) : '',
       ht: visible && t ? t.ht.toFixed(2) : d.fr ? t.ht.toFixed(2) : '', tva: visible && t ? t.mt.toFixed(2) : d.fr ? t.mt.toFixed(2) : '', ttc: d.genre === 'avis' ? c.regle.toFixed(2) : d.somme ? d.somme.toFixed(2) : t ? t.ttc.toFixed(2) : '', solde_final: d.r ? d.r.cloture.toFixed(2) : '', iban: d.iban || (d.r && d.r.iban) || (d.pay && d.pay.iban) || '', chaine: c ? c.num : '', facture_liee: c ? c.no.facture : '', date_paiement: c && c.d.paie.getUTCFullYear() === 2026 ? O.iso(c.d.paie) : '', montant_paye: c ? c.regle.toFixed(2) : '' });
     if (++n % 50 === 0) console.log(n, 'documents');
   }
   await nav.close(); fs.rmSync(tmp, { force: true });
   if (index.length) fs.writeFileSync(path.join(SORTIE, part ? `index-${part[0]}.csv` : 'index.csv'), '\ufeff' + [Object.keys(index[0]).join(';'), ...index.map((x) => Object.values(x).map(csv).join(';'))].join('\n') + '\n');
-  console.log(`${n} documents ${opt('controle') ? 'contrôlés' : 'créés dans ' + SORTIE}`); console.log('Gabarits :', [...new Set(index.map((x) => x.gabarit))].length); if (Object.keys(refus).length) console.log('Typologies pas encore prises en charge :', refus); if (soucis.length) console.log('Débordements à corriger :\n' + soucis.join('\n'));
+  console.log(`${n} documents ${opt('controle') ? 'contrôlés' : 'créés dans ' + SORTIE}`); console.log('Gabarits :', [...new Set(index.map((x) => x.gabarit))].length); if (Object.keys(refus).length) console.log('Typologies pas encore prises en charge :', refus); if (manques.length) console.log('Mentions manquantes :\n' + manques.join('\n')); else console.log('Mentions : aucune manquante'); if (soucis.length) console.log('Débordements à corriger :\n' + soucis.join('\n'));
 })().catch((e) => { console.error(e); process.exit(1); });
