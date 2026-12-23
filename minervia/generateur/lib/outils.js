@@ -8,7 +8,7 @@ function rng(graine) {
   f.melange = (liste) => { const l = [...liste]; for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(f() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } return l; };
   return f;
 }
-const cent = (x) => Math.round((x + Number.EPSILON) * 100) / 100;
+const cent = (x) => { const y = Math.round((Math.abs(x) + 1e-9) * 100) / 100; return x < 0 ? -y || 0 : y; }; // demi-centime au plus loin de zéro
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
@@ -34,7 +34,9 @@ function nombre(x, f = 'fr', dec = 2) {
 const qte = (x) => (Number.isInteger(x) ? String(x) : nombre(x, 'fr', x * 10 % 1 ? 2 : 1));
 
 // IBAN volontairement invalide : la clé de contrôle « 00 » n'existe jamais.
-function iban(graine) { const r = rng('iban' + graine); let s = 'MC00'; for (let i = 0; i < 23; i++) s += r.int(0, 9); return s.replace(/(.{4})/g, '$1 ').trim(); }
+// Code banque et code guichet : fixes pour chaque banque fictive
+const CODES = { BNP: '9010100010', CFM: '9020200021', SG: '9030300032', CMB: '9040400043', BPCE: '9050500054' };
+function iban(graine, banque) { const r = rng('iban' + graine); let s = 'MC00' + CODES[banque || 'BNP']; for (let i = 0; i < 13; i++) s += r.int(0, 9); return s.replace(/(.{4})/g, '$1 ').trim(); }
 
 function codeBarres(g, h = 34, w = 170) {
   const r = rng('cb' + g); let x = 0, o = '';
