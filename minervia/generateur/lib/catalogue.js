@@ -4,7 +4,12 @@ const SOCIETE = {
   nomDossier: 'groupe-giraudi',      // nom du dossier de travail
   nom: 'Groupe Girandole',           // nom affiché sur les documents (pseudonyme)
   adresse: ['9 quai des Amarres', '98000 Monaco'],
+  forme: 'SAM', capital: '300 000', rci: '00 S 04210', tva: 'FR 00 000 420 100',
 };
+SOCIETE.denom = `${SOCIETE.nom} ${SOCIETE.forme}`;
+
+// Noms complets des documents (le classeur utilise les abréviations)
+const NOMS = { BDC: 'Bon de commande', BDL: 'Bon de livraison', BDS: 'Bon de service', RIB: 'Relevé d’identité bancaire' };
 
 // Les quatre enseignes du groupe : quatre chartes différentes pour les documents qu'il émet.
 const ENSEIGNES = {
@@ -83,4 +88,4 @@ const PALETTES = [['#7b2d26', '#e0a458'], ['#22577a', '#57cc99'], ['#3c1642', '#
 const TYPOS = [['Inter', 'Inter'], ['Playfair Display', 'Work Sans'], ['Oswald', 'DM Sans'], ['Bitter', 'Bitter'], ['Space Grotesk', 'IBM Plex Sans'], ['Josefin Sans', 'Josefin Sans'], ['Fraunces', 'DM Sans'], ['Barlow Condensed', 'Archivo'], ['Libre Baskerville', 'Libre Baskerville'], ['IBM Plex Mono', 'IBM Plex Mono'], ['Abril Fatface', 'Work Sans']];
 const GABARITS_CLIENT = ['suisse', 'lateral', 'erp', 'galerie', 'carnet', 'diagonale', 'cartes', 'artisan', 'bandeau', 'plan', 'etal', 'lettre', 'kraft', 'bulle', 'affiche', 'domaine', 'matrice'];
 
-module.exports = { SOCIETE, ENSEIGNES, FOURNISSEURS, VENTES, NATURES, BANQUES, RUES, PERSONNES, PALETTES, TYPOS, GABARITS_CLIENT };
+module.exports = { SOCIETE, NOMS, ENSEIGNES, FOURNISSEURS, VENTES, NATURES, BANQUES, RUES, PERSONNES, PALETTES, TYPOS, GABARITS_CLIENT };
