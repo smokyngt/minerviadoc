@@ -29,7 +29,9 @@ minervia/
     └── polices/                 polices libres (licence OFL), utilisées hors ligne
 ```
 
-Les dossiers et les noms de fichiers reprennent ceux du classeur `Prosperify-Preparation-Demo-complet-v4.xlsx`.
+Les documents sont ceux du classeur `Prosperify-Preparation-Demo-complet-v4.xlsx`. Les noms de fichiers écrivent les types en toutes lettres (« Bon de commande » au lieu de « BDC »). La colonne `nom_classeur` de `index.csv` donne le nom d'origine.
+
+Les mentions obligatoires et leurs sources sont dans [MENTIONS.md](MENTIONS.md).
 
 ## Utilisation
 
@@ -42,7 +44,7 @@ node generer.js --tout --controle
 ```
 
 Même commande, mêmes documents : le tirage aléatoire est fixé par le nom de chaque pièce.
-`--controle` vérifie la mise en page sans rien écrire. `--part` permet de lancer plusieurs processus à la fois.
+`--controle` vérifie la mise en page et la présence des mentions, sans rien écrire. `--part` permet de lancer plusieurs processus à la fois.
 
 ## Conventions
 
