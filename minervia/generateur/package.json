@@ -1,0 +1,13 @@
+{
+  "name": "minervia-generateur",
+  "private": true,
+  "description": "Générateur de documents comptables fictifs pour la démo",
+  "scripts": {
+    "echantillon": "node generer.js --echantillon",
+    "tout": "node generer.js --tout",
+    "controle": "node generer.js --tout --controle"
+  },
+  "dependencies": {
+    "playwright": "^1.40.0"
+  }
+}

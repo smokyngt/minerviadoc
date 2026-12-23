@@ -1,0 +1,91 @@
+// Aléatoire déterministe, formats et petits dessins SVG partagés par tous les gabarits.
+const hash = (s) => { let h = 2166136261; for (const c of String(s)) { h ^= c.codePointAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
+function rng(graine) {
+  let a = hash(graine);
+  const f = () => { a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  f.int = (min, max) => min + Math.floor(f() * (max - min + 1));
+  f.un = (liste) => liste[Math.floor(f() * liste.length)];
+  f.melange = (liste) => { const l = [...liste]; for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(f() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } return l; };
+  return f;
+}
+const cent = (x) => Math.round((x + Number.EPSILON) * 100) / 100;
+const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+const p2 = (n) => String(n).padStart(2, '0');
+const jour = (a, m, j) => new Date(Date.UTC(a, m - 1, j));
+const plus = (d, n) => new Date(d.getTime() + n * 864e5);
+const ouvre = (d) => { const w = d.getUTCDay(); return w === 0 ? plus(d, 1) : w === 6 ? plus(d, 2) : d; };
+const iso = (d) => d.toISOString().slice(0, 10);
+function date(d, f = 'barre') {
+  const [a, m, j] = [d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()];
+  return { barre: `${p2(j)}/${p2(m + 1)}/${a}`, point: `${p2(j)}.${p2(m + 1)}.${a}`, court: `${p2(j)}/${p2(m + 1)}/${String(a).slice(2)}`,
+    long: `${j === 1 ? '1er' : j} ${MOIS[m]} ${a}`, iso: iso(d), tiret: `${p2(j)}-${p2(m + 1)}-${a}` }[f];
+}
+// Séparateurs de milliers et de décimales variables selon l'émetteur
+function nombre(x, f = 'fr', dec = 2) {
+  const [e, d] = Math.abs(x).toFixed(dec).split('.');
+  const sep = { fr: '\u00a0', point: '.', colle: '', apos: '’' }[f];
+  return (x < 0 ? '-' : '') + e.replace(/\B(?=(\d{3})+(?!\d))/g, sep) + (dec ? ',' + d : '');
+}
+const qte = (x) => (Number.isInteger(x) ? String(x) : nombre(x, 'fr', x * 10 % 1 ? 2 : 1));
+
+// IBAN volontairement invalide : la clé de contrôle « 00 » n'existe jamais.
+function iban(graine) { const r = rng('iban' + graine); let s = 'MC00'; for (let i = 0; i < 23; i++) s += r.int(0, 9); return s.replace(/(.{4})/g, '$1 ').trim(); }
+
+function codeBarres(g, h = 34, w = 170) {
+  const r = rng('cb' + g); let x = 0, o = '';
+  while (x < w) { const b = r.un([1, 1, 2, 3]); o += `<rect x="${x}" width="${b}" height="${h}"/>`; x += b + r.un([1, 1, 2, 3]); }
+  return `<svg class="cb" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" preserveAspectRatio="none">${o}</svg>`;
+}
+function qr(g, t = 78) { // motif décoratif, non lisible par un lecteur
+  const r = rng('qr' + g), n = 25; let o = '';
+  const coin = (x, y) => (x < 8 && y < 8) || (x > n - 9 && y < 8) || (x < 8 && y > n - 9);
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (!coin(x, y) && r() < 0.48) o += `<rect x="${x}" y="${y}" width="1.03" height="1.03"/>`;
+  for (const [x, y] of [[0, 0], [n - 7, 0], [0, n - 7]]) o += `<path d="M${x} ${y}h7v7h-7zM${x + 1} ${y + 1}v5h5v-5z" fill-rule="evenodd"/><rect x="${x + 2}" y="${y + 2}" width="3" height="3"/>`;
+  return `<svg class="qr" viewBox="0 0 ${n} ${n}" width="${t}" height="${t}">${o}</svg>`;
+}
+// Une personne garde toujours la même signature ; trois familles de tracé.
+function signature(g, coul = '#1b2f7a', w = 130) {
+  const r = rng('sig' + g), mots = String(g).split(' ');
+  if (mots.length === 2 && hash(g) % 3 !== 0) { const f = r.un(['Caveat', 'Reenie Beanie', 'Nothing You Could Do']), t = hash(g) % 2 ? `${mots[0][0]}. ${mots[1]}` : mots[0], y = r.int(40, 47);
+    return `<svg class="sig" viewBox="0 0 140 60" width="${w}"><g transform="rotate(${r.int(-9, -2)} 70 30)" fill="${coul}"><text x="6" y="34" font-family="${f}" font-size="${f[0] === 'N' ? 19 : 31}">${esc(t)}</text><path d="M${r.int(2, 22)} ${y} q${r.int(30, 60)} ${r.int(-14, 12)} ${r.int(84, 112)} -3 t-${r.int(20, 60)} 6" fill="none" stroke="${coul}" stroke-width="1.5" stroke-linecap="round"/></g></svg>`; }
+  let x = 8, d = `M${x} ${r.int(26, 38)}`;
+  for (let i = 0; i < r.int(5, 8); i++) { const nx = x + r.int(9, 19); d += ` C${x + r.int(-4, 10)} ${r.int(-2, 16)} ${nx + r.int(-14, 2)} ${r.int(34, 58)} ${nx} ${r.int(18, 38)}`; x = nx; }
+  d += ` M4 ${r.int(42, 48)} Q${x / 2} ${r.int(34, 54)} ${x + 14} ${r.int(34, 42)}`;
+  return `<svg class="sig" viewBox="0 0 140 60" width="${w}" fill="none" stroke="${coul}" stroke-width="${1.2 + r()}" stroke-linecap="round"><path d="${d}"/></svg>`;
+}
+function tampon(l1, l2, coul = '#b3202a', forme = 'rect', angle = -8) {
+  if (forme === 'rond') return `<svg class="tampon" width="112" height="112" viewBox="0 0 112 112" style="transform:rotate(${angle}deg)"><g fill="none" stroke="${coul}" opacity=".78"><circle cx="56" cy="56" r="52" stroke-width="2.5"/><circle cx="56" cy="56" r="36" stroke-width="1"/></g><defs><path id="t${hash(l1 + l2)}" d="M56 56m-41 0a41 41 0 1 1 82 0a41 41 0 1 1 -82 0"/></defs><text fill="${coul}" opacity=".8" font-size="9.5" font-family="Archivo" font-weight="700" letter-spacing="1.1"><textPath href="#t${hash(l1 + l2)}" startOffset="2%">${esc(l1.toUpperCase())} · </textPath></text><text x="56" y="60" text-anchor="middle" fill="${coul}" opacity=".8" font-size="11" font-family="Archivo" font-weight="700">${esc(l2)}</text></svg>`;
+  return `<div class="tampon" style="display:inline-block;transform:rotate(${angle}deg);border:2.5px solid ${coul};color:${coul};opacity:.78;padding:5px 12px;border-radius:4px;text-align:center;font:700 15px/1.15 Archivo;letter-spacing:1.5px;text-transform:uppercase">${esc(l1)}${l2 ? `<div style="font-size:9.5px;letter-spacing:.6px;font-weight:600">${esc(l2)}</div>` : ''}</div>`;
+}
+
+// Pictogrammes : tracés simples dans un carré de 48.
+const PICTO = {
+  vache: '<path d="M8 14c4 0 6 2 8 4 3-2 13-2 16 0 2-2 4-4 8-4 0 6-3 9-7 9l-2 11c-1 5-4 7-7 7s-6-2-7-7l-2-11c-4 0-7-3-7-9z"/>',
+  couteau: '<path d="M6 30 34 6c6 4 8 12 4 18L22 32zM18 34l-9 9-4-4 8-8z"/>',
+  flocon: '<path d="M24 4v40M7 14l34 20M41 14 7 34M24 12l-5-5M24 12l5-5M24 36l-5 5M24 36l5 5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/>',
+  camion: '<path d="M3 12h25v20H3zM30 18h8l7 8v6H30z"/><circle cx="13" cy="35" r="5"/><circle cx="36" cy="35" r="5"/>',
+  poisson: '<path d="M4 24c8-13 24-13 32 0 3-4 6-6 9-7-2 5-2 9 0 14-3-1-6-3-9-7-8 13-24 13-32 0z"/>',
+  feuille: '<path d="M42 6C18 6 7 18 8 38c3-12 11-20 22-24C20 21 13 30 11 42c22 3 32-12 31-36z"/>',
+  raisin: '<circle cx="16" cy="18" r="6"/><circle cx="29" cy="18" r="6"/><circle cx="22.500" cy="28" r="6"/><circle cx="10" cy="28" r="5"/><circle cx="35" cy="28" r="5"/><circle cx="22.500" cy="39" r="5.500"/><path d="M23 13c0-5 3-8 9-9l1 3c-4 1-6 3-6 6z"/>',
+  bocal: '<path d="M14 4h20v7H14zM11 14h26c3 3 3 6 3 9v15c0 4-2 6-6 6H14c-4 0-6-2-6-6V23c0-3 0-6 3-9z"/>',
+  goutte: '<path d="M24 3c9 12 14 19 14 27a14 14 0 0 1-28 0c0-8 5-15 14-27z"/>',
+  ble: '<path d="M22 46V20h4v26zM24 2c5 5 5 10 0 15-5-5-5-10 0-15zM10 14c7 0 11 3 12 10-7 0-11-3-12-10zM38 14c-7 0-11 3-12 10 7 0 11-3 12-10zM10 26c7 0 11 3 12 10-7 0-11-3-12-10zM38 26c-7 0-11 3-12 10 7 0 11-3 12-10z"/>',
+  cube: '<path d="M24 3 43 13 24 23 5 13zM4 17l18 9v19L4 36zM44 17 26 26v19l18-9z"/>',
+  toque: '<path d="M12 30C2 28 3 14 13 15c2-10 20-10 22 0 10-1 11 13 1 15zM12 33h24v9H12z"/>',
+  assiette: '<path d="M24 5a19 19 0 1 0 0 38 19 19 0 0 0 0-38zm0 8a11 11 0 1 1 0 22 11 11 0 0 1 0-22z" fill-rule="evenodd"/>',
+  vague: '<path d="M3 16c7-8 14-8 21 0s14 8 21 0v8c-7 8-14 8-21 0s-14-8-21 0zM3 31c7-8 14-8 21 0s14 8 21 0v8c-7 8-14 8-21 0s-14-8-21 0z"/>',
+  etoile: '<path d="M24 2 29 19 46 24 29 29 24 46 19 29 2 24 19 19z"/>',
+  plume: '<path d="M8 44C6 20 18 6 42 4c0 10-3 17-9 21l5 1c-5 8-13 11-22 10z"/>',
+  meule: '<path d="M4 30 38 8c5 4 7 10 7 18H4zM4 29h41v12H4z"/>',
+  grain: '<path d="M34 5C46 14 44 34 30 42 22 46 12 44 7 36c12 2 18-4 19-12S30 11 34 5zM30 4C18 4 6 14 5 31c10 3 16-1 17-9S24 10 30 4z"/>',
+  cornet: '<circle cx="24" cy="15" r="12"/><path d="M12 28h24L24 47z"/>',
+  flamme: '<path d="M26 2c2 10 14 15 14 28a16 16 0 0 1-32 0c0-7 4-11 7-15 1 4 3 6 5 7 1-8 0-14 6-20z"/>',
+  soleil: '<circle cx="24" cy="24" r="10"/><path d="M24 2v7M24 39v7M2 24h7M39 24h7M8 8l5 5M35 35l5 5M40 8l-5 5M13 35l-5 5" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>',
+  arche: '<path d="M5 44V24a19 19 0 0 1 38 0v20h-9V24a10 10 0 0 0-20 0v20z"/>',
+  losange: '<path d="M24 2 46 24 24 46 2 24zM24 13 13 24l11 11 11-11z" fill-rule="evenodd"/>',
+};
+const picto = (n, t = 40, c = 'currentColor') => `<svg class="picto" viewBox="0 0 48 48" width="${t}" height="${t}" fill="currentColor" style="color:${c}">${PICTO[n] || PICTO.losange}</svg>`;
+
+module.exports = { hash, rng, cent, esc, MOIS, p2, jour, plus, ouvre, iso, date, nombre, qte, iban, codeBarres, qr, signature, tampon, picto };

@@ -1,0 +1,85 @@
+#!/usr/bin/env node
+// Génère les documents fictifs du dossier Groupe Giraudi.  Voir README.md.
+const fs = require('fs'), path = require('path'); const { pathToFileURL } = require('url'); const { chromium } = require('playwright');
+const O = require('./lib/outils'), C = require('./lib/catalogue'), { G } = require('./lib/gabarits'), S = require('./lib/speciaux');
+const ICI = __dirname, args = process.argv.slice(2), opt = (n) => { const i = args.indexOf('--' + n); return i < 0 ? null : args[i + 1] && !args[i + 1].startsWith('--') ? args[i + 1] : true; };
+const lignes = JSON.parse(fs.readFileSync(path.join(ICI, 'donnees/giraudi.json'), 'utf8')), M = require('./lib/modele')(lignes);
+const SORTIE = path.resolve(opt('sortie') || path.join(ICI, '../clients', C.SOCIETE.nomDossier));
+
+let choix = lignes;
+if (opt('echantillon')) { const noms = JSON.parse(fs.readFileSync(path.join(ICI, 'donnees/echantillon.json'), 'utf8')); const inconnus = noms.filter((n) => !lignes.some((l) => l.nom === n)); if (inconnus.length) throw new Error('Noms absents du classeur : ' + inconnus.join(', ')); choix = lignes.filter((l) => noms.includes(l.nom)); }
+else if (opt('filtre')) choix = lignes.filter((l) => (l.dossier + '/' + l.tiers + '/' + l.nom).includes(opt('filtre')));
+else if (!opt('tout')) { console.log('Usage : node generer.js --echantillon | --filtre <texte> | --tout   [--part 1/4] [--controle] [--sortie <dossier>]'); process.exit(1); }
+
+const part = opt('part') && opt('part').split('/').map(Number); // --part 1/4 : pour lancer plusieurs processus en parallèle
+if (part) choix = choix.filter((_, i) => i % part[1] === part[0] - 1);
+
+const polices = fs.readdirSync(path.join(ICI, 'polices')).filter((f) => f.endsWith('.woff2')).map((f) => { const [, fam, sub, w] = f.match(/^(.*?)-(latin-ext|latin)-(\d+)-/); const nom = { 'ibm-plex-sans': 'IBM Plex Sans', 'ibm-plex-mono': 'IBM Plex Mono', 'dm-sans': 'DM Sans', vt323: 'VT323' }[fam] || fam.split('-').map((x) => x[0].toUpperCase() + x.slice(1)).join(' ');
+  return `@font-face{font-family:'${nom}';font-weight:${w};src:url('${pathToFileURL(path.join(ICI, 'polices', f))}') format('woff2');${sub === 'latin-ext' ? 'unicode-range:U+0100-02BA,U+1E00-1E9F,U+2C60-2C7F;' : ''}}`; }).join('\n');
+const BASE = `${polices}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact}html,body{margin:0;background:#fff}body{font:9.3pt/1.42 var(--x),'Work Sans',sans-serif;color:#1d1d1f}
+.page{width:210mm;height:297mm;position:relative;overflow:hidden;display:flex;flex-direction:column;background:#fff;break-after:page}.page:last-child{break-after:auto}
+.spec{position:absolute;left:0;right:0;bottom:2.2mm;text-align:center;font:600 6.6pt 'Work Sans';color:#8a8a8a;z-index:9}.bulle .spec{color:#fff}
+table{border-spacing:0}.lignes{width:100%;border-collapse:collapse;table-layout:fixed;font-size:inherit}.lignes th{text-align:left;font-size:.88em;vertical-align:bottom}.lignes td{vertical-align:top;overflow-wrap:anywhere}.lignes small{display:block;font-size:.86em;opacity:.72}
+.c-q,.c-pu,.c-tva,.c-ht,.c-temp,.c-recu,.c-ecart{text-align:right!important;font-variant-numeric:tabular-nums}.lignes td.c-pu,.lignes td.c-ht,.lignes td.c-q{white-space:nowrap;overflow-wrap:normal}.c-fait{text-align:center!important}.lignes .c-un,.lignes .c-lot{padding-left:2.2mm!important}.lignes td.c-un,.lignes td.c-ref,.lignes td.c-lot{white-space:nowrap;overflow-wrap:normal}
+.talon{display:flex;justify-content:space-between;gap:6mm;border-top:1.3px dashed #777;padding:4mm 0 3mm;margin-top:auto;font-size:8.3pt}
+.tot{border-collapse:collapse}.tot td{padding:1.5mm 2mm}.tot td+td{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.tot .g{font-weight:700}.rtva{border-collapse:collapse;font-size:8pt}.rtva th,.rtva td{padding:1mm 3mm;text-align:right}
+.note{margin:3mm 0;max-width:120mm}.pay{line-height:1.5;margin:2mm 0}.encart{border:1px solid currentColor;padding:2.5mm 3.5mm;margin:4mm 0;max-width:110mm}
+.signes{display:flex;gap:6mm;margin:6mm 0 3mm}.signes>div{flex:1;max-width:88mm;height:31mm;border:1px solid #9a9a9a;border-radius:1mm;padding:1.8mm 2.5mm;position:relative;font-size:8pt}.signes span{display:block}.signes .tampon{position:absolute;right:3mm;bottom:4mm}.signes .sig{height:21mm;width:auto}
+svg{flex:none}`;
+
+const PAPIERS = ['#fffdf5', '#fdf3b8', '#fbdfe3', '#dcebf7'];
+function dessiner(d) {
+  let s, classe, classes, pages, css, format = [794, 1123];
+  if (d.genre === 'commercial') { const g = G[d.s.g]; s = d.s; classe = d.s.g; pages = [g.h(d)]; css = g.css; if (g.format) format = g.format; }
+  else { const g = S[d.genre], r = g.h(d); s = d.s || C.BANQUES[d.b] || C.ENSEIGNES.viandes; ({ classe, classes, pages } = r); css = g.css; }
+  const papier = PAPIERS[O.hash(d.no || '') % 4];
+  const html = `<!doctype html><html lang="fr"><meta charset="utf-8"><title>${O.esc(d.typ)} ${O.esc(d.no || '')}</title><style>${BASE}${css}</style><body style="--c1:${s.c1};--c2:${s.c2};--t:'${s.t}';--x:'${s.x || s.t}';--papier:${papier}">${pages.map((p, i) => `<section class="page ${classes ? classes[i] : classe}">${p}<div class="spec">SPÉCIMEN – document fictif de démonstration, sans valeur</div></section>`).join('')}</body></html>`;
+  return { html, format, gabarit: classe.split(' ').pop(), nb: pages.length };
+}
+
+// Papier numérisé ou photographié, à partir de l'image de la page
+const BRUIT = (f, o) => `<svg style="position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:multiply;opacity:${o}"><filter id="b"><feTurbulence type="fractalNoise" baseFrequency="${f}" numOctaves="3"/><feColorMatrix values="0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 .9 0 0 0 -.1"/></filter><rect width="100%" height="100%" filter="url(#b)"/></svg>`;
+function scan(b64, r, w, h) { const gris = r() < 0.6; return `<body style="margin:0;background:#e9e9e6;overflow:hidden;width:${w}px;height:${h}px;position:relative"><img src="data:image/png;base64,${b64}" style="width:${w}px;height:${h}px;transform:rotate(${(r() * 2.2 - 1.1).toFixed(2)}deg) translate(${r.int(-4, 4)}px,${r.int(-5, 5)}px);filter:${gris ? 'grayscale(1) ' : 'saturate(.75) '}contrast(1.18) brightness(.99) blur(.35px)">${BRUIT(0.9, 0.35)}<div style="position:absolute;inset:0;background:linear-gradient(90deg,#0003,#0000 2.5%,#0000 98%,#0002)"></div>${r() < 0.6 ? [0.36, 0.64].map((y) => `<i style="position:absolute;left:18px;top:${y * h}px;width:21px;height:21px;border-radius:50%;background:#3a3a3a"></i>`).join('') : ''}</body>`; }
+function photo(b64, r, w, h) { const W = 1100, H = Math.min(1500, Math.round(W * Math.max(1.28, Math.min(h / w, 1.75)))), k = Math.min((W * 0.84) / w, (H * 0.9) / h), fond = r.un(['repeating-linear-gradient(93deg,#7a5230 0 90px,#6d4828 90px 93px,#825a37 93px 190px,#694525 190px 192px)', 'linear-gradient(140deg,#4a4e54,#2f3236)', 'linear-gradient(120deg,#cfcac1,#b0aaa0)']);
+  return { W, H, html: `<body style="margin:0;width:${W}px;height:${H}px;overflow:hidden;position:relative;background:${fond}">${BRUIT('0.02 0.6', 0.3)}<div style="position:absolute;inset:0;display:grid;place-items:center;perspective:1900px"><div style="flex:none;position:relative;width:${w * k}px;height:${h * k}px;transform:rotateX(${r.int(5, 11)}deg) rotateY(${r.int(-7, 7)}deg) rotateZ(${(r() * 8 - 4).toFixed(1)}deg);box-shadow:6px 14px 34px #000a"><img src="data:image/png;base64,${b64}" style="width:100%;height:100%;display:block"><div style="position:absolute;inset:0;background:linear-gradient(178deg,#0000 32.6%,#0002 33.2%,#fff5 33.8%,#0000 36%,#0000 66%,#0002 66.6%,#fff4 67.2%,#0000 69%)"></div></div></div><div style="position:absolute;inset:0;background:linear-gradient(${r.int(20, 160)}deg,#ffe9c030,#0000 45%,#0009)"></div>${BRUIT(0.8, 0.28)}</body>` }; }
+
+// Écarts en pixels entre le contenu et le bord de la page, cellules tronquées, pied de page recouvert
+const mesurer = () => [...document.querySelectorAll('.page')].map((p) => { const R = p.getBoundingClientRect(); let y = 0, x = 0; for (const e of p.querySelectorAll('td,p,b,span,dd,footer,.tot,.signes>div')) { const q = e.getBoundingClientRect(); y = Math.max(y, q.bottom - R.bottom); x = Math.max(x, q.right - R.right); }
+      const c = [...p.querySelectorAll('.lignes td,.tot td,dd')].filter((e) => e.scrollWidth > e.clientWidth + 2 && getComputedStyle(e).display !== 'inline').length; const f = p.querySelector('footer'), prev = f && f.previousElementSibling; const ch = f && prev && getComputedStyle(f).position !== 'absolute' && prev.getBoundingClientRect().bottom > f.getBoundingClientRect().top + 2; return [Math.round(y), Math.round(x), c, ch]; });
+
+const net = (s) => s.replace(/[\\/:*?"<>|]/g, '-').trim();
+const csv = (v) => { v = String(v ?? ''); return /[;"\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v; };
+(async () => {
+  const nav = await chromium.launch(), pg = await nav.newPage({ deviceScaleFactor: 2 }), tmp = path.join(require('os').tmpdir(), `doc-${process.pid}.html`);
+  const index = [], refus = {}, soucis = []; let n = 0;
+  for (const l of choix) {
+    const d = M.construire(l); if (!d) { refus[l.typologie] = (refus[l.typologie] || 0) + 1; continue; }
+    const { html, format, gabarit, nb } = dessiner(d); fs.writeFileSync(tmp, html);
+    await pg.setViewportSize({ width: format[0], height: format[1] || 1123 }); await pg.goto(pathToFileURL(tmp).href); await pg.evaluate(() => document.fonts.ready);
+    // Trop de contenu : on retire le talon, puis on réduit l'échelle comme le ferait « ajuster à la page ».
+    let deb = await pg.evaluate(mesurer);
+    if (deb.some((q) => q[0] > 1 || q[3])) { await pg.evaluate(() => document.querySelectorAll('.talon').forEach((e) => e.remove())); deb = await pg.evaluate(mesurer); }
+    for (let k = 0.95; k > 0.68 && format[1] && deb.some((q) => q[0] > 1 || q[3]); k -= 0.05) { await pg.evaluate(([k, w, h]) => document.querySelectorAll('.page').forEach((p) => { p.style.cssText += `;zoom:${k};width:${w / k}px!important;height:${h / k}px!important`; }), [k, format[0], format[1]]); deb = await pg.evaluate(mesurer); }
+    deb.forEach((q, i) => { if (q[0] > 1 || q[1] > 1 || q[2] || q[3]) soucis.push(`${l.nom} p.${i + 1} [${gabarit}] bas ${q[0]} droite ${q[1]} cellules ${q[2]} pied ${!!q[3]}`); });
+    if (opt('controle')) { n++; continue; }
+    const boite = await pg.evaluate(() => { const r = document.querySelector('.page').getBoundingClientRect(); return [Math.ceil(r.width), Math.ceil(r.height)]; });
+    const r = O.rng('support' + l.nom), em = d.em && d.em.style, recu = d.em && d.em.code !== 'GIR';
+    let support = recu && em ? em.support || r.un(['pdf', 'pdf', 'scan', 'photo']) : 'pdf'; if (d.bl && recu) support = r.un(['scan', 'photo']); if (d.typ === 'Bon de réception' || d.typ === 'BDS') support = 'scan'; if (d.genre === 'frais') support = 'scan'; if (gabarit === 'ticket') support = 'photo'; if (gabarit === 'carnet' && support === 'pdf') support = 'scan'; if (d.typ === 'Devis' && recu) support = 'pdf';
+    const dos = path.join(SORTIE, net(l.dossier), l.dossier === 'Interne' ? '' : M.tiers(l.tiers).code + ' - ' + net(l.tiers), net(l.groupe)); fs.mkdirSync(dos, { recursive: true });
+    const ext = support === 'photo' ? '.jpg' : '.pdf', f = path.join(dos, net(l.nom) + ext);
+    if (support === 'pdf') await pg.pdf({ path: f, width: boite[0] + 'px', height: boite[1] + 'px', printBackground: true, pageRanges: nb === 1 ? '1' : '' });
+    else { const im = []; for (const e of await pg.$$('.page')) im.push((await e.screenshot()).toString('base64'));
+      if (support === 'photo') { const p = photo(im[0], r, boite[0], boite[1]); await pg.setViewportSize({ width: p.W, height: p.H }); await pg.setContent(p.html); await pg.screenshot({ path: f, type: 'jpeg', quality: 78 }); }
+      else { const o = []; await pg.setViewportSize({ width: boite[0], height: boite[1] }); for (const b of im) { await pg.setContent(scan(b, r, boite[0], boite[1])); o.push((await pg.screenshot({ type: 'jpeg', quality: 72 })).toString('base64')); }
+        await pg.setContent(`<style>*{margin:0}img{display:block;width:${boite[0]}px;height:${boite[1]}px;break-after:page}img:last-child{break-after:auto}</style>` + o.map((b) => `<img src="data:image/jpeg;base64,${b}">`).join('')); await pg.pdf({ path: f, width: boite[0] + 'px', height: boite[1] + 'px', printBackground: true, pageRanges: `1-${o.length}` }); } }
+    // Vérité terrain : ce qu'un lecteur automatique doit retrouver
+    const t = d.tot || d.fr, c = d.chaine, visible = d.genre === 'commercial' && d.typ !== 'Relance de paiement';
+    index.push({ fichier: path.relative(SORTIE, f), dossier: l.dossier, tiers: l.tiers, typologie: l.typologie, support: { pdf: 'PDF texte', scan: 'PDF scanné', photo: 'Photo JPG' }[support], gabarit, pages: nb, emetteur: d.em ? d.em.nom : d.b ? C.BANQUES[d.b].nom : C.SOCIETE.nom, numero: d.no || (d.r ? `${d.r.mois}/2026` : ''), date: d.date ? O.iso(d.date) : '', echeance: d.ech ? O.iso(d.ech) : '',
+      ht: visible && t ? t.ht.toFixed(2) : d.fr ? t.ht.toFixed(2) : '', tva: visible && t ? t.mt.toFixed(2) : d.fr ? t.mt.toFixed(2) : '', ttc: d.genre === 'avis' ? c.regle.toFixed(2) : d.somme ? d.somme.toFixed(2) : t ? t.ttc.toFixed(2) : '', solde_final: d.r ? d.r.cloture.toFixed(2) : '', iban: d.iban || (d.r && d.r.iban) || (d.pay && d.pay.iban) || '', chaine: c ? c.num : '', facture_liee: c ? c.no.facture : '', date_paiement: c && c.d.paie.getUTCFullYear() === 2026 ? O.iso(c.d.paie) : '', montant_paye: c ? c.regle.toFixed(2) : '' });
+    if (++n % 50 === 0) console.log(n, 'documents');
+  }
+  await nav.close(); fs.rmSync(tmp, { force: true });
+  if (index.length) fs.writeFileSync(path.join(SORTIE, part ? `index-${part[0]}.csv` : 'index.csv'), '\ufeff' + [Object.keys(index[0]).join(';'), ...index.map((x) => Object.values(x).map(csv).join(';'))].join('\n') + '\n');
+  console.log(`${n} documents ${opt('controle') ? 'contrôlés' : 'créés dans ' + SORTIE}`); console.log('Gabarits :', [...new Set(index.map((x) => x.gabarit))].length); if (Object.keys(refus).length) console.log('Typologies pas encore prises en charge :', refus); if (soucis.length) console.log('Débordements à corriger :\n' + soucis.join('\n'));
+})().catch((e) => { console.error(e); process.exit(1); });
