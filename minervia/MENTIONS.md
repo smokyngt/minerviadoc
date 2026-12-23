@@ -50,6 +50,39 @@ Le classement des prestations d'abattage est notre lecture du texte, à confirme
 - NIS : non obligatoire, absent.
 - Indemnité forfaitaire de 40 € : règle française, retirée.
 
+## Documents internes, juridiques et sociaux
+
+Ces points reposent sur des **extraits de recherche** (sites officiels non accessibles pendant la préparation), sauf mention « texte lu ».
+
+| Sujet | Source | Application |
+|---|---|---|
+| Déclaration mensuelle de TVA, avant le 25, arrondie à l'euro | Code des taxes, art. 41, 70, 101 ; annexe, art. A-139, A-144 (texte lu) | « État préparatoire », sans imiter le formulaire officiel |
+| TVA des taxis non déductible | annexe, art. A-73 (texte lu) | notes de frais |
+| Facture corrigée | art. 71, I, 5° (texte lu) | série `FR26-`, « annule et remplace » |
+| Importation | art. 51-0 B, 70, 83, 85 (texte lu) | 12 récapitulatifs, au nom du fournisseur importateur |
+| SARL : gérant, associés, capital | Code de commerce, art. 35-1 à 35-4 (texte lu) | contrats et justificatifs |
+| Transport, lettre de voiture | Code de commerce, art. 64 à 73 (texte lu) | contrat du transporteur |
+| Impôt sur les bénéfices | ordonnance n° 3.152 du 19/03/1964 | note annuelle : non soumis, tout le chiffre d'affaires est à Monaco |
+| Assemblée et commissaires aux comptes | loi n° 408 du 20/01/1945, modifiée | clôture et comptes annuels |
+| Droit des sociétés | loi n° 1.573 du 8/04/2025 ; loi n° 1.596 du 9/10/2026 | non citées sur les documents |
+| Données personnelles | loi n° 1.565 du 3/12/2024 (APDP) | contrats, fiches |
+| Sécurité alimentaire | loi n° 1.330 du 8/01/2007 ; ordonnance n° 1.940 du 6/11/2008 | production et lots |
+| Paie | 39 h par semaine, 169 h par mois, indemnité de 5 %, CCSS, CAR, CMRC, chômage | journal de paie |
+
+Taux de paie utilisés en 2026 : CCSS 13,40 % employeur ; CAR 6,85 % salarié et 8,33 % puis 8,39 % employeur ; CMRC 4,01 % et 6,01 % ; chômage 2,40 % et 4 %. Plafonds changés au 1er octobre.
+
+## À faire valider par un professionnel monégasque
+
+1. TVA à 5,5 % sur l'abattage et la découpe à façon, et sur toutes les ventes au comptoir.
+2. Taux et plafonds de paie, indemnité de 5 % hors cotisations, mentions du bulletin de paie (liste non trouvée).
+3. Présentation du bilan et du compte de résultat (modèle officiel de 1946 non lu) ; seuils de la loi n° 1.596 pour les comptes consolidés.
+4. Droits de douane et positions tarifaires : valeurs de démonstration, non vérifiées.
+5. Contenu exact d'un extrait du Répertoire du commerce et de l'industrie.
+6. Clauses des contrats (préavis, garanties, responsabilité, tribunal, intérêts de retard), à relire par un juriste.
+7. Températures et durées de conservation : limites internes de l'atelier, aucun seuil monégasque trouvé.
+8. Remises de fin d'année à recevoir : calculées, mais non inscrites dans les comptes au 31/12.
+9. Aucune obligation monégasque de transmission des factures électroniques n'a été trouvée : les échanges sont présentés comme convenus avec les clients.
+
 ## Conservation
 
 - Factures et pièces : 6 ans (Code des taxes, art. 80). Livres de commerce : 10 ans (Code de commerce, art. 13).

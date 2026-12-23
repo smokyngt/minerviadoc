@@ -82,6 +82,8 @@ const BANQUES = {
   BPCE: { nom: 'Banque des Ports, Calanques et Estérel', c1: '#5b2a86', c2: '#f28f3b', t: 'DM Sans', p: 'etoile' },
 };
 const RUES = ['rue des Cigales', 'quai du Fanal', 'allée des Aloès', 'montée du Belvédère bleu', 'impasse des Tamaris', 'rue de la Citerne', 'traverse des Oliviers', 'place du Vieux Puits', 'chemin des Restanques', 'rue du Gréement'];
+// Contacts des fournisseurs et des clients : jamais les mêmes personnes que dans le groupe
+const CONTACTS = ['Solal Mirande', 'Inès Carpentras', 'Rémi Vaugrenier', 'Maya Sorbière', 'Gaspard Loriol', 'Nour Estérel', 'Achille Camargue', 'Lison Verdier', 'Tom Aspremont', 'Salomé Ruffin', 'Hugo Malaucène', 'Joan Tramasset', 'Élie Roubion', 'Zoé Montclar'];
 const PERSONNES = ['Camille Orsane', 'Noa Verdelin', 'Alix Montferran', 'Sacha Brévaine', 'Maxence Tuillet', 'Lou Castagner', 'Charlie Peyrolles', 'Eden Roquevaire', 'Andréa Lussan', 'Morgan Estival'];
 
 // Palettes et polices des 50 clients : combinées à dix gabarits, sans répétition.
@@ -89,4 +91,4 @@ const PALETTES = [['#7b2d26', '#e0a458'], ['#22577a', '#57cc99'], ['#3c1642', '#
 const TYPOS = [['Inter', 'Inter'], ['Playfair Display', 'Work Sans'], ['Oswald', 'DM Sans'], ['Bitter', 'Bitter'], ['Space Grotesk', 'IBM Plex Sans'], ['Josefin Sans', 'Josefin Sans'], ['Fraunces', 'DM Sans'], ['Barlow Condensed', 'Archivo'], ['Libre Baskerville', 'Libre Baskerville'], ['IBM Plex Mono', 'IBM Plex Mono'], ['Abril Fatface', 'Work Sans']];
 const GABARITS_CLIENT = ['suisse', 'lateral', 'erp', 'galerie', 'carnet', 'diagonale', 'cartes', 'artisan', 'bandeau', 'plan', 'etal', 'lettre', 'kraft', 'bulle', 'affiche', 'domaine', 'matrice'];
 
-module.exports = { SOCIETE, NOMS, ENSEIGNES, FOURNISSEURS, VENTES, NATURES, BANQUES, RUES, PERSONNES, PALETTES, TYPOS, GABARITS_CLIENT };
+module.exports = { SOCIETE, NOMS, ENSEIGNES, FOURNISSEURS, VENTES, NATURES, BANQUES, RUES, PERSONNES, CONTACTS, PALETTES, TYPOS, GABARITS_CLIENT };

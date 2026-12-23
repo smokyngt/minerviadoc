@@ -15,7 +15,10 @@ const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 
 const p2 = (n) => String(n).padStart(2, '0');
 const jour = (a, m, j) => new Date(Date.UTC(a, m - 1, j));
 const plus = (d, n) => new Date(d.getTime() + n * 864e5);
-const ouvre = (d) => { const w = d.getUTCDay(); return w === 0 ? plus(d, 1) : w === 6 ? plus(d, 2) : d; };
+// Jours fériés à Monaco, de décembre 2025 à janvier 2027 (Sainte-Dévote, Fête-Dieu et Fête du Prince comprises)
+const FERIES = new Set(['2025-12-08', '2025-12-25', '2026-01-01', '2026-01-27', '2026-04-06', '2026-05-01', '2026-05-14', '2026-05-25', '2026-06-04', '2026-08-15', '2026-11-01', '2026-11-02', '2026-11-19', '2026-12-08', '2026-12-25', '2027-01-01', '2027-01-27']);
+const estOuvre = (d) => d.getUTCDay() % 6 !== 0 && !FERIES.has(d.toISOString().slice(0, 10));
+const ouvre = (d) => { while (!estOuvre(d)) d = plus(d, 1); return d; };
 const iso = (d) => d.toISOString().slice(0, 10);
 function date(d, f = 'barre') {
   const [a, m, j] = [d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()];
@@ -88,4 +91,4 @@ const PICTO = {
 };
 const picto = (n, t = 40, c = 'currentColor') => `<svg class="picto" viewBox="0 0 48 48" width="${t}" height="${t}" fill="currentColor" style="color:${c}">${PICTO[n] || PICTO.losange}</svg>`;
 
-module.exports = { hash, rng, cent, esc, MOIS, p2, jour, plus, ouvre, iso, date, nombre, qte, iban, codeBarres, qr, signature, tampon, picto };
+module.exports = { estOuvre, hash, rng, cent, esc, MOIS, p2, jour, plus, ouvre, iso, date, nombre, qte, iban, codeBarres, qr, signature, tampon, picto };

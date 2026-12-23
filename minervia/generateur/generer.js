@@ -62,6 +62,7 @@ function mentionsDe(d) { const c = d.chaine, e = d.em || C.SOCIETE, a = ['au cap
 const verifier = (a) => { const N = (s) => String(s).toLowerCase().replace(/\s+/g, ' '); const p = document.querySelector('.page'), t = N(p.textContent), out = a.filter((x) => x[0] !== '@' && !t.includes(N(x)));
   const T = document.querySelector('table.lignes'); if (a.includes('@lignes') && T) { const n = T.querySelectorAll('tbody tr:not(.vide)').length, pu = T.querySelector('th.c-pu'), vu = (e) => e && e.getClientRects().length; if ([...T.querySelectorAll('td.c-tva')].filter(vu).length < n) out.push('taux de TVA par ligne'); if (!vu(pu) || !/HT/.test(pu.textContent)) out.push('prix unitaire HT'); }
   const R = p.getBoundingClientRect(), W = document.createTreeWalker(p, 4); let y = null; while (W.nextNode()) { const i = W.currentNode.data.toLowerCase().indexOf('rci monaco'); if (i >= 0) { const g = document.createRange(); g.setStart(W.currentNode, i); g.setEnd(W.currentNode, i + 10); y = (g.getBoundingClientRect().bottom - R.top) / R.height; break; } }
+  const tx = [...document.querySelectorAll('.page')].map((e) => e.innerText || e.textContent).join(' '), interdit = tx.match(/SIREN|SIRET|\bRCS\b|URSSAF|\bCNIL\b|DGFiP|CERFA|liasse fiscale|Giraudi|BNP Paribas|undefined|\bNaN\b|\[object/); if (interdit) out.push('terme interdit « ' + interdit[0] + ' »');
   if (a.some((x) => x.startsWith('RCI Monaco')) && (y === null || y > 0.34)) out.push('RCI hors en-tête (' + y + ')'); return out; };
 // Valeurs attendues d'un modèle libre : colonnes communes si elles existent, le reste dans « valeurs »
 const COMMUNS = ['numero', 'date', 'echeance', 'ht', 'tva', 'ttc', 'solde_final', 'iban', 'chaine', 'facture_liee', 'date_paiement', 'montant_paye'];
@@ -70,7 +71,7 @@ const net = (s) => s.replace(/[\\/:*?"<>|]/g, '-').trim();
 const csv = (v) => { v = String(v ?? ''); return /[;"\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v; };
 (async () => {
   const nav = await chromium.launch(), pg = await nav.newPage({ deviceScaleFactor: 2 }), tmp = path.join(require('os').tmpdir(), `doc-${process.pid}.html`);
-  const index = [], refus = {}, soucis = [], manques = []; let n = 0;
+  const index = [], refus = {}, soucis = [], manques = [], reduits = []; let n = 0;
   for (const l of choix) {
     const d = M.construire(l); if (!d) { refus[l.typologie] = (refus[l.typologie] || 0) + 1; continue; }
     const { html, format, gabarit, nb } = dessiner(d); fs.writeFileSync(tmp, html);
@@ -78,7 +79,8 @@ const csv = (v) => { v = String(v ?? ''); return /[;"\n]/.test(v) ? `"${v.replac
     // Trop de contenu : on retire le talon, puis on réduit l'échelle comme le ferait « ajuster à la page ».
     let deb = await pg.evaluate(mesurer);
     if (deb.some((q) => q[0] > 1 || q[3])) { await pg.evaluate(() => document.querySelectorAll('.talon').forEach((e) => e.remove())); deb = await pg.evaluate(mesurer); }
-    for (let k = 0.95; k > 0.68 && format[1] && deb.some((q) => q[0] > 1 || q[3]); k -= 0.05) { await pg.evaluate(([k, w, h]) => document.querySelectorAll('.page').forEach((p) => { p.style.cssText += `;zoom:${k};width:${w / k}px!important;height:${h / k}px!important`; }), [k, format[0], format[1]]); deb = await pg.evaluate(mesurer); }
+    if (format[1] && deb.some((q) => q[0] > 1 || q[3])) reduits.push(`${l.nom} [${gabarit}]`);
+    for (let k = 0.95; k > 0.68 && format[1] && deb.some((q) => q[0] > 1 || q[3]); k -= 0.05) { await pg.evaluate(([k, w, h]) => document.querySelectorAll('.page').forEach((p) => { p.style.cssText += `;zoom:${k};width:${w / k}px!important;height:${h / k}px!important`; }), [k, format[0], format[1]]); deb = await pg.evaluate(mesurer); if (reduits.length) reduits[reduits.length - 1] = `${l.nom} [${gabarit}] ${Math.round(k * 100)} %`; }
     deb.forEach((q, i) => { if (q[0] > 1 || q[1] > 1 || q[2] || q[3]) soucis.push(`${l.nom} p.${i + 1} [${gabarit}] bas ${q[0]} droite ${q[1]} cellules ${q[2]} pied ${!!q[3]}`); });
     const abs = await pg.evaluate(verifier, mentionsDe(d)); if (abs.length) manques.push(`${l.nom} [${gabarit}] ${abs.join(' | ')}`);
     if (opt('controle')) { n++; continue; }
@@ -100,5 +102,5 @@ const csv = (v) => { v = String(v ?? ''); return /[;"\n]/.test(v) ? `"${v.replac
   }
   await nav.close(); fs.rmSync(tmp, { force: true });
   if (index.length) fs.writeFileSync(path.join(SORTIE, part ? `index-${part[0]}.csv` : 'index.csv'), '\ufeff' + [Object.keys(index[0]).join(';'), ...index.map((x) => Object.values(x).map(csv).join(';'))].join('\n') + '\n');
-  console.log(`${n} documents ${opt('controle') ? 'contrôlés' : 'créés dans ' + SORTIE}`); console.log('Gabarits :', [...new Set(index.map((x) => x.gabarit))].length); if (Object.keys(refus).length) console.log('Typologies pas encore prises en charge :', refus); if (manques.length) console.log('Mentions manquantes :\n' + manques.join('\n')); else console.log('Mentions : aucune manquante'); if (soucis.length) console.log('Débordements à corriger :\n' + soucis.join('\n'));
+  console.log(`${n} documents ${opt('controle') ? 'contrôlés' : 'créés dans ' + SORTIE}`); console.log('Gabarits :', [...new Set(index.map((x) => x.gabarit))].length); if (Object.keys(refus).length) console.log('Typologies pas encore prises en charge :', refus); if (manques.length) console.log('Mentions manquantes :\n' + manques.join('\n')); else console.log('Mentions : aucune manquante'); if (reduits.length) console.log(`Pages réduites pour tenir : ${reduits.length}\n` + reduits.join('\n')); if (soucis.length) console.log('Débordements à corriger :\n' + soucis.join('\n'));
 })().catch((e) => { console.error(e); process.exit(1); });
