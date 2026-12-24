@@ -1,6 +1,6 @@
 // Pièces sanitaires et de transport de l'atelier : bulletins d'analyse, agrément, plan de maîtrise sanitaire, registre des lettres de voiture.
 // Les lots, dates et résultats viennent de gestion-production.js ; les expéditions, du bon d'expédition lui-même.
-const O = require('../outils'), C = require('../catalogue'), { mentions } = require('../gabarits'), GP = require('./gestion-production');
+const O = require('../../../lib/outils'), C = require('../catalogue'), { mentions } = require('../../../lib/gabarits'), GP = require('./gestion-production');
 const { esc, nombre, cent, rng, jour, ouvre, MOIS } = O;
 
 const LABO = { denom: 'Laboratoire Sarrancel SARL', nom: 'Laboratoire Sarrancel', court: 'Laboratoire Sarrancel', adresse: ['6 rue de la Citerne', '98000 Monaco'], capital: '60 000', rci: '00 S 03172', tva: 'FR 00 000 317 200', tel: '+377 00 00 73 72', mail: 'resultats@sarrancel.example', responsable: 'Clémence Aubanel' };

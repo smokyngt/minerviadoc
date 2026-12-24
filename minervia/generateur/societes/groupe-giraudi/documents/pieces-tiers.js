@@ -1,5 +1,5 @@
 // Pièces reçues de tiers : réclamations de clients, procès-verbaux de mise en service, factures d'exportateurs.
-const O = require('../outils'), C = require('../catalogue'), { mentions, legal } = require('../gabarits'), { douane, personne } = require('./fournisseurs');
+const O = require('../../../lib/outils'), C = require('../catalogue'), { mentions, legal } = require('../../../lib/gabarits'), { douane, personne } = require('./fournisseurs');
 const { esc, cent, plus, ouvre, nombre, qte, picto, signature, tampon, rng, p2 } = O;
 const D = (d) => O.date(d), DL = (d) => O.date(d, 'long'), eu = (x) => nombre(x) + '\u00a0€', som = (l, f) => cent(l.reduce((s, x) => s + f(x), 0));
 const main = (x, st = '') => `<i class="m" style="${st}">${esc(x)}</i>`, cx = (on, t) => `<span class="cx">${on ? '✗' : ''}</span>${t}`;

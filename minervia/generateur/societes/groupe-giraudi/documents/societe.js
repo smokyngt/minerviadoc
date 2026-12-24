@@ -1,6 +1,6 @@
 // Vie sociale : statuts, registres, baux, assemblées des exercices 2025 et 2026, comptes de la filiale et comptes 2025.
 // Une seule source pour les actionnaires, les dates et les votes ; les chiffres viennent de compta.js et de cloture-pilotage.js.
-const O = require('../outils'), C = require('../catalogue'), { mentions } = require('../gabarits');
+const O = require('../../../lib/outils'), C = require('../catalogue'), { mentions } = require('../../../lib/gabarits');
 const { esc, cent, date, jour, ouvre, signature, tampon, picto, p2 } = O;
 
 const long = (d) => date(d, 'long'), N0 = (x) => O.nombre(x, 'fr', 0), pct = (x) => (Number.isInteger(x) ? x : O.nombre(x, 'fr', 1)) + ' %';

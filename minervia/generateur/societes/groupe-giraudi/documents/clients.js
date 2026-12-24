@@ -1,5 +1,5 @@
 // Dossier Client : fiches, contrats, consultation privée, garantie, retours, rejet et facture corrigée.
-const O = require('../outils'), C = require('../catalogue'), { mentions, legal } = require('../gabarits');
+const O = require('../../../lib/outils'), C = require('../catalogue'), { mentions, legal } = require('../../../lib/gabarits');
 const { esc, cent, plus, p2, jour, rng, qte, picto, signature, tampon, codeBarres, hash } = O;
 const D = (d) => O.date(d), DL = (d) => O.date(d, 'long'), nb = (x, n = 2) => O.nombre(x, 'fr', n), eu = (x) => nb(x) + ' €', pc = (t) => nb(t, t % 1 ? 1 : 0) + ' %', som = (l, f) => cent(l.reduce((s, x) => s + f(x), 0));
 // Jour ouvré suivant, ou précédent si pas = -1

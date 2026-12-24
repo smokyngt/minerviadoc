@@ -1,6 +1,6 @@
 // Production de l'atelier, stocks et pilotage du groupe. Les chiffres viennent du moteur ; l'ordre, la fiche de lot
 // et le plan d'un même mois lisent tous le même calcul, prod(m).
-const O = require('../outils'), C = require('../catalogue'), { mentions } = require('../gabarits');
+const O = require('../../../lib/outils'), C = require('../catalogue'), { mentions } = require('../../../lib/gabarits');
 const { esc, date, nombre, cent, rng, jour, plus, ouvre, p2, MOIS, signature, tampon, picto, codeBarres } = O;
 const eur = (x) => nombre(x) + ' €', eu0 = (x) => nombre(x, 'fr', 0) + ' €', q1 = (x) => nombre(x, 'fr', Number.isInteger(x) ? 0 : 1), kg = (x) => nombre(x, 'fr', 2) + ' kg', pc = (x, d = 1) => nombre(x, 'fr', d) + ' %', dg = (x) => nombre(x, 'fr', 1) + ' °C';
 const Maj = (s) => s[0].toUpperCase() + s.slice(1), mois = (m) => Maj(MOIS[(m + 11) % 12]), de = (m) => (/^[ao]/.test(MOIS[m - 1]) ? 'd’' : 'de ') + MOIS[m - 1], D = (d) => date(d), DL = (d) => date(d, 'long'), JS = ['dim.', 'lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.'], js = (d) => `${JS[d.getUTCDay()]} ${d.getUTCDate()}`, hm = (h) => { const n = Math.round(h * 60); return `${p2(Math.floor(n / 60))} h ${p2(n % 60)}`; }, du = (h) => { const n = Math.round(h * 60); return `${Math.floor(n / 60)} h ${p2(n % 60)}`; }, pl = (n, m) => `${n} ${m}${n > 1 ? 's' : ''}`;

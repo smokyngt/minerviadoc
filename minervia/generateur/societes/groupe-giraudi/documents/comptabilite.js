@@ -1,6 +1,6 @@
 // États comptables du mois : rapprochements, balance, écritures, intégration, points d'attention, balance âgée,
 // factures non parvenues, avoirs ouverts. Tous les chiffres viennent du moteur (compta.js).
-const O = require('../outils'), C = require('../catalogue'), { mentions } = require('../gabarits');
+const O = require('../../../lib/outils'), C = require('../catalogue'), { mentions } = require('../../../lib/gabarits');
 const { esc, date, nombre, cent, plus, jour, p2, signature, tampon, picto, MOIS } = O;
 
 const SOC = { ...C.SOCIETE };

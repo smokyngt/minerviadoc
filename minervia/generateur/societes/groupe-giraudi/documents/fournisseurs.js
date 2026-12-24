@@ -1,5 +1,5 @@
 // Dossier Fournisseur : fiches, contrats, risques, bilans, consultation, remise et importations.
-const O = require('../outils'), C = require('../catalogue'), { mentions } = require('../gabarits');
+const O = require('../../../lib/outils'), C = require('../catalogue'), { mentions } = require('../../../lib/gabarits');
 const { esc, cent, jour, plus, iso, nombre, qte, picto, rng, signature, p2, MOIS } = O;
 
 // ---------- Petits outils de mise en page

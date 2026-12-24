@@ -1,6 +1,6 @@
 // Clôture et pilotage : budget, reporting, écarts, prévision, intercompagnies, immobilisations, comptes annuels et consolidés.
 // Tous les chiffres réels viennent de lib/compta.js ; le budget est unique (fonction budget) et sert aux écarts, au reporting et à la prévision.
-const O = require('../outils'), C = require('../catalogue'), { mentions } = require('../gabarits');
+const O = require('../../../lib/outils'), C = require('../catalogue'), { mentions } = require('../../../lib/gabarits');
 const { esc, cent, date, jour, plus, ouvre, nombre, rng, signature, tampon, codeBarres, picto, MOIS, p2 } = O;
 
 const N = (x, d = 0) => nombre(Math.abs(x) < 0.5 / 10 ** d ? 0 : x, 'fr', d), c2 = (x) => N(x, 2), sg = (x, d = 0) => (x >= 0.5 / 10 ** d ? '+' : '') + N(x, d);

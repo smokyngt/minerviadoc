@@ -1,6 +1,6 @@
 // Famille livres : livre-journal, livre des inventaires, inventaire physique, TVA de décembre 2025, option « débits »,
 // registre des travaux à façon, documentation des contrôles de facturation. Chiffres du moteur (compta.js).
-const O = require('../outils'), C = require('../catalogue'), { mentions } = require('../gabarits');
+const O = require('../../../lib/outils'), C = require('../catalogue'), { mentions } = require('../../../lib/gabarits');
 const { esc, date, nombre, cent, plus, jour, ouvre, p2, rng, signature, tampon, picto, MOIS } = O;
 const G = { ...C.SOCIETE }, RAF = 'Alix Montferran', ADR = G.adresse.map(esc).join(', ');
 const F = (x) => nombre(x), E0 = (x) => nombre(x, 'fr', 0), eur = (x) => F(x) + '\u00a0€', V = (x) => (x ? F(x) : ''), Q = (x) => nombre(x, 'fr', 1), som = (l, f) => cent(l.reduce((s, x) => s + f(x), 0)), maj = (s) => s[0].toUpperCase() + s.slice(1);

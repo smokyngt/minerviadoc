@@ -1,5 +1,5 @@
 // Construit les données métier : chaînes d'achat et de vente, comptes bancaires, puis le contenu de chaque document.
-const C = require('./catalogue'); const O = require('./outils');
+const C = require('./catalogue'); const O = require('../../lib/outils');
 const { rng, cent, jour, plus, ouvre, p2, iban } = O;
 
 const LIBELLES = [

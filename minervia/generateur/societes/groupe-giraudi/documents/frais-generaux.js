@@ -1,6 +1,6 @@
 // Frais généraux et pièces de banque : recettes du comptoir, chèques, cartes, loyer, énergie, télécom, carburant, péage,
 // assurances, logiciel, prêt, immobilisations, fonds de commerce, lettres de mission. Une pièce = une opération de K.base().
-const O = require('../outils'), C = require('../catalogue'), { G, mentions, legal } = require('../gabarits'), { LIBELLES } = require('../modele');
+const O = require('../../../lib/outils'), C = require('../catalogue'), { G, mentions, legal } = require('../../../lib/gabarits'), { LIBELLES } = require('../modele');
 const { rng, cent, esc, jour, plus, ouvre, p2, MOIS, nombre, picto, signature, tampon, codeBarres, qr } = O;
 const N = (x, d = 2) => nombre(x, 'fr', d), E = (x) => N(x) + '\u00a0€', D = (d) => O.date(d), DL = (d) => O.date(d, 'long'), DC = (d) => O.date(d, 'court'), AN = 2026;
 const som = (l, f = (x) => x) => cent(l.reduce((s, x) => s + f(x), 0)), exact = (a, b, q) => { if (Math.abs(a - b) > 0.004) throw new Error(`Écart ${q} : ${a} / ${b}`); return a; };

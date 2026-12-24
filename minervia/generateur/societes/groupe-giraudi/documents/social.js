@@ -1,6 +1,6 @@
 // Famille sociale : bulletins, déclaration aux caisses, livre de paie, registre du personnel, contrats, permis, rémunérations de l'année.
 // Tous les montants viennent de K.paie(m). Conformité : loi n° 638 et arrêté ministériel n° 58-150 (extraits officiels), voir MENTIONS.md.
-const O = require('../outils'), C = require('../catalogue'), { mentions } = require('../gabarits');
+const O = require('../../../lib/outils'), C = require('../catalogue'), { mentions } = require('../../../lib/gabarits');
 const { esc, date, nombre, picto, signature, rng, jour, plus, ouvre, cent, p2, MOIS } = O;
 const F = (x) => nombre(x, 'fr'), N = (x) => (x ? F(x) : '–'), nb = (x) => String(x).replace('.', ',');
 const tx = (t) => (t ? nombre(t, 'fr', [0, 1, 2, 3].find((n) => Math.abs(t * 10 ** n - Math.round(t * 10 ** n)) < 1e-6)) + ' %' : '–');

@@ -1,6 +1,6 @@
 // Famille fiscal, social et banque : journal de paie, TVA, transactions, virements, changement de RIB.
 // Tous les montants viennent du moteur (lib/compta.js). Pièces de banque ou d'administration : présentation neutre, sans émetteur.
-const O = require('../outils'), C = require('../catalogue'), { mentions } = require('../gabarits');
+const O = require('../../../lib/outils'), C = require('../catalogue'), { mentions } = require('../../../lib/gabarits');
 const { esc, date, nombre, picto, signature, tampon, codeBarres, rng, jour, plus, ouvre, cent, p2, MOIS } = O;
 const F = (x) => nombre(x, 'fr'), E0 = (x) => nombre(x, 'fr', 0), N = (x) => (x ? F(x) : '–'), tx = (t) => nombre(t, 'fr', [0, 1, 2].find((n) => Math.abs(t * 10 ** n - Math.round(t * 10 ** n)) < 1e-6) ?? 3) + ' %';
 const maj = (s) => s[0].toUpperCase() + s.slice(1), per = (m) => `${MOIS[m - 1]} 2026`, de = (m) => (/^[ao]/.test(MOIS[m - 1]) ? 'd’' : 'de ') + per(m);

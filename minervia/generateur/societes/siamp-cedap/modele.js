@@ -1,0 +1,134 @@
+// Construit les données métier : chaînes d'achat et de vente, comptes bancaires, puis le contenu de chaque document.
+const C = require('./catalogue'); const O = require('../../lib/outils');
+const { rng, cent, jour, plus, ouvre, p2, iban } = O;
+
+const LIBELLES = [
+  { ref: 'Réf.', des: 'Désignation', qte: 'Qté', un: 'Unité', pu: 'P.U. HT', tva: 'TVA', ht: 'Montant HT', totht: 'Total HT', totttc: 'Total TTC', net: 'Net à payer' },
+  { ref: 'Code art.', des: 'Libellé', qte: 'Quantité', un: 'U.', pu: 'PU net HT', tva: 'Tx', ht: 'Total HT', totht: 'Base HT', totttc: 'Montant TTC', net: 'NET À PAYER' },
+  { ref: 'Article', des: 'Produit', qte: 'Nombre', un: 'Cond.', pu: 'Prix HT', tva: 'TVA %', ht: 'Total HT', totht: 'Sous-total HT', totttc: 'Total TTC', net: 'Reste à régler' },
+  { ref: 'N°', des: 'Description', qte: 'Qté', un: 'Unité', pu: 'Prix unit. HT', tva: 'Taux', ht: 'Montant HT', totht: 'Montant hors taxes', totttc: 'Montant toutes taxes', net: 'À payer' },
+  { ref: 'Référence', des: 'Détail', qte: 'Qté', un: '', pu: 'Prix € HT', tva: 'T.V.A.', ht: 'Somme HT', totht: 'Total hors taxe', totttc: 'Total TTC', net: 'Total dû' },
+];
+
+// Prestataires de services : bon de service et attestation de service fait, pas de livraison
+const SERVICES = ['F14', 'F20'];
+const PROD = require('./production');
+// Comptes d'encaissement par gamme, imprimés sur les factures de vente
+const ENCAISSE = { mecanismes: 'SG02', robinetterie: 'SG02', supports: 'CFM01', pieces: 'CFM01' };
+const cle = (k) => [k.slice(0, -2), k.slice(-2)], ibanDe = (k) => iban('siamp-' + k, cle(k)[0]), bicDe = (b) => (b + 'XXXX').slice(0, 4) + 'MC00';
+
+module.exports = function modele(lignes) {
+  const nomsF = [...new Set(lignes.filter((l) => l.dossier === 'Fournisseur').map((l) => l.tiers))];
+  const nomsC = [...new Set(lignes.filter((l) => l.dossier === 'Client').map((l) => l.tiers))];
+  const banqueDe = {}; const moisDe = {};
+  // Les cas particuliers (avoirs, retards) sont ceux que liste le classeur.
+  const cas = (re) => new Set(lignes.filter((l) => re.test(l.typologie)).map((l) => (l.nom.match(/ ([FC]\d{3})-/) || [])[1]));
+  const avecAvoir = cas(/^Avoir/), enRetard = cas(/^Relance/);
+  for (const l of lignes) {
+    if (l.dossier !== 'Interne' && l.typologie.startsWith('RIB ')) banqueDe[l.tiers] = l.typologie.slice(4);
+    const m = l.typologie === 'Facture' && l.nom.match(/^(\d\d)-2026-Facture ([FC]\d+)-/); if (m) moisDe[m[2]] = { mois: +m[1], tiers: l.tiers };
+  }
+
+  function tiers(nom) {
+    const f = nomsF.indexOf(nom), k = f >= 0 ? f : nomsC.indexOf(nom), r = rng('siamp-tiers' + nom);
+    const slug = nom.replace(/^SARL | Monaco$/g, '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z]+/g, '-');
+    const base = { nom, denom: f >= 0 ? nom : nom + ' SARL', court: nom.replace(/^SARL | Monaco$/g, ''), adresse: [`${r.int(2, 48)} ${r.un(C.RUES)}`, '98000 Monaco'], tel: '+377 00 00 ' + p2(r.int(10, 99)) + ' ' + p2(r.int(10, 99)),
+      mail: `contact@${slug}.example`, site: `www.${slug}.example`, rci: `00 S ${r.int(10000, 99999)}`, tva: `FR 00 000 ${r.int(100, 999)} ${r.int(100, 999)}`, capital: r.un(['15 000', '30 000', '50 000', '150 000']),
+      contact: r.un(C.CONTACTS), banque: banqueDe[nom], iban: iban('siamp' + nom, banqueDe[nom]), bic: (banqueDe[nom] + 'XXXX').slice(0, 4) + 'MC00', code: (f >= 0 ? 'F' : 'C') + p2(k + 1) };
+    if (f >= 0) return { ...base, style: C.FOURNISSEURS[f] };
+    const [ens, pic] = C.NATURES[nom.split(' ')[0]], [c1, c2] = C.PALETTES[(k * 5 + Math.floor(k / 12)) % C.PALETTES.length], [t, x] = C.TYPOS[(k * 3) % C.TYPOS.length];
+    return { ...base, style: { g: C.GABARITS_CLIENT[(k * 4) % C.GABARITS_CLIENT.length], c1, c2, t, x, p: pic[Math.floor(k / 4) % pic.length], dt: r.un(['barre', 'long', 'point', 'court']), nb: r.un(['fr', 'fr', 'colle', 'apos']), lab: k % 5, ens, tag: C.TAGS[nom.split(' ')[0]] } };
+  }
+  const enseigne = (e, contact) => { const s = C.ENSEIGNES[e], k = ENCAISSE[e]; return { nom: s.nom, court: C.SOCIETE.nom, denom: C.SOCIETE.denom, enseigne: s.nom, adresse: s.adr, tel: '+377 00 00 57 ' + (30 + Object.keys(C.ENSEIGNES).indexOf(e)), mail: `${s.nom.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()}@sirocane.example`, site: 'www.sirocane.example', rci: C.SOCIETE.rci, tva: C.SOCIETE.tva, capital: C.SOCIETE.capital, contact: contact || 'Victor Allauch', banque: cle(k)[0], iban: ibanDe(k), bic: bicDe(cle(k)[0]), code: C.SOCIETE.code, style: s }; };
+
+  const memo = {};
+  // Avant de lire une affaire : numéros de vente continus, lots fabriqués, quantités de matières achetées
+  let prod = null;
+  const preparer = () => { if (prod) return; const V = Object.keys(moisDe).filter((x) => x[0] === 'C').map(calculer), A = Object.keys(moisDe).filter((x) => x[0] === 'F').map(calculer); prod = PROD(V);
+    V.sort((a, b) => a.d.facture - b.d.facture || a.n - b.n).forEach((c, i) => { c.no.facture = `SC26-${String(i + 1).padStart(4, '0')}`; for (const l of c.L) l.lot = prod.lotVendu(l.ref, c.mois); });
+    V.filter((c) => c.av).forEach((c, i) => { c.no.avoir = `SA26-${String(i + 1).padStart(4, '0')}`; });
+    prod.quantites(A); for (const c of A) chiffrer(c); prod.relier(A); for (const c of V) if (c.av) for (const l of c.av.l) l.lot = c.L[0].lot; };
+  const chiffrer = (c) => { for (const l of c.L) l.ht = cent(l.q * l.pu); c.tot = totaux(c.L); if (c.av) { const l0 = c.L[0], k = Math.max(1, Math.round(l0.q * 0.12)); c.av = { k, l: [{ ...l0, q: k, ht: cent(k * l0.pu) }] }; c.av.tot = totaux(c.av.l); } c.regle = cent(c.tot.ttc - (c.av ? c.av.tot.ttc : 0)); };
+  const chaine = (num) => { preparer(); return calculer(num); };
+  function calculer(num) {
+    if (memo[num]) return memo[num];
+    const { mois, tiers: nom } = moisDe[num], r = rng('siamp-chaine' + num), n = +num.slice(1), achat = num[0] === 'F', t = tiers(nom), ens = enseigne(t.style.ens, achat ? 'Milan Estagnol' : 'Victor Allauch');
+    const cat = achat ? t.style.art : C.VENTES[t.style.ens];
+    const nb = Math.min(cat.length, r.int(achat ? 3 : 2, cat.length));
+    const L = r.melange(cat).slice(0, nb).map(([ref, des, sub, un, pu, tva, a, b]) => { const pas = achat ? 1 : a >= 100 ? 25 : 5, q = Math.round(r.int(a, b) / pas) * pas, px = cent(pu * (1 + (r.int(-3, 3) / 100)));
+      return { ref, des, sub, un, pu: px, tva, q, ht: cent(q * px), lot: 'L' + r.int(26000, 26999), dlc: null, temp: '' }; });
+    const service = achat && SERVICES.includes(t.code), ferme = !service; // livraison de biens, sinon prestation
+    const df = ouvre(jour(2026, mois, r.int(3, 24))), delai = achat ? t.style.delai : r.un([30, 30, 45, 60]);
+    const d = { facture: df, devis: ouvre(plus(df, -r.int(12, 18))), bdc: ouvre(plus(df, -r.int(7, 10))), da: ouvre(plus(df, -r.int(19, 23))), bl: ouvre(plus(df, -r.int(1, 3))), ech: plus(df, delai) };
+    // Facture émise dès la livraison, au plus tard à la fin du même mois (Code des taxes, art. 71, I, 3°)
+    if (d.bl.getUTCMonth() !== d.facture.getUTCMonth()) d.bl = d.facture;
+    if (service) for (const l of L) l.lot = '';
+    const retard = enRetard.has(num); d.paie = ouvre(plus(d.ech, retard ? r.int(24, 38) : achat ? 0 : r.int(-3, 5))); d.relance = ouvre(plus(d.ech, 10));
+    // Cas avec avoir : la première ligne est facturée au-delà de la quantité acceptée.
+    const avoir = avecAvoir.has(num); if (avoir && d.paie < ouvre(plus(df, 11))) d.paie = ouvre(plus(df, 11)); // on attend l'avoir pour payer le net
+    const tot = totaux(L), seq = 100 + O.hash('siamp' + nom) % 700 + n * 3, a26 = '26';
+    const fmt = [`FA-2026-${seq}`, `26/${String(seq).padStart(5, '0')}`, `F${a26}${p2(mois)}${seq}`, `${seq}-${p2(mois)}`, `FC26.${seq}`][O.hash(nom) % 5];
+    const no = { devis: `DV${String(d.devis.getUTCFullYear()).slice(2)}-${achat ? seq + 41 : String(n).padStart(4, '0')}`, bdc: achat ? `CF26-${p2(mois)}-${String(n).padStart(3, '0')}` : `BC ${seq + 17}`, bl: `${ferme ? 'BL' : 'BS'}${achat ? ' ' + (seq + 1200) : '26-' + String(n).padStart(4, '0')}`, facture: achat ? fmt : null, da: `DA-${String(n).padStart(3, '0')}`, br: `${service ? 'ASF' : 'BR'}-${String(n).padStart(4, '0')}`, avoir: achat ? `AV${a26}-${seq}` : null, vir: `VIR26${p2(mois)}${String(n).padStart(3, '0')}` };
+    let av = null;
+    if (avoir) { const l0 = L[0], k = Math.max(1, Math.round(l0.q * 0.12)); av = { k, l: [{ ...l0, q: k, ht: cent(k * l0.pu) }] }; av.tot = totaux(av.l); }
+    return (memo[num] = { num, n, achat, ferme, service, mois, tiers: t, ens, L, d, tot, no, av, delai, retard, regle: cent(tot.ttc - (av ? av.tot.ttc : 0)) });
+  }
+  function totaux(L) {
+    const b = {}; for (const l of L) b[l.tva] = cent((b[l.tva] || 0) + l.ht);
+    const tva = Object.entries(b).sort((x, y) => x[0] - y[0]).map(([t, base]) => ({ taux: +t, base, montant: cent(base * t / 100) }));
+    const ht = cent(tva.reduce((s, x) => s + x.base, 0)), mt = cent(tva.reduce((s, x) => s + x.montant, 0));
+    return { ht, tva, mt, ttc: cent(ht + mt) };
+  }
+
+  // ---- Comptabilité : banque, paie, TVA, balance (compta.js) ----
+  let cp = null; const K = () => cp || (cp = require('./compta')({ chaine, moisDe, production: () => { preparer(); return prod; } }));
+  const { COMPTES } = require('./compta'), releve = (c, m) => K().releve(c, m);
+
+  // ---- Contenu d'un document commercial ----
+  const ferme = (c) => c.ferme;
+  // Où la prestation est faite : toujours dans les locaux de la société (quai d'expédition ou atelier)
+  const lieu = (c, ach) => c.service ? [C.SOCIETE.nom, ...(c.tiers.code === 'F14' ? C.ENSEIGNES.supports.adr : C.SOCIETE.adresse)].join(', ') : [ach.court, ...ach.adresse].join(', ');
+  const brut = (c) => { const net = c.L.reduce((s, l) => s + l.q * C.POIDS[l.ref], 0), palettes = Math.max(1, Math.ceil(net / 320)), colis = c.L.reduce((s, l) => s + Math.ceil(l.q / (C.POIDS[l.ref] > 5 ? 1 : C.POIDS[l.ref] > 1 ? 10 : 50)), 0); return { palettes, colis, poids: Math.ceil((net + palettes * 22) * 10) / 10 }; };
+  const PRIX = ['ref', 'des', 'q', 'un', 'pu', 'tva', 'ht'];
+  function commercial(typ, c) {
+    const F = c.tiers, G = c.ens, o = (emet, dest, style, x) => ({ genre: 'commercial', typ, em: emet, de: { ...dest, nom: dest.denom, adresse: dest.enseigne ? [dest.enseigne, ...dest.adresse] : dest.adresse, tvaVisible: /^(Facture|Avoir)/.test(typ) }, s: style, lab: LIBELLES[style.lab], lignes: c.L, cols: PRIX, tot: c.tot, chaine: c, encarts: [], signe: [], ...x });
+    const [vend, ach] = c.achat ? [F, G] : [G, F];
+    const pay = { iban: vend.iban, bic: vend.bic, banque: C.BANQUES[vend.banque].nom };
+    const cond = `Paiement à ${c.delai} jours par virement.`;
+    switch (typ) {
+      case 'Devis': return o(vend, ach, vend.style, { titre: 'Devis', no: c.no.devis, date: c.d.devis, meta: [['Valable jusqu’au', plus(c.d.devis, 30)], ['Votre contact', vend.contact]], note: `${cond} Prix fermes pendant 30 jours.`, signe: ['Bon pour accord, date et signature'], encarts: [['Conditions', c.service ? 'Intervention sous 5 jours ouvrés après accord. Toute prestation ajoutée fait l’objet d’un nouveau devis.' : 'Livraison comprise à Monaco. Délai de 8 jours ouvrés après accord, selon stock. Quantités arrondies au conditionnement.']] });
+      case 'BDC': return o(ach, vend, ach.style, { titre: 'Bon de commande', no: c.no.bdc, date: c.d.bdc, meta: [['Suivant devis', c.no.devis], [ferme(c) ? 'Livraison souhaitée' : 'Exécution souhaitée', c.d.bl]], note: `${cond} Merci de rappeler le numéro de commande sur vos documents.`, encarts: [[ferme(c) ? 'Lieu de livraison' : 'Lieu d’exécution', lieu(c, ach)]], signe: ['Validé par ' + ach.contact], paraphe: ach.contact, destTitre: 'Fournisseur' });
+      case 'BDL': { const st = { ...vend.style, g: vend.style.bl || vend.style.g };
+        return o(vend, ach, st, { titre: 'Bon de livraison', no: c.no.bl, date: c.d.bl, tot: null, cols: ['ref', 'des', 'q', 'un', 'lot'], meta: [['Commande', c.no.bdc], ['Expédié le', c.d.bl], ['Tournée', 'T' + (1 + c.n % 6)]], encarts: c.achat ? [] : [['Traçabilité', 'Le numéro de lot figure sur chaque carton. Le garder avec ce bon pour toute demande de garantie.']], note: 'Réserves à noter sur ce bon au moment de la livraison.', signe: ['Livreur', 'Réception, nom et cachet'], paraphe: vend.contact, paraphe2: ach.contact, tampon: ['Reçu', O.date(c.d.bl)], bl: true }); }
+      case 'BDS': return o(vend, ach, vend.style, { titre: 'Bon de service', no: c.no.bl.replace('BL', 'BS'), date: c.d.bl, tot: null, cols: ['ref', 'des', 'q', 'un', 'fait'], meta: [['Commande', c.no.bdc], ['Intervenant', vend.contact], ['Horaires', `${8 + c.n % 3} h 00 – ${15 + c.n % 4} h 30`]], encarts: [['Lieu d’exécution', lieu(c, ach)], ['Observations', 'Prestation réalisée conformément à la commande. Aucune réserve du client.']], signe: ['Intervenant', 'Client, service fait'], paraphe: vend.contact, paraphe2: ach.contact, bl: true });
+      case 'Facture': return o(vend, ach, vend.style, { titre: 'Facture', no: c.no.facture, date: c.d.facture, ech: c.d.ech, meta: [['Commande', c.no.bdc], [ferme(c) ? 'Livraison' : 'Bon de service', ferme(c) ? c.no.bl : c.no.bl.replace('BL', 'BS')], [ferme(c) ? 'Livré le' : 'Achevé le', c.d.bl], ['Échéance', c.d.ech]], pay, talon: O.hash(vend.nom + 't') % 2 === 0 && c.L.length < 7, note: `${cond} En cas de retard, intérêts au taux légal monégasque à compter de la mise en demeure.`, net: true });
+      case 'Demande d’achat': return o(G, { ...G, nom: 'Service achats', adresse: [C.SOCIETE.nom] }, { ...G.style, g: 'formulaire' }, { titre: 'Demande d’achat', no: c.no.da, date: c.d.da, meta: [['Demandeur', G.contact], ['Besoin pour le', c.d.bl], ['Fournisseur envisagé', F.court]], cols: ['des', 'q', 'un', 'ht'], note: 'Montant estimé, à confirmer par devis.', signe: ['Demandeur', 'Responsable budget'], paraphe: G.contact, paraphe2: 'Agathe Corvalan', tampon: ['Accordé', O.date(plus(c.d.da, 1))], budget: true });
+      case 'Bon de réception': return o(G, F, { ...G.style, g: 'reception' }, { titre: 'Bon de réception', no: c.no.br, date: c.d.bl, tot: null, meta: [['Commande', c.no.bdc], ['Bon de livraison', c.no.bl], ['Quai', 'Q' + (1 + c.n % 4)]], cols: ['ref', 'des', 'q', 'recu', 'ecart', 'un', 'lot'], signe: ['Réceptionnaire'], paraphe: 'Nadia Peyresq', destTitre: 'Reçu de', encarts: c.av ? [['Écart constaté', `${O.qte(c.av.k)} ${c.L[0].un} en moins sur « ${c.L[0].des} ». Avoir à demander.`]] : [] });
+      case 'Attestation de service fait': return o(G, F, { ...G.style, g: 'reception' }, { titre: 'Attestation de service fait', no: c.no.br, date: c.d.bl, tot: null, meta: [['Commande', c.no.bdc], ['Bon de service', c.no.bl], ['Service constaté le', c.d.bl]], cols: ['ref', 'des', 'q', 'recu', 'ecart', 'un'], signe: ['Responsable du service'], paraphe: G.contact, destTitre: 'Prestataire', encarts: [['Constat', c.av ? `${O.qte(c.av.k)} ${c.L[0].un} non réalisé sur « ${c.L[0].des} ». Avoir à demander.` : 'Prestation réalisée conformément à la commande. Elle peut être facturée.']] });
+      case 'Demande d’avoir': return o(G, F, { ...G.style, g: 'courrier' }, { titre: 'Demande d’avoir', no: 'DAV-' + c.num, date: plus(c.d.facture, 3), lignes: c.av.l, tot: c.av.tot, meta: [['Facture', c.no.facture], ['Réception', c.no.br]], intro: `Votre facture ${c.no.facture} du ${O.date(c.d.facture, 'long')} porte sur une quantité supérieure à celle que nous avons acceptée à la livraison. Merci de nous adresser un avoir pour la différence.`, fin: 'Le règlement sera effectué déduction faite de cet avoir.', paraphe: G.contact });
+      case 'Avoir fournisseur': case 'Avoir client': return o(vend, ach, vend.style, { titre: 'Avoir', no: c.no.avoir, date: plus(c.d.facture, 7), lignes: c.av.l, tot: c.av.tot, meta: [['Facture d’origine', c.no.facture], ['Du', c.d.facture], [ferme(c) ? 'Livré le' : 'Achevé le', c.d.bl]], note: `Avoir à déduire de la facture ${c.no.facture}. Motif : ${c.achat ? 'quantité livrée inférieure' : 'retour de marchandise accepté'}.`, avoir: true });
+      case 'Relance de paiement': return o(G, F, { ...G.style, g: 'courrier' }, { titre: 'Relance de paiement', no: 'REL-' + c.num, date: c.d.relance, lignes: null, tot: null, meta: [['Facture', c.no.facture], ['Échéance', c.d.ech]], intro: `Sauf erreur de notre part, la facture ${c.no.facture} du ${O.date(c.d.facture, 'long')}, arrivée à échéance le ${O.date(c.d.ech, 'long')}, reste impayée. Merci de procéder à son règlement sous huit jours.`, somme: c.tot.ttc, pay, fin: 'Si votre paiement a été émis entre-temps, merci de ne pas tenir compte de ce courrier.', paraphe: G.contact });
+      case 'Bon d’expédition et transport': { const b = brut(c); return o(G, F, { ...G.style, g: 'expedition' }, { titre: 'Bon d’expédition et transport', poids: b.poids, no: 'EXP26-' + String(c.n).padStart(4, '0'), date: c.d.bl, tot: null, cols: ['ref', 'des', 'q', 'un', 'lot'], meta: [['Commande', c.no.bdc], ['Véhicule', 'Utilitaire ' + (1 + c.n % 3)], ['Colis', String(b.colis)], ['Palettes', b.palettes + (b.palettes > 1 ? ' palettes' : ' palette')]], signe: ['Expéditeur', 'Transporteur', 'Destinataire'], paraphe: 'Nadia Peyresq', destTitre: 'Livrer à' }); }
+      case 'Avis de paiement': return { genre: 'avis', typ, em: G, de: F, chaine: c, s: G.style, no: c.no.vir, date: c.d.paie, variante: c.n % 3, tot: c.tot };
+    }
+    return null;
+  }
+
+  // Aiguillage d'une ligne du classeur vers un document. Renvoie null si la typologie n'est pas encore prise en charge.
+  // Modèles ajoutés par famille : un fichier par famille dans documents/ (voir documents/LISEZMOI.md)
+  let libres = null; const dossierDocs = require('path').join(__dirname, 'documents');
+  const charger = () => { if (libres) return; libres = {}; for (const f of require('fs').readdirSync(dossierDocs).filter((x) => x.endsWith('.js')).sort()) try { Object.assign(libres, require('./documents/' + f)(api)); } catch (e) { console.error(`Famille ${f} ignorée : ${e.message}`); } };
+  function construire(l) {
+    charger(); const f = libres[l.typologie]; if (f) { const n = l.nom.match(/ ([FC]\d{3})-/), t = l.nom.match(/^T(\d)-/), mm = l.nom.match(/^(\d\d)-2026/); const d = f(l, { mois: mm ? +mm[1] : null, trimestre: t ? +t[1] : null, chaine: n && moisDe[n[1]] ? chaine(n[1]) : null, tiers: l.dossier === 'Interne' ? null : tiers(l.tiers) }); return d && (d.genre ? d : { genre: 'libre', ...d, typ: l.typologie }); }
+    const m = l.nom.match(/ ([FC]\d{3})-/);
+    if (m && moisDe[m[1]]) return commercial(l.typologie, chaine(m[1]));
+    if (l.dossier === 'Interne') {
+      let x = l.typologie.match(/^RIB ([A-Z]+) (\d\d)$/); const tit = { nom: C.SOCIETE.denom, adresse: C.SOCIETE.adresse }; if (x) return { genre: 'rib', typ: 'RIB', b: x[1], tit, iban: ibanDe(x[1] + x[2]), bic: bicDe(x[1]), variante: +x[2] - 1, compte: COMPTES[x[1] + x[2]].nom };
+      x = l.typologie.match(/^Relevé bancaire ([A-Z]+) (\d\d)$/); if (x) return { genre: 'releve', typ: 'Relevé bancaire', b: x[1], tit, bic: bicDe(x[1]), variante: +x[2] - 1, r: releve(x[1] + x[2], +l.nom.slice(0, 2)) };
+      if (l.typologie === 'Note de frais et justificatifs') return { genre: 'frais', typ: l.typologie, mois: +l.nom.slice(0, 2) };
+    } else if (l.typologie.startsWith('RIB ')) { const t = tiers(l.tiers), b = l.typologie.slice(4); return { genre: 'rib', typ: 'RIB', b, tit: t, iban: t.iban, bic: t.bic, variante: 3 + Object.keys(C.BANQUES).indexOf(b), compte: 'Compte professionnel' }; }
+    return null;
+  }
+  const api = { construire, chaine, releve, tiers, enseigne, commercial, compta: K, nomsF, nomsC, moisDe, SERVICES, brut, ibanDe, bicDe, production: () => { preparer(); return prod; } }; return api;
+};
+module.exports.LIBELLES = LIBELLES;
