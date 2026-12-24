@@ -21,7 +21,7 @@ const metas = (d) => [['Date', d.date], ...d.meta];
 const dl = (d, sansDate) => `<dl>${(sansDate ? d.meta : metas(d)).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${val(v, d.s)}</dd></div>`).join('')}</dl>`;
 const adr = (t, x = '') => `<div class="adr"><b>${esc(t.nom)}</b><br>${t.adresse.map(esc).join('<br>')}${t.tvaVisible ? '<br>TVA ' + esc(t.tva) : ''}${x}</div>`;
 // Mentions d'identité en tête : forme et capital, puis numéro au répertoire du commerce et de l'industrie (loi monégasque n° 721, art. 18)
-const societe = (e) => `${esc(e.enseigne ? 'Enseigne de ' + e.denom : e.denom)} au capital de ${esc(e.capital).replace(' ', '\u00a0')}\u00a0€`;
+const societe = (e) => `${esc(e.enseigne ? (C_SOC.marque || 'Enseigne') + ' de ' + e.denom : e.denom)} au capital de ${esc(e.capital).replace(' ', '\u00a0')}\u00a0€`;
 const rci = (e) => `RCI Monaco ${esc(e.rci)}`;
 const mentions = (e) => `<span class="id">${societe(e)}<br><b>${rci(e)}</b></span>`;
 const ident = (d) => esc(d.s.tag) + mentions(d.em);

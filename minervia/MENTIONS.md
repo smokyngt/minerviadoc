@@ -113,3 +113,10 @@ Cinq relectures indépendantes ont confronté les documents aux textes. Principa
 ## Numéros fictifs
 
 Le RCI (`00 S 00000`) et la TVA (`FR 00 000 000 000`) respectent la forme observée, mais commencent volontairement par `00`.
+
+## Particularités de SIAMP-CEDAP (Sirocane-Cédrat)
+
+- **TVA :** toutes les ventes sont des livraisons de biens à Monaco, à 20 %. La taxe est due à la livraison ; l'option « d'après les débits » n'a pas lieu d'être.
+- **Prestataires :** transport (F14) et maintenance (F20) ont un bon de service, et leur TVA est déduite au paiement.
+- **Production :** aucune norme ni certification réelle n'est citée. Les essais suivent des « procédures internes » inventées.
+- **À valider en plus :** la forme des fiches de données de sécurité et des bordereaux de déchets à Monaco, la périodicité des vérifications d'équipements, et la valorisation des stocks au coût standard (55 % du prix de vente).

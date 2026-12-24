@@ -4,8 +4,8 @@ const O = require('../../lib/outils'), C = require('./catalogue'); const { rng, 
 const AN = 2026, finMois = (m) => jour(AN, m + 1, 0), somme = (l, f) => cent(l.reduce((s, x) => s + f(x), 0));
 
 // Neuf comptes dans trois banques. Clé : banque + numéro, comme dans le classeur (RIB SG 01 → SG01)
-const COMPTES = { SG01: { nom: 'Compte courant fournisseurs', solde: 214680.4 }, SG02: { nom: 'Compte encaissements Cascadel et Flotéa', solde: 188412.65 }, SG03: { nom: 'Compte salaires et caisses sociales', solde: 74205.18 },
-  CFM01: { nom: 'Compte encaissements Murélis et Siphoria', solde: 146930.22 }, CFM02: { nom: 'Compte frais généraux', solde: 41870.75 }, CFM03: { nom: 'Compte réserve de trésorerie', solde: 180000 },
+const COMPTES = { SG01: { nom: 'Compte courant fournisseurs', solde: 214680.4 }, SG02: { nom: 'Compte encaissements Cascadel et Flotéa', solde: 288412.65 }, SG03: { nom: 'Compte salaires et caisses sociales', solde: 74205.18 },
+  CFM01: { nom: 'Compte encaissements Murélis et Siphoria', solde: 146930.22 }, CFM02: { nom: 'Compte frais généraux', solde: 41870.75 }, CFM03: { nom: 'Compte réserve de trésorerie', solde: 430000 },
   CMB01: { nom: 'Compte impôts et taxes', solde: 36540.9 }, CMB02: { nom: 'Compte emprunt et équipement', solde: 28310.06 }, CMB03: { nom: 'Compte carte d’entreprise', solde: 6240.33 } };
 const LIBRE = { SG: 1, CFM: 2, CMB: 3 }, compteBanque = (k) => `512${LIBRE[k.slice(0, -2)]}${k.slice(-2)}`; // SG01 → 512101, CFM02 → 512202
 const FILIALE = { nom: 'Cédrat Immobilier', denom: 'Cédrat Immobilier SARL', activite: 'Location d’ateliers et d’entrepôts équipés', adresse: ['11 voie des Ateliers', '98000 Monaco'], capital: '200 000', rci: '00 S 05812', tva: 'FR 00 000 581 200', part: 90, titres: 180000, parts: 2000, nominal: 100, gerant: 'Théo Valcluse', constituee: jour(2018, 9, 12), associes: [['Sirocane-Cédrat SAM', 1800, 90], ['Solène Marquisat', 100, 5], ['Théo Valcluse', 100, 5]], adresseLocaux: 'Bâtiment C, 11 voie des Ateliers', surface: 1150, loyerHT: 9500 };

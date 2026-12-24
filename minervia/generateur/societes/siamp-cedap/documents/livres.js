@@ -122,3 +122,13 @@ module.exports = (M) => {
 
   return D;
 };
+
+// ---- Exercice 2025, source unique (comptes annuels 2025, rapports, clôture). Le moteur fournit bénéfice, stock final, paie, amortissements
+// et intérêts ; les autres frais sont fixés ici et les ventes s'en déduisent. À lire par require('./livres').exercice2025(K).
+const exercice2025 = (K) => { const som2 = (l) => cent(l.reduce((s, x) => s + x, 0)), an25 = K.PRET.tableau.filter((x) => x.date.getUTCFullYear() === 2025), s1 = K.stocks(0), IM = K.IMMOS.map((x) => { const dot = cent(x.brut / x.duree); return { ...x, dot, a0: cent(x.amort - dot) }; });
+  const o = { an: 2025, stockDebut: { matieres: 58912.4, finis: 204655.1 }, stockFin: { matieres: s1.matieres, finis: s1.finis }, stock1: s1.valeur, achats: 331408.75, prod: 88214.3, pret0: an25[0].avant, immos: IM, dot: som2(IM.map((x) => x.dot)), interets: som2(an25.map((x) => x.interets)), interetsRecus: 1540.2 };
+  o.stock0 = cent(o.stockDebut.matieres + o.stockDebut.finis);
+  o.frais = [['Personnel et caisses sociales', cent(12 * K.paie(1).cout)], ['Loyer des locaux', cent(12 * K.FILIALE.loyerHT)], ['Énergie et fournitures administratives', 51936.4], ['Déchets et vérifications périodiques', 4018.6], ['Assurances et abonnements logiciels', 32295.4], ['Honoraires', 21000], ['Transports, déplacements et réceptions', 10240.75], ['Télécommunications et services bancaires', 4512.3], ['Amortissements', o.dot], ['Intérêts de l’emprunt, moins les intérêts reçus', cent(o.interets - o.interetsRecus)]];
+  o.ft = som2(o.frais.map((x) => x[1])); o.cout = cent(o.stock0 + o.achats + o.prod - o.stock1); o.net = K.RESULTAT0; o.brut = cent(o.net + o.ft); o.vt = cent(o.brut + o.cout);
+  const parts = [['Cascadel', 0.334], ['Flotéa', 0.257], ['Murélis', 0.214]].map(([g, t]) => [g, cent(o.vt * t)]); o.ventes = [...parts, ['Siphoria', cent(o.vt - som2(parts.map((x) => x[1])))]]; return o; };
+module.exports.exercice2025 = exercice2025;
