@@ -8,14 +8,17 @@ function rng(graine) {
   f.melange = (liste) => { const l = [...liste]; for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(f() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } return l; };
   return f;
 }
-const cent = (x) => Math.round((x + Number.EPSILON) * 100) / 100;
+const cent = (x) => { const y = Math.round((Math.abs(x) + 1e-9) * 100) / 100; return x < 0 ? -y || 0 : y; }; // demi-centime au plus loin de zéro
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const p2 = (n) => String(n).padStart(2, '0');
 const jour = (a, m, j) => new Date(Date.UTC(a, m - 1, j));
 const plus = (d, n) => new Date(d.getTime() + n * 864e5);
-const ouvre = (d) => { const w = d.getUTCDay(); return w === 0 ? plus(d, 1) : w === 6 ? plus(d, 2) : d; };
+// Jours fériés à Monaco, de décembre 2025 à janvier 2027 (Sainte-Dévote, Fête-Dieu et Fête du Prince comprises)
+const FERIES = new Set(['2025-12-08', '2025-12-25', '2026-01-01', '2026-01-27', '2026-04-06', '2026-05-01', '2026-05-14', '2026-05-25', '2026-06-04', '2026-08-15', '2026-11-01', '2026-11-02', '2026-11-19', '2026-12-08', '2026-12-25', '2027-01-01', '2027-01-27']);
+const estOuvre = (d) => d.getUTCDay() % 6 !== 0 && !FERIES.has(d.toISOString().slice(0, 10));
+const ouvre = (d) => { while (!estOuvre(d)) d = plus(d, 1); return d; };
 const iso = (d) => d.toISOString().slice(0, 10);
 function date(d, f = 'barre') {
   const [a, m, j] = [d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()];
@@ -31,7 +34,9 @@ function nombre(x, f = 'fr', dec = 2) {
 const qte = (x) => (Number.isInteger(x) ? String(x) : nombre(x, 'fr', x * 10 % 1 ? 2 : 1));
 
 // IBAN volontairement invalide : la clé de contrôle « 00 » n'existe jamais.
-function iban(graine) { const r = rng('iban' + graine); let s = 'MC00'; for (let i = 0; i < 23; i++) s += r.int(0, 9); return s.replace(/(.{4})/g, '$1 ').trim(); }
+// Code banque et code guichet : fixes pour chaque banque fictive
+const CODES = { BNP: '9010100010', CFM: '9020200021', SG: '9030300032', CMB: '9040400043', BPCE: '9050500054' };
+function iban(graine, banque) { const r = rng('iban' + graine); let s = 'MC00' + CODES[banque || 'BNP']; for (let i = 0; i < 13; i++) s += r.int(0, 9); return s.replace(/(.{4})/g, '$1 ').trim(); }
 
 function codeBarres(g, h = 34, w = 170) {
   const r = rng('cb' + g); let x = 0, o = '';
@@ -88,4 +93,4 @@ const PICTO = {
 };
 const picto = (n, t = 40, c = 'currentColor') => `<svg class="picto" viewBox="0 0 48 48" width="${t}" height="${t}" fill="currentColor" style="color:${c}">${PICTO[n] || PICTO.losange}</svg>`;
 
-module.exports = { hash, rng, cent, esc, MOIS, p2, jour, plus, ouvre, iso, date, nombre, qte, iban, codeBarres, qr, signature, tampon, picto };
+module.exports = { estOuvre, hash, rng, cent, esc, MOIS, p2, jour, plus, ouvre, iso, date, nombre, qte, iban, codeBarres, qr, signature, tampon, picto };

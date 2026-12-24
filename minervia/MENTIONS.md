@@ -50,6 +50,61 @@ Le classement des prestations d'abattage est notre lecture du texte, à confirme
 - NIS : non obligatoire, absent.
 - Indemnité forfaitaire de 40 € : règle française, retirée.
 
+## Documents internes, juridiques et sociaux
+
+Ces points reposent sur des **extraits de recherche** (sites officiels non accessibles pendant la préparation), sauf mention « texte lu ».
+
+| Sujet | Source | Application |
+|---|---|---|
+| Déclaration mensuelle de TVA, avant le 25, arrondie à l'euro | Code des taxes, art. 41, 70, 101 ; annexe, art. A-139, A-144 (texte lu) | « État préparatoire », sans imiter le formulaire officiel |
+| TVA des taxis non déductible | annexe, art. A-73 (texte lu) | notes de frais |
+| Facture corrigée | art. 71, I, 5° (texte lu) | série `FR26-`, « annule et remplace » |
+| Importation | art. 51-0 B, 70, 83, 85 (texte lu) | 12 récapitulatifs, au nom du fournisseur importateur |
+| SARL : gérant, associés, capital | Code de commerce, art. 35-1 à 35-4 (texte lu) | contrats et justificatifs |
+| Transport, lettre de voiture | Code de commerce, art. 64 à 73 (texte lu) | contrat du transporteur |
+| Impôt sur les bénéfices | ordonnance n° 3.152 du 19/03/1964 | note annuelle : non soumis, tout le chiffre d'affaires est à Monaco |
+| Assemblée et commissaires aux comptes | loi n° 408 du 20/01/1945, modifiée | clôture et comptes annuels |
+| Droit des sociétés | loi n° 1.573 du 8/04/2025 ; loi n° 1.596 du 9/10/2026 | non citées sur les documents |
+| Données personnelles | loi n° 1.565 du 3/12/2024 (APDP) | contrats, fiches |
+| Sécurité alimentaire | loi n° 1.330 du 8/01/2007 ; ordonnance n° 1.940 du 6/11/2008 | production et lots |
+| Paie | 39 h par semaine, 169 h par mois, indemnité de 5 %, CCSS, CAR, CMRC, chômage | journal de paie |
+
+Taux de paie utilisés en 2026 (extraits des Caisses Sociales et des arrêtés) : CCSS 13,45 % employeur, médecine du travail et garantie des salaires comprises ; CAR 6,85 % salarié et 8,33 % puis 8,39 % employeur ; CMRC tranche 1 à 4,008 % et 6,012 %, tranche 2 à 9,716 % et 14,574 % ; chômage 2,40 % et 4 %. Les plafonds changent au 1er octobre. Salaire minimum : 12,02 €, 12,31 € en juin, 12,51 € en décembre.
+
+## Audit du 23 décembre 2026
+
+Cinq relectures indépendantes ont confronté les documents aux textes. Principales corrections :
+
+| Point | Règle | Source |
+|---|---|---|
+| Total de TVA sur les factures à deux taux | « montant de la taxe à payer » et détail par taux | annexe, art. A-153 bis, 11° (texte lu) |
+| TVA des services à la facturation | option « d'après les débits », sur autorisation | art. 40, 2, c ; annexe, art. A-64 (texte lu) |
+| TVA des frais généraux | déduction seulement si la facture est détenue | art. 42, II, 2, a (texte lu) |
+| Travaux à façon | registre spécial | art. 69, II ; annexe, art. A-150 et A-151 (texte lu) |
+| Contrôles de facturation | documentation permanente | art. 71, VI, 1° (texte lu) |
+| Livres | livre-journal et inventaire, cotés et paraphés | Code de commerce, art. 10 à 13 (texte lu, version 2023) |
+| Bulletin, livre de paie, registre du personnel | 11 mentions, visa de l'inspecteur | loi n° 638 ; arrêté n° 58-150 (extraits) |
+| Accidents du travail | assurance privée obligatoire | loi n° 636 (extrait) |
+| Bilan et compte de pertes et profits | formules types | ordonnance n° 3.167 de 1946 (extraits, structure à valider) |
+| Assemblée | dans les six mois, et deux mois au moins après la remise aux commissaires | loi n° 408, art. 34-1 et 34-2 (extraits) |
+| Cabinet comptable | société anonyme inscrite à l'Ordre | loi n° 1.231 (extrait) |
+| Intérêt légal | 2,8 % depuis le 1/02/2026, après mise en demeure | ordonnance n° 11.731 (extrait) |
+| Températures | viande hachée +2 °C au plus, congelé -18 °C ou moins | ordonnance n° 1.939 ; arrêté n° 2017-102 (extraits) |
+| SARL | forme créée en 2007 : aucune société plus ancienne | loi n° 1.331 (texte lu) |
+
+## À faire valider par un professionnel monégasque
+
+1. **TVA :** 5,5 % sur la découpe à façon (abattage compris) et sur toutes les ventes au comptoir ; déduction complète sur le carburant et le parking du fourgon.
+2. **Recettes du comptoir :** ventes comptées à la date de remise en banque ; tickets de 76 € et plus non joints.
+3. **Paie :** indemnité de 5 % sur tout le salaire, préavis, congés d'ancienneté, minimums de branche.
+4. **Accidents du travail :** taux de 2,4 % inventé pour la démonstration ; contribution de 3 % vue en extrait.
+5. **Comptes annuels :** intitulés des formules types, section XVI absente ; seuils de la loi n° 1.596 pour les comptes consolidés.
+6. **Société :** vote des conventions de l'article 44, quorum extraordinaire, enregistrement du bail et du fonds.
+7. **Douane :** positions, taux, préférences d'origine et format EORI.
+8. **Contrats :** délai de réclamation, responsabilité, juridiction selon le montant.
+9. **Données personnelles :** liste exacte des informations dues (loi n° 1.565) et durées de conservation.
+10. **Remises de fin d'année :** calculées, mais non inscrites dans les comptes au 31/12.
+
 ## Conservation
 
 - Factures et pièces : 6 ans (Code des taxes, art. 80). Livres de commerce : 10 ans (Code de commerce, art. 13).

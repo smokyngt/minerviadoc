@@ -24,7 +24,7 @@ const ENSEIGNES = {
 const FOURNISSEURS = [
   { p: 'vache', g: 'artisan', bl: 'carnet', c1: '#4b5320', c2: '#a3682a', t: 'Libre Baskerville', x: 'Libre Baskerville', dt: 'long', nb: 'fr', lab: 0, ens: 'viandes', delai: 15, tag: 'Éleveurs et négociants en bovins', support: 'pdf', art: [
     ['BV-100', 'Carcasse bœuf Charolais', 'Classement U3, maturation 21 j', 'kg', 7.85, 5.5, 280, 420], ['BV-112', 'Aloyau entier avec os', 'Race Aubrac', 'kg', 14.9, 5.5, 45, 90], ['BV-120', 'Train de côtes 5 os', 'Affinage 35 jours', 'kg', 19.6, 5.5, 30, 60], ['VE-020', 'Carré de veau 8 côtes', 'Élevé sous la mère', 'kg', 21.4, 5.5, 18, 40], ['AG-014', 'Agneau entier', 'Pâturage de Haute-Provence', 'kg', 12.3, 5.5, 32, 70], ['BV-131', 'Basse côte', 'Sans os, sous vide', 'kg', 13.2, 5.5, 20, 45]] },
-  { p: 'couteau', g: 'matrice', c1: '#1f2937', c2: '#5b8c5a', t: 'Courier Prime', x: 'Courier Prime', dt: 'court', nb: 'colle', lab: 1, ens: 'viandes', delai: 10, tag: 'Abattage et découpe agréés', support: 'pdf', art: [
+  { p: 'couteau', g: 'matrice', c1: '#1f2937', c2: '#5b8c5a', t: 'Courier Prime', x: 'Courier Prime', dt: 'court', nb: 'colle', lab: 1, ens: 'viandes', delai: 10, tag: 'Découpe et conditionnement agréés', support: 'pdf', art: [
     ['0100', 'PREST. ABATTAGE GROS BOVIN', '', 'tête', 86, 5.5, 4, 14, 'façon'], ['0104', 'PREST. ABATTAGE VEAU', '', 'tête', 52, 5.5, 3, 10, 'façon'], ['0210', 'DECOUPE PRIMAIRE', '', 'kg', 0.42, 5.5, 800, 2400, 'façon'], ['0230', 'DESOSSAGE ALOYAU', '', 'kg', 1.15, 5.5, 120, 380, 'façon'], ['0310', 'MISE SOUS VIDE', '', 'pièce', 0.65, 5.5, 90, 260, 'façon'], ['0400', 'RESSUAGE 48 H', '', 'carc.', 18, 5.5, 4, 14, 'façon'], ['0510', 'ANALYSE BACTERIOLOGIQUE', '', 'u', 64, 20, 1, 3], ['0600', 'ENLEVEMENT SOUS-PRODUITS', '', 'forf.', 145, 20, 1, 1]] },
   { p: 'flocon', g: 'suisse', c1: '#0b5cad', c2: '#7cc4ee', t: 'Inter', x: 'Inter', dt: 'point', nb: 'apos', lab: 3, ens: 'froid', delai: 30, tag: 'Froid professionnel', support: 'pdf', art: [
     ['CF-4200', 'Groupe de condensation 4,2 kW', 'Fluide R290, régulation numérique', 'pce', 3480, 20, 1, 2], ['EV-090', 'Évaporateur cubique', 'Dégivrage électrique', 'pce', 1190, 20, 1, 3], ['PT-210', 'Porte isotherme 100 × 210', 'Charnières inox', 'pce', 865, 20, 1, 2], ['SD-012', 'Sonde connectée température', 'Alerte SMS', 'pce', 138, 20, 2, 8], ['MO-SAV', 'Main-d’œuvre frigoriste', 'Déplacement inclus', 'h', 78, 20, 4, 16]] },
@@ -66,8 +66,8 @@ const FOURNISSEURS = [
 
 // Ce que le groupe vend, par enseigne
 const VENTES = {
-  viandes: [['GV-201', 'Côte de bœuf Black Angus', 'Origine États-Unis, maturée 30 j', 'kg', 38.9, 5.5, 12, 45], ['GV-214', 'Entrecôte Wagyu', 'Persillage 6-7', 'kg', 112, 5.5, 4, 12], ['GV-220', 'Filet de bœuf', 'Sans chaînette', 'kg', 46.5, 5.5, 8, 28], ['GV-233', 'Bavette d’aloyau', 'Sous vide', 'kg', 21.8, 5.5, 10, 40], ['GV-241', 'Steak haché façon bouchère', '180 g, lot de 20', 'lot', 42, 5.5, 8, 30], ['GV-255', 'Picanha', 'Origine Argentine', 'kg', 27.6, 5.5, 8, 25]],
-  selection: [['GS-08', 'Coffret viandes maturées', 'Assortiment 8 pièces', 'coff.', 189, 5.5, 4, 14], ['GS-15', 'Planche de charcuteries fines', 'Pour 10 personnes', 'pce', 74, 5.5, 6, 20], ['GS-22', 'Condiments maison', 'Lot de 12 bocaux', 'lot', 88, 5.5, 3, 10], ['GS-31', 'Vin rouge sélection', 'Carton de 6', 'ct', 132, 20, 3, 12], ['GS-40', 'Rôti de veau prêt à cuire', '', 'kg', 34.2, 5.5, 8, 24]],
+  viandes: [['GV-201', 'Côte de bœuf Black Angus', 'Origine États-Unis, maturée 30 j', 'kg', 38.9, 5.5, 12, 45], ['GV-214', 'Entrecôte Wagyu', 'Persillage 6-7', 'kg', 112, 5.5, 4, 12], ['GV-220', 'Filet de bœuf', 'Sans chaînette', 'kg', 46.5, 5.5, 8, 28], ['GV-233', 'Bavette d’aloyau', 'Sous vide', 'kg', 21.8, 5.5, 10, 40], ['GV-241', 'Steak haché façon bouchère, surgelé', '180 g, lot de 20', 'lot', 42, 5.5, 8, 30], ['GV-255', 'Picanha', 'Origine Argentine', 'kg', 27.6, 5.5, 8, 25]],
+  selection: [['GS-08', 'Coffret viandes maturées', 'Assortiment 8 pièces', 'coff.', 189, 5.5, 4, 14], ['GS-15', 'Charcuteries fines à trancher', 'Assortiment sous vide de 2 kg', 'pce', 74, 5.5, 6, 20], ['GS-22', 'Condiments maison', 'Lot de 12 bocaux', 'lot', 88, 5.5, 3, 10], ['GS-31', 'Vin rouge sélection', 'Carton de 6', 'ct', 132, 20, 3, 12], ['GS-40', 'Rôti de veau prêt à cuire, surgelé', '', 'kg', 34.2, 5.5, 8, 24]],
   conseil: [['GC-AUD', 'Audit de carte viande', 'Analyse des marges et des portions', 'jour', 780, 20, 1, 3], ['GC-FOR', 'Formation découpe', 'Groupe de 8 personnes', 'sess.', 640, 20, 1, 3], ['GC-AFF', 'Affinage à façon', 'Cave à 1,5 °C, 28 jours', 'kg', 3.4, 5.5, 60, 220, 'façon'], ['GC-MNU', 'Création de menu saisonnier', '', 'forf.', 920, 20, 1, 1], ['GC-SRV', 'Accompagnement au service', 'Soirée', 'soirée', 410, 20, 1, 4]],
   froid: [['GL-STK', 'Stockage positif +2 °C', 'Palette / semaine', 'pal.', 21.5, 20, 12, 60], ['GL-NEG', 'Stockage négatif -20 °C', 'Palette / semaine', 'pal.', 27.8, 20, 6, 40], ['GL-PIC', 'Préparation de commandes', '', 'colis', 1.35, 20, 120, 600], ['GL-LIV', 'Livraison dernier kilomètre', 'Véhicule électrique', 'tour', 95, 20, 3, 14], ['GL-ETQ', 'Réétiquetage traçabilité', '', 'colis', 0.42, 20, 100, 500]],
 };
@@ -75,13 +75,22 @@ const NATURES = { Boucherie: ['viandes', ['couteau', 'vache', 'flamme']], Restau
 
 // Banques fictives : les initiales reprennent celles du tableau de cadrage.
 const BANQUES = {
-  BNP: { nom: 'Banque Nérée de la Principauté', c1: '#12664f', c2: '#c9e4d8', t: 'Work Sans', p: 'vague' },
-  CFM: { nom: 'Comptoir Financier Mistral', c1: '#1b2a4a', c2: '#c4a35a', t: 'Libre Baskerville', p: 'losange' },
-  SG: { nom: 'Banque Sorgue & Garance', c1: '#8c1c2e', c2: '#222222', t: 'Archivo', p: 'soleil' },
-  CMB: { nom: 'Comptoir Maritime Bergance', c1: '#0d5c75', c2: '#e6b655', t: 'Cormorant Garamond', p: 'arche' },
-  BPCE: { nom: 'Banque des Ports, Calanques et Estérel', c1: '#5b2a86', c2: '#f28f3b', t: 'DM Sans', p: 'etoile' },
+  BNP: { nom: 'Banque Nérée de la Principauté', capital: '12 000 000', rci: '00 S 01012', c1: '#12664f', c2: '#c9e4d8', t: 'Work Sans', p: 'vague' },
+  CFM: { nom: 'Comptoir Financier Mistral', capital: '10 000 000', rci: '00 S 01026', c1: '#1b2a4a', c2: '#c4a35a', t: 'Libre Baskerville', p: 'losange' },
+  SG: { nom: 'Banque Sorgue & Garance', capital: '15 000 000', rci: '00 S 01033', c1: '#8c1c2e', c2: '#222222', t: 'Archivo', p: 'soleil' },
+  CMB: { nom: 'Comptoir Maritime Bergance', capital: '18 000 000', rci: '00 S 01047', c1: '#0d5c75', c2: '#e6b655', t: 'Cormorant Garamond', p: 'arche' },
+  BPCE: { nom: 'Banque des Ports, Calanques et Estérel', capital: '14 000 000', rci: '00 S 01058', c1: '#5b2a86', c2: '#f28f3b', t: 'DM Sans', p: 'etoile' },
 };
+for (const b of Object.values(BANQUES)) b.denom = b.nom + ' SAM';
+// Conservation par référence : température à la livraison (°C) et durée restante (jours). Durées internes, pas des seuils légaux.
+const GEL = [-220, -181], FROID = [5, 34];
+const CONSERVATION = [[/^GL-(VAN|CIT|NOI|FRA)$/, GEL, [240, 420]], [/^GV-241$|^GS-40$/, GEL, [120, 240]], [/^GL-COR$|^CAF-(ET|BL|DK)$|^EP-|^GS-22$/, null, [180, 500]], [/^GS-31$/, null, null], [/^FL/, FROID, null], [/^VO-30$/, FROID, [18, 24]], [/^VO-/, FROID, [6, 9]], [/^FR-|^LT-05$/, FROID, [25, 60]], [/^LT-/, FROID, [9, 21]], [/^DF-|^GS-15$/, FROID, [20, 40]], [/^(BV|VE|AG|GV|GS)-/, FROID, [10, 21]]];
+const DESSECHE = { 'Loup de ligne 1/2 kg': 1, 'Daurade royale': 1, 'Gambero rosso': 1, 'Poulpe de roche': 1, 'Saint-pierre': 1 };
+const conserver = (l) => { if (l.un === 'mois' || l.un === 'forf.') return { temp: null, jours: null }; const x = CONSERVATION.find(([r]) => r.test(l.ref)); if (x) return { temp: x[1], jours: x[2] }; if (DESSECHE[l.des]) return { temp: [2, 18], jours: [2, 5] }; if (/Huîtres/.test(l.des)) return { temp: [50, 90], jours: [7, 10] }; return { temp: null, jours: null }; };
+const POIDS = { 'GV-241': 3.6, 'GS-08': 1.6, 'GS-15': 2, 'GS-22': 4.2, 'GS-31': 7.5 }; // poids net d'une unité, en kg
 const RUES = ['rue des Cigales', 'quai du Fanal', 'allée des Aloès', 'montée du Belvédère bleu', 'impasse des Tamaris', 'rue de la Citerne', 'traverse des Oliviers', 'place du Vieux Puits', 'chemin des Restanques', 'rue du Gréement'];
+// Contacts des fournisseurs et des clients : jamais les mêmes personnes que dans le groupe
+const CONTACTS = ['Solal Mirande', 'Inès Carpentras', 'Rémi Vaugrenier', 'Maya Sorbière', 'Gaspard Loriol', 'Nour Estérel', 'Achille Camargue', 'Lison Verdier', 'Tom Aspremont', 'Salomé Ruffin', 'Hugo Malaucène', 'Joan Tramasset', 'Élie Roubion', 'Zoé Montclar'];
 const PERSONNES = ['Camille Orsane', 'Noa Verdelin', 'Alix Montferran', 'Sacha Brévaine', 'Maxence Tuillet', 'Lou Castagner', 'Charlie Peyrolles', 'Eden Roquevaire', 'Andréa Lussan', 'Morgan Estival'];
 
 // Palettes et polices des 50 clients : combinées à dix gabarits, sans répétition.
@@ -89,4 +98,4 @@ const PALETTES = [['#7b2d26', '#e0a458'], ['#22577a', '#57cc99'], ['#3c1642', '#
 const TYPOS = [['Inter', 'Inter'], ['Playfair Display', 'Work Sans'], ['Oswald', 'DM Sans'], ['Bitter', 'Bitter'], ['Space Grotesk', 'IBM Plex Sans'], ['Josefin Sans', 'Josefin Sans'], ['Fraunces', 'DM Sans'], ['Barlow Condensed', 'Archivo'], ['Libre Baskerville', 'Libre Baskerville'], ['IBM Plex Mono', 'IBM Plex Mono'], ['Abril Fatface', 'Work Sans']];
 const GABARITS_CLIENT = ['suisse', 'lateral', 'erp', 'galerie', 'carnet', 'diagonale', 'cartes', 'artisan', 'bandeau', 'plan', 'etal', 'lettre', 'kraft', 'bulle', 'affiche', 'domaine', 'matrice'];
 
-module.exports = { SOCIETE, NOMS, ENSEIGNES, FOURNISSEURS, VENTES, NATURES, BANQUES, RUES, PERSONNES, PALETTES, TYPOS, GABARITS_CLIENT };
+module.exports = { conserver, POIDS, SOCIETE, NOMS, ENSEIGNES, FOURNISSEURS, VENTES, NATURES, BANQUES, RUES, PERSONNES, CONTACTS, PALETTES, TYPOS, GABARITS_CLIENT };

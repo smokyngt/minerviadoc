@@ -25,11 +25,16 @@ minervia/
 └── generateur/
     ├── generer.js               point d'entrée
     ├── donnees/                 liste des documents du classeur, échantillon retenu
-    ├── lib/                     catalogue, règles de gestion, gabarits
+    ├── lib/                     catalogue, comptabilité, gabarits
+    │   └── documents/           un fichier par famille de documents
     └── polices/                 polices libres (licence OFL), utilisées hors ligne
 ```
 
-Les documents sont ceux du classeur `Prosperify-Preparation-Demo-complet-v4.xlsx`. Les noms de fichiers écrivent les types en toutes lettres (« Bon de commande » au lieu de « BDC »). La colonne `nom_classeur` de `index.csv` donne le nom d'origine.
+Le dossier Groupe Giraudi est **complet : 2 318 documents**, un pour chaque ligne du classeur v5. La v4 en prévoyait 1 936 ; l'audit de complétude en a ajouté 382 (bulletins de paie, factures de frais généraux, livres, pièces de la société, atelier). L'onglet « Changements v5 » du classeur donne la liste.
+
+Tous les chiffres viennent d'une seule comptabilité (`generateur/lib/compta.js`) : le relevé, le rapprochement, la balance, la TVA, la paie et les comptes annuels concordent au centime.
+
+Les documents sont ceux du classeur `Prosperify-Preparation-Demo-complet-v5.xlsx`. Les noms de fichiers écrivent les types en toutes lettres (« Bon de commande » au lieu de « BDC »). La colonne `nom_classeur` de `index.csv` donne le nom d'origine.
 
 Les mentions obligatoires et leurs sources sont dans [MENTIONS.md](MENTIONS.md).
 

@@ -2838,8 +2838,9 @@
 "dossier": "Fournisseur",
 "tiers": "SARL Dolomie Abattoirs Monaco",
 "groupe": "Document comptable",
-"typologie": "BDL",
-"nom": "01-2026-BDL F002-SARL Dolomie Abattoirs Monaco"
+"typologie": "BDS",
+"nom": "01-2026-BDS F002-SARL Dolomie Abattoirs Monaco",
+"nom_v4": "01-2026-BDL F002-SARL Dolomie Abattoirs Monaco"
 },
 {
 "dossier": "Fournisseur",
@@ -2873,8 +2874,9 @@
 "dossier": "Fournisseur",
 "tiers": "SARL Dolomie Abattoirs Monaco",
 "groupe": "Document comptable",
-"typologie": "BDL",
-"nom": "03-2026-BDL F022-SARL Dolomie Abattoirs Monaco"
+"typologie": "BDS",
+"nom": "03-2026-BDS F022-SARL Dolomie Abattoirs Monaco",
+"nom_v4": "03-2026-BDL F022-SARL Dolomie Abattoirs Monaco"
 },
 {
 "dossier": "Fournisseur",
@@ -2908,8 +2910,9 @@
 "dossier": "Fournisseur",
 "tiers": "SARL Dolomie Abattoirs Monaco",
 "groupe": "Document comptable",
-"typologie": "BDL",
-"nom": "05-2026-BDL F042-SARL Dolomie Abattoirs Monaco"
+"typologie": "BDS",
+"nom": "05-2026-BDS F042-SARL Dolomie Abattoirs Monaco",
+"nom_v4": "05-2026-BDL F042-SARL Dolomie Abattoirs Monaco"
 },
 {
 "dossier": "Fournisseur",
@@ -2943,8 +2946,9 @@
 "dossier": "Fournisseur",
 "tiers": "SARL Dolomie Abattoirs Monaco",
 "groupe": "Document comptable",
-"typologie": "BDL",
-"nom": "08-2026-BDL F062-SARL Dolomie Abattoirs Monaco"
+"typologie": "BDS",
+"nom": "08-2026-BDS F062-SARL Dolomie Abattoirs Monaco",
+"nom_v4": "08-2026-BDL F062-SARL Dolomie Abattoirs Monaco"
 },
 {
 "dossier": "Fournisseur",
@@ -2978,8 +2982,9 @@
 "dossier": "Fournisseur",
 "tiers": "SARL Dolomie Abattoirs Monaco",
 "groupe": "Document comptable",
-"typologie": "BDL",
-"nom": "10-2026-BDL F082-SARL Dolomie Abattoirs Monaco"
+"typologie": "BDS",
+"nom": "10-2026-BDS F082-SARL Dolomie Abattoirs Monaco",
+"nom_v4": "10-2026-BDL F082-SARL Dolomie Abattoirs Monaco"
 },
 {
 "dossier": "Fournisseur",
@@ -3040,9 +3045,10 @@
 {
 "dossier": "Fournisseur",
 "tiers": "SARL Dolomie Abattoirs Monaco",
-"groupe": "Document logistique",
-"typologie": "Bon de réception",
-"nom": "01-2026-Bon de réception F002-SARL Dolomie Abattoirs Monaco"
+"groupe": "Document comptable",
+"typologie": "Attestation de service fait",
+"nom": "01-2026-Attestation de service fait F002-SARL Dolomie Abattoirs Monaco",
+"nom_v4": "01-2026-Bon de réception F002-SARL Dolomie Abattoirs Monaco"
 },
 {
 "dossier": "Fournisseur",
@@ -3054,9 +3060,10 @@
 {
 "dossier": "Fournisseur",
 "tiers": "SARL Dolomie Abattoirs Monaco",
-"groupe": "Document logistique",
-"typologie": "Bon de réception",
-"nom": "03-2026-Bon de réception F022-SARL Dolomie Abattoirs Monaco"
+"groupe": "Document comptable",
+"typologie": "Attestation de service fait",
+"nom": "03-2026-Attestation de service fait F022-SARL Dolomie Abattoirs Monaco",
+"nom_v4": "03-2026-Bon de réception F022-SARL Dolomie Abattoirs Monaco"
 },
 {
 "dossier": "Fournisseur",
@@ -3068,9 +3075,10 @@
 {
 "dossier": "Fournisseur",
 "tiers": "SARL Dolomie Abattoirs Monaco",
-"groupe": "Document logistique",
-"typologie": "Bon de réception",
-"nom": "05-2026-Bon de réception F042-SARL Dolomie Abattoirs Monaco"
+"groupe": "Document comptable",
+"typologie": "Attestation de service fait",
+"nom": "05-2026-Attestation de service fait F042-SARL Dolomie Abattoirs Monaco",
+"nom_v4": "05-2026-Bon de réception F042-SARL Dolomie Abattoirs Monaco"
 },
 {
 "dossier": "Fournisseur",
@@ -3082,9 +3090,10 @@
 {
 "dossier": "Fournisseur",
 "tiers": "SARL Dolomie Abattoirs Monaco",
-"groupe": "Document logistique",
-"typologie": "Bon de réception",
-"nom": "08-2026-Bon de réception F062-SARL Dolomie Abattoirs Monaco"
+"groupe": "Document comptable",
+"typologie": "Attestation de service fait",
+"nom": "08-2026-Attestation de service fait F062-SARL Dolomie Abattoirs Monaco",
+"nom_v4": "08-2026-Bon de réception F062-SARL Dolomie Abattoirs Monaco"
 },
 {
 "dossier": "Fournisseur",
@@ -3096,9 +3105,10 @@
 {
 "dossier": "Fournisseur",
 "tiers": "SARL Dolomie Abattoirs Monaco",
-"groupe": "Document logistique",
-"typologie": "Bon de réception",
-"nom": "10-2026-Bon de réception F082-SARL Dolomie Abattoirs Monaco"
+"groupe": "Document comptable",
+"typologie": "Attestation de service fait",
+"nom": "10-2026-Attestation de service fait F082-SARL Dolomie Abattoirs Monaco",
+"nom_v4": "10-2026-Bon de réception F082-SARL Dolomie Abattoirs Monaco"
 },
 {
 "dossier": "Fournisseur",
@@ -3468,8 +3478,9 @@
 "dossier": "Fournisseur",
 "tiers": "SARL Quartzel Transports Monaco",
 "groupe": "Document comptable",
-"typologie": "BDL",
-"nom": "01-2026-BDL F004-SARL Quartzel Transports Monaco"
+"typologie": "BDS",
+"nom": "01-2026-BDS F004-SARL Quartzel Transports Monaco",
+"nom_v4": "01-2026-BDL F004-SARL Quartzel Transports Monaco"
 },
 {
 "dossier": "Fournisseur",
@@ -3503,8 +3514,9 @@
 "dossier": "Fournisseur",
 "tiers": "SARL Quartzel Transports Monaco",
 "groupe": "Document comptable",
-"typologie": "BDL",
-"nom": "03-2026-BDL F024-SARL Quartzel Transports Monaco"
+"typologie": "BDS",
+"nom": "03-2026-BDS F024-SARL Quartzel Transports Monaco",
+"nom_v4": "03-2026-BDL F024-SARL Quartzel Transports Monaco"
 },
 {
 "dossier": "Fournisseur",
@@ -3538,8 +3550,9 @@
 "dossier": "Fournisseur",
 "tiers": "SARL Quartzel Transports Monaco",
 "groupe": "Document comptable",
-"typologie": "BDL",
-"nom": "06-2026-BDL F044-SARL Quartzel Transports Monaco"
+"typologie": "BDS",
+"nom": "06-2026-BDS F044-SARL Quartzel Transports Monaco",
+"nom_v4": "06-2026-BDL F044-SARL Quartzel Transports Monaco"
 },
 {
 "dossier": "Fournisseur",
@@ -3573,8 +3586,9 @@
 "dossier": "Fournisseur",
 "tiers": "SARL Quartzel Transports Monaco",
 "groupe": "Document comptable",
-"typologie": "BDL",
-"nom": "08-2026-BDL F064-SARL Quartzel Transports Monaco"
+"typologie": "BDS",
+"nom": "08-2026-BDS F064-SARL Quartzel Transports Monaco",
+"nom_v4": "08-2026-BDL F064-SARL Quartzel Transports Monaco"
 },
 {
 "dossier": "Fournisseur",
@@ -3608,8 +3622,9 @@
 "dossier": "Fournisseur",
 "tiers": "SARL Quartzel Transports Monaco",
 "groupe": "Document comptable",
-"typologie": "BDL",
-"nom": "10-2026-BDL F084-SARL Quartzel Transports Monaco"
+"typologie": "BDS",
+"nom": "10-2026-BDS F084-SARL Quartzel Transports Monaco",
+"nom_v4": "10-2026-BDL F084-SARL Quartzel Transports Monaco"
 },
 {
 "dossier": "Fournisseur",
@@ -3670,9 +3685,10 @@
 {
 "dossier": "Fournisseur",
 "tiers": "SARL Quartzel Transports Monaco",
-"groupe": "Document logistique",
-"typologie": "Bon de réception",
-"nom": "01-2026-Bon de réception F004-SARL Quartzel Transports Monaco"
+"groupe": "Document comptable",
+"typologie": "Attestation de service fait",
+"nom": "01-2026-Attestation de service fait F004-SARL Quartzel Transports Monaco",
+"nom_v4": "01-2026-Bon de réception F004-SARL Quartzel Transports Monaco"
 },
 {
 "dossier": "Fournisseur",
@@ -3684,9 +3700,10 @@
 {
 "dossier": "Fournisseur",
 "tiers": "SARL Quartzel Transports Monaco",
-"groupe": "Document logistique",
-"typologie": "Bon de réception",
-"nom": "03-2026-Bon de réception F024-SARL Quartzel Transports Monaco"
+"groupe": "Document comptable",
+"typologie": "Attestation de service fait",
+"nom": "03-2026-Attestation de service fait F024-SARL Quartzel Transports Monaco",
+"nom_v4": "03-2026-Bon de réception F024-SARL Quartzel Transports Monaco"
 },
 {
 "dossier": "Fournisseur",
@@ -3698,9 +3715,10 @@
 {
 "dossier": "Fournisseur",
 "tiers": "SARL Quartzel Transports Monaco",
-"groupe": "Document logistique",
-"typologie": "Bon de réception",
-"nom": "06-2026-Bon de réception F044-SARL Quartzel Transports Monaco"
+"groupe": "Document comptable",
+"typologie": "Attestation de service fait",
+"nom": "06-2026-Attestation de service fait F044-SARL Quartzel Transports Monaco",
+"nom_v4": "06-2026-Bon de réception F044-SARL Quartzel Transports Monaco"
 },
 {
 "dossier": "Fournisseur",
@@ -3712,9 +3730,10 @@
 {
 "dossier": "Fournisseur",
 "tiers": "SARL Quartzel Transports Monaco",
-"groupe": "Document logistique",
-"typologie": "Bon de réception",
-"nom": "08-2026-Bon de réception F064-SARL Quartzel Transports Monaco"
+"groupe": "Document comptable",
+"typologie": "Attestation de service fait",
+"nom": "08-2026-Attestation de service fait F064-SARL Quartzel Transports Monaco",
+"nom_v4": "08-2026-Bon de réception F064-SARL Quartzel Transports Monaco"
 },
 {
 "dossier": "Fournisseur",
@@ -3726,9 +3745,10 @@
 {
 "dossier": "Fournisseur",
 "tiers": "SARL Quartzel Transports Monaco",
-"groupe": "Document logistique",
-"typologie": "Bon de réception",
-"nom": "10-2026-Bon de réception F084-SARL Quartzel Transports Monaco"
+"groupe": "Document comptable",
+"typologie": "Attestation de service fait",
+"nom": "10-2026-Attestation de service fait F084-SARL Quartzel Transports Monaco",
+"nom_v4": "10-2026-Bon de réception F084-SARL Quartzel Transports Monaco"
 },
 {
 "dossier": "Fournisseur",
@@ -6443,8 +6463,9 @@
 "dossier": "Fournisseur",
 "tiers": "SARL Cristalline Linge Monaco",
 "groupe": "Document comptable",
-"typologie": "BDL",
-"nom": "02-2026-BDL F014-SARL Cristalline Linge Monaco"
+"typologie": "BDS",
+"nom": "02-2026-BDS F014-SARL Cristalline Linge Monaco",
+"nom_v4": "02-2026-BDL F014-SARL Cristalline Linge Monaco"
 },
 {
 "dossier": "Fournisseur",
@@ -6478,8 +6499,9 @@
 "dossier": "Fournisseur",
 "tiers": "SARL Cristalline Linge Monaco",
 "groupe": "Document comptable",
-"typologie": "BDL",
-"nom": "04-2026-BDL F034-SARL Cristalline Linge Monaco"
+"typologie": "BDS",
+"nom": "04-2026-BDS F034-SARL Cristalline Linge Monaco",
+"nom_v4": "04-2026-BDL F034-SARL Cristalline Linge Monaco"
 },
 {
 "dossier": "Fournisseur",
@@ -6513,8 +6535,9 @@
 "dossier": "Fournisseur",
 "tiers": "SARL Cristalline Linge Monaco",
 "groupe": "Document comptable",
-"typologie": "BDL",
-"nom": "07-2026-BDL F054-SARL Cristalline Linge Monaco"
+"typologie": "BDS",
+"nom": "07-2026-BDS F054-SARL Cristalline Linge Monaco",
+"nom_v4": "07-2026-BDL F054-SARL Cristalline Linge Monaco"
 },
 {
 "dossier": "Fournisseur",
@@ -6548,8 +6571,9 @@
 "dossier": "Fournisseur",
 "tiers": "SARL Cristalline Linge Monaco",
 "groupe": "Document comptable",
-"typologie": "BDL",
-"nom": "09-2026-BDL F074-SARL Cristalline Linge Monaco"
+"typologie": "BDS",
+"nom": "09-2026-BDS F074-SARL Cristalline Linge Monaco",
+"nom_v4": "09-2026-BDL F074-SARL Cristalline Linge Monaco"
 },
 {
 "dossier": "Fournisseur",
@@ -6583,8 +6607,9 @@
 "dossier": "Fournisseur",
 "tiers": "SARL Cristalline Linge Monaco",
 "groupe": "Document comptable",
-"typologie": "BDL",
-"nom": "12-2026-BDL F094-SARL Cristalline Linge Monaco"
+"typologie": "BDS",
+"nom": "12-2026-BDS F094-SARL Cristalline Linge Monaco",
+"nom_v4": "12-2026-BDL F094-SARL Cristalline Linge Monaco"
 },
 {
 "dossier": "Fournisseur",
@@ -6645,9 +6670,10 @@
 {
 "dossier": "Fournisseur",
 "tiers": "SARL Cristalline Linge Monaco",
-"groupe": "Document logistique",
-"typologie": "Bon de réception",
-"nom": "02-2026-Bon de réception F014-SARL Cristalline Linge Monaco"
+"groupe": "Document comptable",
+"typologie": "Attestation de service fait",
+"nom": "02-2026-Attestation de service fait F014-SARL Cristalline Linge Monaco",
+"nom_v4": "02-2026-Bon de réception F014-SARL Cristalline Linge Monaco"
 },
 {
 "dossier": "Fournisseur",
@@ -6659,9 +6685,10 @@
 {
 "dossier": "Fournisseur",
 "tiers": "SARL Cristalline Linge Monaco",
-"groupe": "Document logistique",
-"typologie": "Bon de réception",
-"nom": "04-2026-Bon de réception F034-SARL Cristalline Linge Monaco"
+"groupe": "Document comptable",
+"typologie": "Attestation de service fait",
+"nom": "04-2026-Attestation de service fait F034-SARL Cristalline Linge Monaco",
+"nom_v4": "04-2026-Bon de réception F034-SARL Cristalline Linge Monaco"
 },
 {
 "dossier": "Fournisseur",
@@ -6673,9 +6700,10 @@
 {
 "dossier": "Fournisseur",
 "tiers": "SARL Cristalline Linge Monaco",
-"groupe": "Document logistique",
-"typologie": "Bon de réception",
-"nom": "07-2026-Bon de réception F054-SARL Cristalline Linge Monaco"
+"groupe": "Document comptable",
+"typologie": "Attestation de service fait",
+"nom": "07-2026-Attestation de service fait F054-SARL Cristalline Linge Monaco",
+"nom_v4": "07-2026-Bon de réception F054-SARL Cristalline Linge Monaco"
 },
 {
 "dossier": "Fournisseur",
@@ -6687,9 +6715,10 @@
 {
 "dossier": "Fournisseur",
 "tiers": "SARL Cristalline Linge Monaco",
-"groupe": "Document logistique",
-"typologie": "Bon de réception",
-"nom": "09-2026-Bon de réception F074-SARL Cristalline Linge Monaco"
+"groupe": "Document comptable",
+"typologie": "Attestation de service fait",
+"nom": "09-2026-Attestation de service fait F074-SARL Cristalline Linge Monaco",
+"nom_v4": "09-2026-Bon de réception F074-SARL Cristalline Linge Monaco"
 },
 {
 "dossier": "Fournisseur",
@@ -6701,9 +6730,10 @@
 {
 "dossier": "Fournisseur",
 "tiers": "SARL Cristalline Linge Monaco",
-"groupe": "Document logistique",
-"typologie": "Bon de réception",
-"nom": "12-2026-Bon de réception F094-SARL Cristalline Linge Monaco"
+"groupe": "Document comptable",
+"typologie": "Attestation de service fait",
+"nom": "12-2026-Attestation de service fait F094-SARL Cristalline Linge Monaco",
+"nom_v4": "12-2026-Bon de réception F094-SARL Cristalline Linge Monaco"
 },
 {
 "dossier": "Fournisseur",
@@ -10460,9 +10490,10 @@
 {
 "dossier": "Client",
 "tiers": "Grossiste Écume",
-"groupe": "Document logistique",
-"typologie": "Bon de retour",
-"nom": "07-2026-Bon de retour C066-Grossiste Écume"
+"groupe": "Document commerciaux",
+"typologie": "Réclamation client",
+"nom": "07-2026-Réclamation client C066-Grossiste Écume",
+"nom_v4": "07-2026-Bon de retour C066-Grossiste Écume"
 },
 {
 "dossier": "Client",
@@ -11300,9 +11331,10 @@
 {
 "dossier": "Client",
 "tiers": "Grossiste Olivan",
-"groupe": "Document logistique",
-"typologie": "Bon de retour",
-"nom": "03-2026-Bon de retour C024-Grossiste Olivan"
+"groupe": "Document commerciaux",
+"typologie": "Réclamation client",
+"nom": "03-2026-Réclamation client C024-Grossiste Olivan",
+"nom_v4": "03-2026-Bon de retour C024-Grossiste Olivan"
 },
 {
 "dossier": "Client",
@@ -12168,9 +12200,10 @@
 {
 "dossier": "Client",
 "tiers": "Restaurant Joubarbe",
-"groupe": "Document logistique",
-"typologie": "Bon de retour",
-"nom": "04-2026-Bon de retour C034-Restaurant Joubarbe"
+"groupe": "Document commerciaux",
+"typologie": "Réclamation client",
+"nom": "04-2026-Réclamation client C034-Restaurant Joubarbe",
+"nom_v4": "04-2026-Bon de retour C034-Restaurant Joubarbe"
 },
 {
 "dossier": "Client",
@@ -13036,9 +13069,10 @@
 {
 "dossier": "Client",
 "tiers": "Grossiste Lavandin",
-"groupe": "Document logistique",
-"typologie": "Bon de retour",
-"nom": "05-2026-Bon de retour C044-Grossiste Lavandin"
+"groupe": "Document commerciaux",
+"typologie": "Réclamation client",
+"nom": "05-2026-Réclamation client C044-Grossiste Lavandin",
+"nom_v4": "05-2026-Bon de retour C044-Grossiste Lavandin"
 },
 {
 "dossier": "Client",
