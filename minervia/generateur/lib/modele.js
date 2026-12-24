@@ -12,6 +12,9 @@ const LIBELLES = [
 
 // Prestataires de services : bon de service et attestation de service fait, pas de livraison
 const SERVICES = ['F02', 'F04', 'F14'];
+// Lots de l'atelier : mois de fabrication à prendre quand celui du mois précédent n'existe pas ou ne suffit pas ;
+// jour de fabrication des coffrets, de décembre 2025 (0) à décembre 2026 (mêmes dates que gestion-production.js)
+const LOT_REPORTE = { '8-40': 7, '1-40': 0, '3-40': 2, '6-241': 4 }, JOUR_COFFRET = [16, 19, 16, 16, 16, 20, 16, 15, 18, 15, 15, 17, 17];
 const lotAtelier = (code, m) => `LP${m < 1 ? '25' : '26'}${p2(m < 1 ? m + 12 : m)}-${code}`;
 
 module.exports = function modele(lignes) {
@@ -61,7 +64,7 @@ module.exports = function modele(lignes) {
     if (L.some((l) => l.ref === 'GC-AFF')) { d.bdc = ouvre(plus(d.bl, -36)); d.devis = ouvre(plus(d.bl, -43)); }
     const rc = rng('conservation' + num); for (const l of L) { const k = C.conserver(l); r.int(8, 40); if (k.temp) l.temp = (rc.int(...k.temp) / 10).toFixed(1).replace('.', ','); if (k.jours) l.dlc = plus(d.bl, rc.int(...k.jours));
       // Produits de l'atelier : lot du mois précédent, déjà libéré (voir gestion-production.js)
-      const at = { 'GV-241': '241', 'GS-40': '40', 'GS-08': '08' }[l.ref]; if (at) l.lot = lotAtelier(at, mois - 1); if (service || (!achat && ['conseil', 'froid'].includes(t.style.ens))) l.lot = ''; }
+      const at = { 'GV-241': '241', 'GS-40': '40', 'GS-08': '08' }[l.ref]; if (at) { const mf = LOT_REPORTE[`${mois - 1}-${at}`] ?? mois - 1; l.lot = lotAtelier(at, mf); l.dlc = at === '08' ? plus(jour(2026, mf, JOUR_COFFRET[mf]), 45) : jour(2026, mf + 10, 0); } if (service || (!achat && ['conseil', 'froid'].includes(t.style.ens))) l.lot = ''; }
     const retard = enRetard.has(num); d.paie = ouvre(plus(d.ech, retard ? r.int(24, 38) : achat ? 0 : r.int(-3, 5))); d.relance = ouvre(plus(d.ech, 10));
     // Cas avec avoir : la première ligne est facturée au-delà de la quantité acceptée.
     const avoir = avecAvoir.has(num); if (avoir && d.paie < ouvre(plus(df, 11))) d.paie = ouvre(plus(df, 11)); // on attend l'avoir pour payer le net
@@ -85,6 +88,9 @@ module.exports = function modele(lignes) {
 
   // ---- Contenu d'un document commercial ----
   const ferme = (c) => c.ferme;
+  // Où la prestation est faite : entrepôt, cave d'affinage, atelier du prestataire, sinon chez le client
+  const lieu = (c, ach) => { const chez = [ach.court, ...ach.adresse].join(', '); if (c.ferme) return chez; if (c.achat) return c.tiers.code === 'F02' ? [c.tiers.court, ...c.tiers.adresse].join(', ') : chez;
+    if (c.tiers.style.ens === 'froid') return ['Girandole Logistique', ...C.ENSEIGNES.froid.adr].join(', '); return c.L.some((l) => l.ref === 'GC-AFF') ? `${chez}. Affinage : cave du groupe, ${C.SOCIETE.adresse.join(', ')}` : chez; };
   const denree = (l) => l.tva === 5.5 && !l.facon, durable = (c) => c.L.some((l) => l.dlc), froide = (c) => c.L.some((l) => l.temp);
   const PRIX = ['ref', 'des', 'q', 'un', 'pu', 'tva', 'ht'];
   function commercial(typ, c) {
@@ -94,10 +100,10 @@ module.exports = function modele(lignes) {
     const cond = `Paiement à ${c.delai} jours par virement.`;
     switch (typ) {
       case 'Devis': return o(vend, ach, vend.style, { titre: 'Devis', no: c.no.devis, date: c.d.devis, meta: [['Valable jusqu’au', plus(c.d.devis, 30)], ['Votre contact', vend.contact]], note: `${cond} Prix fermes pendant 30 jours.`, signe: ['Bon pour accord, date et signature'], encarts: [['Conditions', denree(c.L[0]) ? 'Produits livrés sous température dirigée entre 6 h et 11 h. Commande minimale de 250 € HT. Les poids réels peuvent varier de 5 %.' : 'Livraison comprise à Monaco. Délai de 5 jours ouvrés après accord. Toute prestation ajoutée fait l’objet d’un nouveau devis.']] });
-      case 'BDC': return o(ach, vend, ach.style, { titre: 'Bon de commande', no: c.no.bdc, date: c.d.bdc, meta: [['Suivant devis', c.no.devis], [ferme(c) ? 'Livraison souhaitée' : 'Exécution souhaitée', c.d.bl]], note: `${cond} Merci de rappeler le numéro de commande sur vos documents.`, encarts: [[ferme(c) ? 'Lieu de livraison' : 'Lieu d’exécution', [ach.court, ...ach.adresse].join(', ')]], signe: ['Validé par ' + ach.contact], paraphe: ach.contact, destTitre: 'Fournisseur' });
+      case 'BDC': return o(ach, vend, ach.style, { titre: 'Bon de commande', no: c.no.bdc, date: c.d.bdc, meta: [['Suivant devis', c.no.devis], [ferme(c) ? 'Livraison souhaitée' : 'Exécution souhaitée', c.d.bl]], note: `${cond} Merci de rappeler le numéro de commande sur vos documents.`, encarts: [[ferme(c) ? 'Lieu de livraison' : 'Lieu d’exécution', lieu(c, ach)]], signe: ['Validé par ' + ach.contact], paraphe: ach.contact, destTitre: 'Fournisseur' });
       case 'BDL': { const st = { ...vend.style, g: vend.style.bl || vend.style.g }; const frais = c.L.some(denree);
         return o(vend, ach, st, { titre: 'Bon de livraison', no: c.no.bl, date: c.d.bl, tot: null, cols: ['ref', 'des', 'q', 'un', 'lot', ...(durable(c) ? ['dlc'] : []), ...(froide(c) ? ['temp'] : [])], meta: [['Commande', c.no.bdc], ['Expédié le', c.d.bl], ['Tournée', 'T' + (1 + c.n % 6)]], encarts: frais && froide(c) ? [['Conservation', 'Viande hachée fraîche : +2 °C au plus. Autres produits frais : entre 0 et +4 °C. Surgelés : -18 °C ou moins. Respecter la date indiquée sur l’étiquette.']] : [], note: 'Réserves à noter sur ce bon au moment de la livraison.', signe: ['Livreur', 'Réception, nom et cachet'], paraphe: vend.contact, paraphe2: ach.contact, tampon: ['Reçu', O.date(c.d.bl)], bl: true }); }
-      case 'BDS': return o(vend, ach, vend.style, { titre: 'Bon de service', no: c.no.bl.replace('BL', 'BS'), date: c.d.bl, tot: null, cols: ['ref', 'des', 'q', 'un', 'fait'], meta: [['Commande', c.no.bdc], ['Intervenant', vend.contact], ['Horaires', `${8 + c.n % 3} h 00 – ${15 + c.n % 4} h 30`]], encarts: [['Lieu d’exécution', [ach.court, ...ach.adresse].join(', ')], ['Observations', 'Prestation réalisée conformément à la commande. Aucune réserve du client.']], signe: ['Intervenant', 'Client, service fait'], paraphe: vend.contact, paraphe2: ach.contact, bl: true });
+      case 'BDS': return o(vend, ach, vend.style, { titre: 'Bon de service', no: c.no.bl.replace('BL', 'BS'), date: c.d.bl, tot: null, cols: ['ref', 'des', 'q', 'un', 'fait'], meta: [['Commande', c.no.bdc], ['Intervenant', vend.contact], ['Horaires', `${8 + c.n % 3} h 00 – ${15 + c.n % 4} h 30`]], encarts: [['Lieu d’exécution', lieu(c, ach)], ['Observations', 'Prestation réalisée conformément à la commande. Aucune réserve du client.']], signe: ['Intervenant', 'Client, service fait'], paraphe: vend.contact, paraphe2: ach.contact, bl: true });
       case 'Facture': return o(vend, ach, vend.style, { titre: 'Facture', no: c.no.facture, date: c.d.facture, ech: c.d.ech, meta: [['Commande', c.no.bdc], [ferme(c) ? 'Livraison' : 'Bon de service', ferme(c) ? c.no.bl : c.no.bl.replace('BL', 'BS')], [ferme(c) ? 'Livré le' : 'Achevé le', c.d.bl], ['Échéance', c.d.ech]], pay, talon: O.hash(vend.nom + 't') % 2 === 0 && c.L.length < 7, note: `${cond} En cas de retard, intérêts au taux légal monégasque à compter de la mise en demeure.${!c.achat && !['viandes', 'selection'].includes(F.style.ens) ? ' TVA acquittée d’après les débits.' : ''}`, net: true });
       case 'Demande d’achat': return o(G, { ...G, nom: 'Service achats', adresse: [C.SOCIETE.nom] }, { ...G.style, g: 'formulaire' }, { titre: 'Demande d’achat', no: c.no.da, date: c.d.da, meta: [['Demandeur', G.contact], ['Besoin pour le', c.d.bl], ['Fournisseur envisagé', F.court]], cols: ['des', 'q', 'un', 'ht'], note: 'Montant estimé, à confirmer par devis.', signe: ['Demandeur', 'Responsable budget'], paraphe: G.contact, paraphe2: 'Alix Montferran', tampon: ['Accordé', O.date(plus(c.d.da, 1))], budget: true });
       case 'Bon de réception': return o(G, F, { ...G.style, g: 'reception' }, { titre: 'Bon de réception', no: c.no.br, date: c.d.bl, tot: null, meta: [['Commande', c.no.bdc], ['Bon de livraison', c.no.bl], ['Quai', 'Q' + (1 + c.n % 4)]], cols: ['ref', 'des', 'q', 'recu', 'ecart', 'un', 'lot', ...(durable(c) ? ['dlc'] : []), ...(froide(c) ? ['temp'] : [])], signe: ['Réceptionnaire'], paraphe: 'Morgan Estival', destTitre: 'Reçu de', encarts: c.av ? [['Écart constaté', `${O.qte(c.av.k)} ${c.L[0].un} en moins sur « ${c.L[0].des} ». Avoir à demander.`]] : [] });
