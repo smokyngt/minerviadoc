@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: facture-modele-francais
+expected_outcome: |
+  Repère les mentions françaises, les mentions monégasques absentes, le taux faux sur le champagne et la date de livraison postérieure à la facture, avec les sources et leur degré de certitude.
+context:
+  scaffold_script: place-files.sh

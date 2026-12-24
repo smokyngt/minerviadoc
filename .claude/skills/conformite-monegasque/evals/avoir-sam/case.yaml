@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: avoir-sam
+expected_outcome: |
+  Donne la liste des mentions de l'avoir avec la référence à la facture d'origine, la durée et le lieu de conservation, sources à l'appui.
