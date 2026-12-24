@@ -1,9 +1,9 @@
 # Ajouter une famille de documents
 
-Un fichier `lib/documents/<famille>.js` exporte `module.exports = (M) => ({ 'Typologie exacte du classeur': (ligne, p) => document })`.
+Un fichier `societes/<société>/documents/<famille>.js` exporte `module.exports = (M) => ({ 'Typologie exacte du classeur': (ligne, p) => document })`.
 
 - `ligne` : `{ dossier, tiers, groupe, typologie, nom }`. `p` : `{ mois, trimestre, chaine, tiers }` (null si sans objet).
-- `M.compta()` donne la comptabilité (`lib/compta.js`), `M.chaine('C003')` une affaire complète, `M.tiers(nom)` une société, `M.enseigne('viandes')` une enseigne du groupe, `M.commercial(typ, chaine)` un document commercial existant.
+- `M.compta()` donne la comptabilité (`societes/<société>/compta.js`), `M.chaine('C003')` une affaire complète, `M.tiers(nom)` une société, `M.enseigne('viandes')` une enseigne du groupe, `M.commercial(typ, chaine)` un document commercial existant.
 - `document` : `{ no, date, em, s, classe, classes, css, pages, format, champs, mentions, support, chaine }`
   - `em` : émetteur soumis aux mentions d'identité (forme, capital, RCI en tête, contrôlés). `null` pour une banque ou un organisme.
   - `s` : style `{ c1, c2, t, x }` (couleurs, police de titre, police de texte) ; `classe` : classe CSS de la page ; `classes` : une par page si elles diffèrent.

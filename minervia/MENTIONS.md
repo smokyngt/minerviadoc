@@ -122,3 +122,7 @@ Le RCI (`00 S 00000`) et la TVA (`FR 00 000 000 000`) respectent la forme observ
 - **À valider en plus :** la forme des fiches de données de sécurité et des bordereaux de déchets à Monaco, la périodicité des vérifications d'équipements, et la valorisation des stocks au coût standard (55 % du prix de vente).
 - **Livres :** les cases cote, paraphe et visa restent vides, à remplir par l'autorité. La section XVI du bilan (ordonnance n° 3.167, lue en extrait) est omise, et le document le dit.
 - **Garantie et douane :** la garantie contractuelle de 24 mois, les positions tarifaires et la forme des numéros EORI sont des choix de démonstration.
+- **Bail et consolidation :** autorisation du bail par un seul administrateur non intéressé, consolidation volontaire, et intérêts reçus déduits des intérêts d'emprunt : à confirmer par l'expert-comptable.
+- **Impôt sur les bénéfices :** la société est présentée comme non soumise, tous ses clients étant à Monaco.
+- **Registre des déchets et preuves de conformité :** forme légale et preuves exigées dans les pays de vente à confirmer.
+- **Fiches de données de sécurité :** contenu inventé, à ne jamais utiliser comme consigne de sécurité.
