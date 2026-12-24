@@ -16,6 +16,9 @@ const PROD = require('./production'), { aLa, present, enConge, SALARIES } = requ
 const ENCAISSE = { gros: 'BNP02', second: 'BNP02', prefa: 'CFM01', metal: 'CFM01' };
 const cle = (k) => [k.slice(0, -2), k.slice(-2)], ibanDe = (k) => iban('pastor-' + k, cle(k)[0]), bicDe = (b) => (b + 'XXXX').slice(0, 4) + 'MC00';
 
+// Un interlocuteur distinct par tiers : les prénoms et les noms de CONTACTS, croisés
+const interlocuteur = (i) => { const n = C.CONTACTS.length, p = C.CONTACTS.map((x) => x.split(' ')[0]), q = C.CONTACTS.map((x) => x.split(' ')[1]); return `${p[i % n]} ${q[(i + 3 * Math.floor(i / n)) % n]}`; };
+
 module.exports = function modele(lignes) {
   const nomsF = [...new Set(lignes.filter((l) => l.dossier === 'Fournisseur').map((l) => l.tiers))];
   const nomsC = [...new Set(lignes.filter((l) => l.dossier === 'Client').map((l) => l.tiers))];
@@ -34,7 +37,7 @@ module.exports = function modele(lignes) {
     const nat = f >= 0 ? null : C.NATURES[nom.split(' ')[0]], syndic = C.SYNDICS[Math.floor(k / 5) % C.SYNDICS.length], forme = nat ? nat.forme : 'sarl';
     const base = { nom, forme, denom: f >= 0 ? nom : { civile: nom, copropriete: `Syndicat des copropriétaires ${nom}`, sarl: nom + ' SARL', sam: nom + ' SAM', particulier: `${nom} – ${C.PROPRIETAIRES[nom]}` }[forme], court: nom.replace(/^SARL | Monaco$/g, ''), adresse: [`${r.int(2, 48)} ${r.un(C.RUES)}`, '98000 Monaco'], tel: '+377 00 00 ' + p2(r.int(10, 99)) + ' ' + p2(r.int(10, 99)),
       mail: `contact@${slug}.example`, site: `www.${slug}.example`, rci: `00 S ${r.int(10000, 99999)}`, tva: `FR 00 000 ${r.int(100, 999)} ${r.int(100, 999)}`, capital: r.un(['15 000', '30 000', '50 000', '150 000']),
-      contact: r.un(C.CONTACTS), banque: banqueDe[nom], iban: iban('pastor' + nom, banqueDe[nom]), bic: (banqueDe[nom] + 'XXXX').slice(0, 4) + 'MC00', code: (f >= 0 ? 'F' : 'C') + p2(k + 1) };
+      contact: (r.un(C.CONTACTS), interlocuteur((f >= 0 ? 0 : C.FOURNISSEURS.length) + k)), banque: banqueDe[nom], iban: iban('pastor' + nom, banqueDe[nom]), bic: (banqueDe[nom] + 'XXXX').slice(0, 4) + 'MC00', code: (f >= 0 ? 'F' : 'C') + p2(k + 1) };
     if (forme === 'sam') base.capital = r.un(['150 000', '300 000', '600 000']);
     // Identité imprimée quand le client n'est pas inscrit au répertoire du commerce : lib/gabarits.js affiche « statut » à la place du capital et du RCI
     if (forme === 'civile') Object.assign(base, { statut: `Société civile immobilière au capital de ${base.capital} €`, registre: `Registre spécial des sociétés civiles n° 00 SC ${r.int(10000, 99999)}`, rci: null });
@@ -83,6 +86,8 @@ module.exports = function modele(lignes) {
     if (avoir && d.paie < ouvre(plus(df, 11))) d.paie = ouvre(plus(df, 11)); // on attend l'avoir pour payer le net
     const tot = totaux(L); let chantier = null;
     if (travaux) { const jours = Math.max(5, Math.min(18, Math.round(tot.ht / 1700))); let fin = d.bl; while (!O.estOuvre(fin)) fin = plus(fin, -1); d.bl = fin; let deb = fin; for (let k = 1; k < jours;) { deb = plus(deb, -1); if (O.estOuvre(deb)) k++; }
+      // Aucun chantier à cheval sur l'ouverture de l'exercice : le bilan d'ouverture ne porte pas de travaux en cours
+      if (!vieux && deb < jour(2026, 1, 5)) { deb = jour(2026, 1, 5); fin = deb; for (let k = 1; k < jours;) { fin = plus(fin, 1); if (O.estOuvre(fin)) k++; } d.bl = fin; const avant = d.facture; d.facture = ouvre(plus(fin, 1)); const ecart = Math.round((d.facture - avant) / 864e5); d.ech = plus(d.ech, ecart); d.paie = ouvre(plus(d.paie, ecart)); d.relance = ouvre(plus(d.relance, ecart)); }
       d.bdc = ouvre(plus(deb, -r.int(10, 16))); d.devis = ouvre(plus(d.bdc, -r.int(8, 18))); chantier = { no: `CH26-${String(n).padStart(3, '0')}`, debut: deb, fin, jours, adresse: t.adresse, lieu: t.nom, conducteur: n % 3 === 0 && !enConge('S01', deb) ? 'Corentin Valsières' : aLa('travaux', deb), chef: aLa('chantier', fin) }; }
     const seq = 100 + O.hash('pastor' + nom) % 700 + n * 3, a26 = '26';
     const fmt = [`FA-2026-${seq}`, `26/${String(seq).padStart(5, '0')}`, `F${a26}${p2(mois)}${seq}`, `${seq}-${p2(mois)}`, `FC26.${seq}`][O.hash(nom) % 5];

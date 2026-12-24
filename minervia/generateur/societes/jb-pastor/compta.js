@@ -11,7 +11,11 @@ const FILIALE = { nom: 'Bastérane Immobilier', denom: 'Bastérane Immobilier SA
 
 // --- Notes de frais (les justificatifs sont dessinés dans speciaux.js)
 const FRAIS = [['Restaurant', 'LA TABLE DU CARRIER', 10, 38, 126, '625700'], ['Parking', 'PARC DU BELVÉDÈRE', 20, 6, 28, '625100'], ['Taxi', 'TAXI AZURÉA 00', 10, 18, 62, '625100'], ['Quincaillerie', 'DROGUERIE DE LA TREILLE', 20, 9, 64, '606300'], ['Carburant', 'STATION DE LA VIGIE', 20, 45, 96, '606100']];
-function calculFrais(mois) { const r = rng('pastor-frais' + mois); return r.melange(FRAIS).slice(0, 4).map(([cat, ens, tva, a, b, compte]) => { const ttc = cent(r.int(a * 100, b * 100) / 100), ht = cent(ttc / (1 + tva / 100)); return { cat, ens, tva, compte, ttc, ht, mt: cent(ttc - ht), d: jour(AN, mois, r.int(2, 26)), no: r.int(1000, 9999), h: `${r.int(8, 22)}:${p2(r.int(0, 59))}`, a: r.int(-5, 5) }; }).sort((x, y) => x.d - y.d); }
+// Dépenses ramenées à un jour travaillé par le salarié et à une heure plausible, avant sa signature du 28
+const calculFrais = (m) => { const qui = C.SOCIETE.frais.salarie, la = (x) => present(qui, x); let ds = jour(AN, m, 28); while (!la(ds)) ds = plus(ds, -1);
+  const proche = (x) => { for (let k = 0; k < 40; k++) for (const s of [-k, k]) { const y = plus(x, s); if (y.getUTCMonth() + 1 === m && y <= ds && la(y)) return y; } throw new Error('Note de frais ' + m); };
+  return fraisBruts(m).map((x) => { const mn = x.h.slice(-2), hh = +x.h.split(':')[0]; return { ...x, d: proche(x.d), h: x.cat === 'Restaurant' ? '13:' + mn : `${p2(8 + hh % 10)}:${mn}` }; }).sort((a, b) => a.d - b.d || (a.h < b.h ? -1 : 1)); };
+function fraisBruts(mois) { const r = rng('pastor-frais' + mois); return r.melange(FRAIS).slice(0, 4).map(([cat, ens, tva, a, b, compte]) => { const ttc = cent(r.int(a * 100, b * 100) / 100), ht = cent(ttc / (1 + tva / 100)); return { cat, ens, tva, compte, ttc, ht, mt: cent(ttc - ht), d: jour(AN, mois, r.int(2, 26)), no: r.int(1000, 9999), h: `${r.int(8, 22)}:${p2(r.int(0, 59))}`, a: r.int(-5, 5) }; }).sort((x, y) => x.d - y.d); }
 
 // --- Fournisseurs de frais généraux (hors F01 à F20) : une facture par prélèvement
 const T0 = (nom, activite, adresse, capital, rci, tva, x) => ({ nom, denom: nom, activite, adresse: [adresse, '98000 Monaco'], capital, rci, tva, tel: '+377 00 00 7' + rci.slice(-1) + ' ' + rci.slice(-2), ...x });
