@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: bulletin-paie-francais
+expected_outcome: |
+  Repère que le bulletin suit le droit français, liste les lignes à retirer et celles qui manquent, sans affirmer comme sûrs des taux non vérifiés.
+context:
+  scaffold_script: place-files.sh

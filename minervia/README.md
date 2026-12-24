@@ -7,7 +7,8 @@ Documents comptables **fictifs** générés pour la démo. Tout est inventé : s
 ```
 minervia/
 ├── clients/
-│   └── groupe-giraudi/
+│   ├── siamp-cedap/             même organisation, 2 713 documents
+│   └── groupe-giraudi/          2 318 documents
 │       ├── index.csv            valeurs attendues de chaque document (vérité terrain)
 │       ├── Interne/             documents de la société elle-même
 │       │   ├── Document bancaire/
@@ -24,17 +25,28 @@ minervia/
 │               └── Document logistique/
 └── generateur/
     ├── generer.js               point d'entrée
-    ├── donnees/                 liste des documents du classeur, échantillon retenu
-    ├── lib/                     catalogue, comptabilité, gabarits
-    │   └── documents/           un fichier par famille de documents
+    ├── lib/                     outils et gabarits communs
+    ├── societes/                un dossier par société
+    │   └── siamp-cedap/
+    │       ├── classeur.json    lignes du classeur, et supplement.json pour les pièces ajoutées
+    │       ├── catalogue.js     identités, articles, styles
+    │       ├── production.js    lots, matières et stocks
+    │       ├── compta.js        banque, paie, TVA, journal, balance
+    │       ├── gabarits.js      mises en page propres à la société
+    │       └── documents/       un fichier par famille de documents
     └── polices/                 polices libres (licence OFL), utilisées hors ligne
 ```
 
-Le dossier Groupe Giraudi est **complet : 2 318 documents**, un pour chaque ligne du classeur v5. La v4 en prévoyait 1 936 ; l'audit de complétude en a ajouté 382 (bulletins de paie, factures de frais généraux, livres, pièces de la société, atelier). L'onglet « Changements v5 » du classeur donne la liste.
+| Société | Activité | Nom affiché | Documents | Prévus par la v4 | Ajoutés |
+|---|---|---|---|---|---|
+| Groupe Giraudi | viande et épicerie fine | Groupe Girandole SAM | 2 318 | 1 936 | 382 |
+| SIAMP-CEDAP | mécanismes de chasse et robinetterie | Sirocane-Cédrat SAM | 2 713 | 2 184 | 529 |
 
-Tous les chiffres viennent d'une seule comptabilité (`generateur/lib/compta.js`) : le relevé, le rapprochement, la balance, la TVA, la paie et les comptes annuels concordent au centime.
+Il y a un document pour chaque ligne du classeur `Prosperify-Preparation-Demo-complet-v6.xlsx`. Les pièces ajoutées (bulletins de paie, frais généraux, livres, société, production) sont celles qu'un dossier réel contient et que la v4 ne prévoyait pas ; les onglets « Changements » du classeur en donnent la liste.
 
-Les documents sont ceux du classeur `Prosperify-Preparation-Demo-complet-v5.xlsx`. Les noms de fichiers écrivent les types en toutes lettres (« Bon de commande » au lieu de « BDC »). La colonne `nom_classeur` de `index.csv` donne le nom d'origine.
+Dans chaque société, tous les chiffres viennent d'une seule comptabilité : le relevé, le rapprochement, la balance, la TVA, la paie et les comptes annuels concordent au centime. Chez SIAMP-CEDAP, les achats de matières, les ordres de fabrication, les lots et les stocks suivent aussi les ventes.
+
+Les noms de fichiers écrivent les types en toutes lettres (« Bon de commande » au lieu de « BDC »). La colonne `nom_classeur` de `index.csv` donne le nom d'origine.
 
 Les mentions obligatoires et leurs sources sont dans [MENTIONS.md](MENTIONS.md).
 
@@ -42,17 +54,16 @@ Les mentions obligatoires et leurs sources sont dans [MENTIONS.md](MENTIONS.md).
 
 ```bash
 cd minervia/generateur && npm install && npx playwright install chromium
-node generer.js --echantillon
-node generer.js --filtre F003
-node generer.js --tout --part 1/4
-node generer.js --tout --controle
+node generer.js --societe siamp-cedap --filtre F003
+node generer.js --societe siamp-cedap --tout --part 1/4
+node generer.js --societe siamp-cedap --tout --controle
 ```
 
 Même commande, mêmes documents : le tirage aléatoire est fixé par le nom de chaque pièce.
-`--controle` vérifie la mise en page et la présence des mentions, sans rien écrire. `--part` permet de lancer plusieurs processus à la fois.
+Sans `--societe`, la commande porte sur `groupe-giraudi`. `--controle` vérifie la mise en page et la présence des mentions, sans rien écrire. `--part` permet de lancer plusieurs processus à la fois.
 
 ## Conventions
 
-- **Noms :** le dossier garde son nom de travail, mais les documents affichent « Groupe Girandole » (`SOCIETE` dans `lib/catalogue.js`).
+- **Noms :** le dossier garde son nom de travail, mais les documents affichent un nom inventé (`SOCIETE` dans `catalogue.js`).
 - **Banques :** les initiales BNP, CFM, SG, CMB et BPCE des noms de fichiers désignent des banques inventées.
 - **Sécurité :** chaque page porte la mention « SPÉCIMEN », et les IBAN ont une clé `00` toujours invalide.

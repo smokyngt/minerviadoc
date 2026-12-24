@@ -1,17 +1,20 @@
 #!/usr/bin/env node
-// Génère les documents fictifs du dossier Groupe Giraudi.  Voir README.md.
+// Génère les documents fictifs d'une société : --societe groupe-giraudi (par défaut) ou siamp-cedap.  Voir README.md.
+const iSoc = process.argv.indexOf('--societe'); if (iSoc > 0) process.env.MINERVIA_SOCIETE = process.argv[iSoc + 1];
 const fs = require('fs'), path = require('path'); const { pathToFileURL } = require('url'); const { chromium } = require('playwright');
 const O = require('./lib/outils'), C = require('./lib/catalogue'), { G } = require('./lib/gabarits'), S = require('./lib/speciaux');
-const ICI = __dirname, args = process.argv.slice(2), opt = (n) => { const i = args.indexOf('--' + n); return i < 0 ? null : args[i + 1] && !args[i + 1].startsWith('--') ? args[i + 1] : true; };
-// Lignes du classeur v4, puis pièces ajoutées après l'audit de complétude
-const lignes = ['giraudi', 'supplement'].flatMap((f) => JSON.parse(fs.readFileSync(path.join(ICI, `donnees/${f}.json`), 'utf8'))), M = require('./lib/modele')(lignes);
+// Gabarits commerciaux propres à la société, s'il y en a
+const PROPRES = path.join(require('./lib/societe'), 'gabarits.js'); if (fs.existsSync(PROPRES)) Object.assign(G, require(PROPRES));
+const ICI = __dirname, DOS = require('./lib/societe'), args = process.argv.slice(2), opt = (n) => { const i = args.indexOf('--' + n); return i < 0 ? null : args[i + 1] && !args[i + 1].startsWith('--') ? args[i + 1] : true; };
+// Lignes du classeur, puis pièces ajoutées après l'audit de complétude
+const lignes = ['classeur', 'supplement'].flatMap((f) => JSON.parse(fs.readFileSync(path.join(DOS, `${f}.json`), 'utf8'))), M = require(DOS + '/modele')(lignes);
 const SORTIE = path.resolve(opt('sortie') || path.join(ICI, '../clients', C.SOCIETE.nomDossier));
 
 let choix = lignes;
-if (opt('echantillon')) { const noms = JSON.parse(fs.readFileSync(path.join(ICI, 'donnees/echantillon.json'), 'utf8')); const inconnus = noms.filter((n) => !lignes.some((l) => l.nom === n)); if (inconnus.length) throw new Error('Noms absents du classeur : ' + inconnus.join(', ')); choix = lignes.filter((l) => noms.includes(l.nom)); }
+if (opt('echantillon')) { const noms = JSON.parse(fs.readFileSync(path.join(DOS, 'echantillon.json'), 'utf8')); const inconnus = noms.filter((n) => !lignes.some((l) => l.nom === n)); if (inconnus.length) throw new Error('Noms absents du classeur : ' + inconnus.join(', ')); choix = lignes.filter((l) => noms.includes(l.nom)); }
 else if (opt('typologie')) choix = lignes.filter((l) => opt('typologie').split(',').includes(l.typologie)).filter((l, i, t) => !opt('max') || t.slice(0, i).filter((x) => x.typologie === l.typologie).length < +opt('max'));
 else if (opt('filtre')) choix = lignes.filter((l) => (l.dossier + '/' + l.tiers + '/' + l.nom).includes(opt('filtre')));
-else if (!opt('tout')) { console.log('Usage : node generer.js --echantillon | --filtre <texte> | --tout   [--part 1/4] [--controle] [--sortie <dossier>]'); process.exit(1); }
+else if (!opt('tout')) { console.log('Usage : node generer.js [--societe <dossier>] --echantillon | --filtre <texte> | --tout   [--part 1/4] [--controle] [--sortie <dossier>]'); process.exit(1); }
 
 const part = opt('part') && opt('part').split('/').map(Number); // --part 1/4 : pour lancer plusieurs processus en parallèle
 if (part) choix = choix.filter((_, i) => i % part[1] === part[0] - 1);
@@ -34,8 +37,8 @@ const PAPIERS = ['#fffdf5', '#fdf3b8', '#fbdfe3', '#dcebf7'];
 function dessiner(d) {
   let s, classe, classes, pages, css, format = [794, 1123];
   if (d.genre === 'commercial') { const g = G[d.s.g]; s = d.s; classe = d.s.g; pages = [g.h(d)]; css = g.css; if (g.format) format = g.format; }
-  else if (d.genre === 'libre') { s = d.s || C.ENSEIGNES.viandes; classe = d.classe; classes = d.classes; pages = d.pages; css = d.css; if (d.format) format = d.format; }
-  else { const g = S[d.genre], r = g.h(d); s = d.s || C.BANQUES[d.b] || C.ENSEIGNES.viandes; ({ classe, classes, pages } = r); css = g.css; }
+  else if (d.genre === 'libre') { s = d.s || C.ENSEIGNES[C.SOCIETE.styleDefaut]; classe = d.classe; classes = d.classes; pages = d.pages; css = d.css; if (d.format) format = d.format; }
+  else { const g = S[d.genre], r = g.h(d); s = d.s || C.BANQUES[d.b] || C.ENSEIGNES[C.SOCIETE.styleDefaut]; ({ classe, classes, pages } = r); css = g.css; }
   const papier = PAPIERS[O.hash(d.no || '') % 4];
   const html = `<!doctype html><html lang="fr"><meta charset="utf-8"><title>${O.esc(d.typ)} ${O.esc(d.no || '')}</title><style>${BASE}${css}</style><body style="--c1:${s.c1};--c2:${s.c2};--t:'${s.t}';--x:'${s.x || s.t}';--papier:${papier}">${pages.map((p, i) => `<section class="page ${classes ? classes[i] : classe}">${p}<div class="spec">SPÉCIMEN – document fictif de démonstration, sans valeur</div></section>`).join('')}</body></html>`;
   return { html, format, gabarit: classe.split(' ').pop(), nb: pages.length };
@@ -60,10 +63,10 @@ function mentionsDe(d) { const c = d.chaine, e = d.em || C.SOCIETE, a = ['au cap
   if (d.no) a.push(d.no); if (d.de) a.push(d.de.denom, ...d.de.adresse); if (d.genre === 'commercial') a.push(d.titre);
   if (/^(Facture|Avoir)/.test(d.typ)) a.push(d.em.tva, d.de.tva, c.no.facture, d.em.enseigne ? C.SOCIETE.adresse[0] : d.em.adresse[0], c.ferme ? 'Livré le' : 'Achevé le', '@lignes'); if (d.typ === 'Facture') a.push('Échéance', c.no.bdc, /BS/.test(d.meta[1][1]) ? 'Achevé le' : 'Livré le'); if (d.typ === 'BDC') a.push(d.s.tag, 'Paiement à', c.no.devis, 'souhaitée', 'Lieu d'); if (/^(BDL|BDS|Bon de réception|Bon d’expédition)/.test(d.typ)) a.push(c.no.bdc);
   if (d.typ === 'BDS') a.push('Lieu d’exécution', 'Horaires'); if (d.typ === 'BDL') a.push('Expédié le', d.lignes[0].lot); if (d.tot && d.tot.tva.length > 1 && /^(Facture|Avoir)/.test(d.typ)) a.push('Total TVA'); if (/^Bon d’exp/.test(d.typ)) a.push('Voiturier', 'Poids brut', 'Délai', 'Marques des colis', 'Prix du transport', 'Indemnité de retard'); if (d.genre === 'commercial' && d.lignes) for (const l of d.lignes) { const k = d.s.g === 'matrice' && l.des.length > 30 ? l.des.lastIndexOf(' ', 30) : 0; a.push(...(k ? [l.des.slice(0, k), l.des.slice(k + 1)] : [l.des])); } return a; }
-const verifier = (a) => { const N = (s) => String(s).toLowerCase().replace(/\s+/g, ' '); const p = document.querySelector('.page'), t = N(p.textContent), out = a.filter((x) => x[0] !== '@' && !t.includes(N(x)));
+const verifier = ([a, noms]) => { const N = (s) => String(s).toLowerCase().replace(/\s+/g, ' '); const p = document.querySelector('.page'), t = N(p.textContent), out = a.filter((x) => x[0] !== '@' && !t.includes(N(x)));
   const T = document.querySelector('table.lignes'); if (a.includes('@lignes') && T) { const n = T.querySelectorAll('tbody tr:not(.vide)').length, pu = T.querySelector('th.c-pu'), vu = (e) => e && e.getClientRects().length; if ([...T.querySelectorAll('td.c-tva')].filter(vu).length < n) out.push('taux de TVA par ligne'); if (!vu(pu) || !/HT/.test(pu.textContent)) out.push('prix unitaire HT'); }
   const R = p.getBoundingClientRect(), W = document.createTreeWalker(p, 4); let y = null; while (W.nextNode()) { const i = W.currentNode.data.toLowerCase().indexOf('rci monaco'); if (i >= 0) { const g = document.createRange(); g.setStart(W.currentNode, i); g.setEnd(W.currentNode, i + 10); y = (g.getBoundingClientRect().bottom - R.top) / R.height; break; } }
-  const tx = [...document.querySelectorAll('.page')].map((e) => e.innerText || e.textContent).join(' '), interdit = tx.match(/SIREN|SIRET|\bRCS\b|URSSAF|\bCNIL\b|DGFiP|CERFA|liasse fiscale|Giraudi|BNP Paribas|undefined|\bNaN\b|\[object/); if (interdit) out.push('terme interdit « ' + interdit[0] + ' »');
+  const tx = [...document.querySelectorAll('.page')].map((e) => e.innerText || e.textContent).join(' '), interdit = tx.match(new RegExp(noms)) || tx.match(/SIREN|SIRET|\bRCS\b|URSSAF|\bCNIL\b|DGFiP|CERFA|liasse fiscale|undefined|\bNaN\b|\[object/); if (interdit) out.push('terme interdit « ' + interdit[0] + ' »');
   if (a.some((x) => x.startsWith('RCI Monaco')) && (y === null || y > 0.34)) out.push('RCI hors en-tête (' + y + ')'); return out; };
 // Valeurs attendues d'un modèle libre : colonnes communes si elles existent, le reste dans « valeurs »
 const COMMUNS = ['numero', 'date', 'echeance', 'ht', 'tva', 'ttc', 'solde_final', 'iban', 'chaine', 'facture_liee', 'date_paiement', 'montant_paye'];
@@ -83,10 +86,10 @@ const csv = (v) => { v = String(v ?? ''); return /[;"\n]/.test(v) ? `"${v.replac
     if (format[1] && deb.some((q) => q[0] > 1 || q[3])) reduits.push(`${l.nom} [${gabarit}]`);
     for (let k = 0.95; k > 0.68 && format[1] && deb.some((q) => q[0] > 1 || q[3]); k -= 0.05) { await pg.evaluate(([k, w, h]) => document.querySelectorAll('.page').forEach((p) => { p.style.cssText += `;zoom:${k};width:${w / k}px!important;height:${h / k}px!important`; }), [k, format[0], format[1]]); deb = await pg.evaluate(mesurer); if (reduits.length) reduits[reduits.length - 1] = `${l.nom} [${gabarit}] ${Math.round(k * 100)} %`; }
     deb.forEach((q, i) => { if (q[0] > 1 || q[1] > 1 || q[2] || q[3]) soucis.push(`${l.nom} p.${i + 1} [${gabarit}] bas ${q[0]} droite ${q[1]} cellules ${q[2]} pied ${!!q[3]}`); });
-    const abs = await pg.evaluate(verifier, mentionsDe(d)); if (abs.length) manques.push(`${l.nom} [${gabarit}] ${abs.join(' | ')}`);
+    const abs = await pg.evaluate(verifier, [mentionsDe(d), C.SOCIETE.interdits]); if (abs.length) manques.push(`${l.nom} [${gabarit}] ${abs.join(' | ')}`);
     if (opt('controle')) { n++; continue; }
     const boite = await pg.evaluate(() => { const r = document.querySelector('.page').getBoundingClientRect(); return [Math.ceil(r.width), Math.ceil(r.height)]; });
-    const r = O.rng('support' + l.nom), em = d.em && d.em.style, recu = d.em && d.em.code !== 'GIR';
+    const r = O.rng('support' + l.nom), em = d.em && d.em.style, recu = d.em && d.em.code !== C.SOCIETE.code;
     let support = recu && em ? em.support || r.un(['pdf', 'pdf', 'scan', 'photo']) : 'pdf'; if (d.bl && recu) support = r.un(['scan', 'photo']); if (d.typ === 'Bon de réception' || d.typ === 'BDS') support = 'scan'; if (d.genre === 'frais') support = 'scan'; if (gabarit === 'ticket') support = 'photo'; if (d.genre === 'libre') support = d.support || 'pdf'; if (gabarit === 'carnet' && support === 'pdf') support = 'scan'; if (d.typ === 'Devis' && recu) support = 'pdf';
     const dos = path.join(SORTIE, net(l.dossier), l.dossier === 'Interne' ? '' : M.tiers(l.tiers).code + ' - ' + net(l.tiers), net(l.groupe)); fs.mkdirSync(dos, { recursive: true });
     const ext = support === 'photo' ? '.jpg' : '.pdf', f = path.join(dos, net(complet(l)) + ext);

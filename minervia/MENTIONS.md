@@ -103,7 +103,7 @@ Cinq relectures indépendantes ont confronté les documents aux textes. Principa
 7. **Douane :** positions, taux, préférences d'origine et format EORI.
 8. **Contrats :** délai de réclamation, responsabilité, juridiction selon le montant.
 9. **Données personnelles :** liste exacte des informations dues (loi n° 1.565) et durées de conservation.
-10. **Remises de fin d'année :** calculées, mais non inscrites dans les comptes au 31/12.
+10. **Remises de fin d'année :** calculées, mais non inscrites dans les comptes de Groupe Giraudi au 31/12 ; chez SIAMP-CEDAP, elles sont inscrites (comptes 409800 et 609700), traitement à confirmer.
 
 ## Conservation
 
@@ -113,3 +113,16 @@ Cinq relectures indépendantes ont confronté les documents aux textes. Principa
 ## Numéros fictifs
 
 Le RCI (`00 S 00000`) et la TVA (`FR 00 000 000 000`) respectent la forme observée, mais commencent volontairement par `00`.
+
+## Particularités de SIAMP-CEDAP (Sirocane-Cédrat)
+
+- **TVA :** toutes les ventes sont des livraisons de biens à Monaco, à 20 %. La taxe est due à la livraison ; l'option « d'après les débits » n'a pas lieu d'être.
+- **Prestataires :** transport (F14) et maintenance (F20) ont un bon de service, et leur TVA est déduite au paiement.
+- **Production :** aucune norme ni certification réelle n'est citée. Les essais suivent des « procédures internes » inventées.
+- **À valider en plus :** la forme des fiches de données de sécurité et des bordereaux de déchets à Monaco, la périodicité des vérifications d'équipements, et la valorisation des stocks au coût standard (55 % du prix de vente).
+- **Livres :** les cases cote, paraphe et visa restent vides, à remplir par l'autorité. La section XVI du bilan (ordonnance n° 3.167, lue en extrait) est omise, et le document le dit.
+- **Garantie et douane :** la garantie contractuelle de 24 mois, les positions tarifaires et la forme des numéros EORI sont des choix de démonstration.
+- **Bail et consolidation :** autorisation du bail par un seul administrateur non intéressé, consolidation volontaire, et intérêts reçus déduits des intérêts d'emprunt : à confirmer par l'expert-comptable.
+- **Impôt sur les bénéfices :** la société est présentée comme non soumise, tous ses clients étant à Monaco.
+- **Registre des déchets et preuves de conformité :** forme légale et preuves exigées dans les pays de vente à confirmer.
+- **Fiches de données de sécurité :** contenu inventé, à ne jamais utiliser comme consigne de sécurité.

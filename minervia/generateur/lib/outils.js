@@ -89,6 +89,17 @@ const PICTO = {
   flamme: '<path d="M26 2c2 10 14 15 14 28a16 16 0 0 1-32 0c0-7 4-11 7-15 1 4 3 6 5 7 1-8 0-14 6-20z"/>',
   soleil: '<circle cx="24" cy="24" r="10"/><path d="M24 2v7M24 39v7M2 24h7M39 24h7M8 8l5 5M35 35l5 5M40 8l-5 5M13 35l-5 5" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>',
   arche: '<path d="M5 44V24a19 19 0 0 1 38 0v20h-9V24a10 10 0 0 0-20 0v20z"/>',
+  chasse: '<path d="M10 6h28v16H10z"/><path d="M14 22h20l-3 9a9 9 0 0 1-7 5v7h-6l1-10z"/><circle cx="24" cy="13" r="3.5" fill="#fff"/>',
+  robinet: '<path d="M20 5h12v4h-4v6h6a9 9 0 0 1 9 9v5h-8v-4a3 3 0 0 0-3-3H6v-9h14V9h0z"/><path d="M39 33c4 5 4 10 0 10s-4-5 0-10z"/>',
+  lavabo: '<path d="M4 21h40v6a14 14 0 0 1-14 13H18A14 14 0 0 1 4 27z"/><path d="M21 8h11v5h-6v6h-5z"/>',
+  tuyau: '<path d="M5 8h9v14a10 10 0 0 0 20 0V8h9v14a19 19 0 0 1-38 0z"/><path d="M3 5h13v5H3zM32 5h13v5H32z"/>',
+  engrenage: '<path d="M21 3h6l1 6 5 2 5-4 4 4-3 5 2 5 6 1v6l-6 1-2 5 3 5-4 4-5-3-5 2-1 6h-6l-1-6-5-2-5 3-4-4 3-5-2-5-6-1v-6l6-1 2-5-3-5 4-4 5 3 5-2zM24 17a8 8 0 1 0 0 16 8 8 0 0 0 0-16z" fill-rule="evenodd"/>',
+  vis: '<path d="M15 4h18v9H15z"/><path d="M19 13h10v26l-5 6-5-6z"/><path d="M17 19l14-3M17 26l14-3M17 33l14-3" stroke="#fff" stroke-width="2"/>',
+  ressort: '<path d="M12 6h24M12 12l24 5M12 21l24 5M12 30l24 5M12 42h24M36 6L12 12M36 17L12 21M36 26L12 30M36 35L12 42" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" fill="none"/>',
+  cle: '<path d="M33 4a11 11 0 0 0-10 15L5 37l6 6 18-18a11 11 0 0 0 14-13l-7 6-6-1-1-6z"/>',
+  palette: '<path d="M4 14h40v6H4zM4 34h40v5H4zM6 20h7v14H6zM20 20h8v14h-8zM35 20h7v14h-7z"/>',
+  etiquette: '<path d="M4 6h20l20 20-18 18L4 24zM14 12a4 4 0 1 0 0 8 4 4 0 0 0 0-8z" fill-rule="evenodd"/>',
+  eclair: '<path d="M28 3L9 27h12l-3 18 21-26H26z"/>',
   losange: '<path d="M24 2 46 24 24 46 2 24zM24 13 13 24l11 11 11-11z" fill-rule="evenodd"/>',
 };
 const picto = (n, t = 40, c = 'currentColor') => `<svg class="picto" viewBox="0 0 48 48" width="${t}" height="${t}" fill="currentColor" style="color:${c}">${PICTO[n] || PICTO.losange}</svg>`;
