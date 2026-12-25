@@ -8,6 +8,7 @@ Documents comptables **fictifs** générés pour la démo. Tout est inventé : s
 minervia/
 ├── clients/
 │   ├── besins-healthcare/       même organisation, 2 109 documents
+│   ├── mercure-international/   même organisation, 2 148 documents
 │   ├── jb-pastor/               même organisation, 2 664 documents
 │   ├── siamp-cedap/             même organisation, 2 713 documents
 │   └── groupe-giraudi/          2 318 documents
@@ -45,10 +46,11 @@ minervia/
 | SIAMP-CEDAP | mécanismes de chasse et robinetterie | Sirocane-Cédrat SAM | 2 713 | 2 184 | 529 |
 | J.B. Pastor & Fils | bâtiment : travaux, préfabrication, métallerie | Bastérane & Fils SAM | 2 664 | 1 963 | 701 |
 | Besins Healthcare | laboratoire pharmaceutique : gels, capsules, comprimés, solutions | Besins Healthcare SAM | 2 109 | 2 109 | 0 |
+| Mercure International of Monaco | négoce : alimentaire, gros, sport et mode | Mercure International of Monaco SAM | 2 148 | 2 148 | 0 |
 
 Il y a un document pour chaque ligne du classeur `Prosperify-Preparation-Demo-complet-v7.xlsx`. Les pièces ajoutées (bulletins de paie, frais généraux, livres, ordres de fabrication…) ne figuraient pas dans la v4, mais la v7 les prévoit toutes ; les onglets « Changements » du classeur en donnent la liste.
 
-Dans chaque société, tous les chiffres viennent d'une seule comptabilité : le relevé, le rapprochement, la balance, la TVA, la paie et les comptes annuels concordent au centime. Chez SIAMP-CEDAP, les achats de matières, les ordres de fabrication, les lots et les stocks suivent aussi les ventes. Chez J.B. Pastor & Fils, s'y ajoutent les chantiers : équipes, heures, matériaux posés et réception. Chez Besins Healthcare, les lots, les essais internes et les dates de péremption suivent les ordres de fabrication ; les personnes sont désignées par leur fonction, et les tiers portent les noms du classeur.
+Dans chaque société, tous les chiffres viennent d'une seule comptabilité : le relevé, le rapprochement, la balance, la TVA, la paie et les comptes annuels concordent au centime. Chez SIAMP-CEDAP, les achats de matières, les ordres de fabrication, les lots et les stocks suivent aussi les ventes. Chez J.B. Pastor & Fils, s'y ajoutent les chantiers : équipes, heures, matériaux posés et réception. Chez Besins Healthcare, les lots, les essais internes et les dates de péremption suivent les ordres de fabrication ; les personnes sont désignées par leur fonction, et les tiers portent les noms du classeur. Chez Mercure International of Monaco, chaque article vendu a d'abord été acheté : le stock suit les bons de réception et de livraison.
 
 Les noms de fichiers écrivent les types en toutes lettres (« Bon de commande » au lieu de « BDC »). La colonne `nom_classeur` de `index.csv` donne le nom d'origine.
 

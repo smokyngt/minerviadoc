@@ -65,6 +65,7 @@ module.exports = function modele(lignes) {
     if (service) for (const l of L) l.lot = '';
     const retard = enRetard.has(num); d.paie = ouvre(plus(d.ech, retard ? r.int(24, 38) : achat ? 0 : r.int(-3, 5))); d.relance = ouvre(plus(d.ech, 10));
     // Cas avec avoir : la première ligne est facturée au-delà de la quantité acceptée.
+    if (achat && mois === 1 && d.ech <= jour(2026, 2, 5)) d.paie = jour(2026, 1, 30); // premier lot de virements, réglé quelques jours avant l'échéance
     const avoir = avecAvoir.has(num); if (avoir && d.paie < ouvre(plus(df, 11))) d.paie = ouvre(plus(df, 11)); // on attend l'avoir pour payer le net
     const tot = totaux(L), seq = 100 + O.hash('mim' + nom) % 700 + n * 3, a26 = '26';
     const fmt = [`FA-2026-${seq}`, `26/${String(seq).padStart(5, '0')}`, `F${a26}${p2(mois)}${seq}`, `${seq}-${p2(mois)}`, `FC26.${seq}`][O.hash(nom) % 5];

@@ -100,4 +100,6 @@ const PALETTES = [['#17553b', '#f2c14e'], ['#7a3413', '#f3b562'], ['#1e3a8a', '#
 const TYPOS = [['Archivo', 'Archivo'], ['Bitter', 'IBM Plex Sans'], ['Space Grotesk', 'Inter'], ['Fraunces', 'Inter'], ['Barlow Condensed', 'Work Sans'], ['Libre Baskerville', 'Work Sans'], ['Josefin Sans', 'Work Sans'], ['Playfair Display', 'DM Sans'], ['IBM Plex Mono', 'IBM Plex Sans'], ['Oswald', 'Oswald'], ['Work Sans', 'DM Sans']];
 const GABARITS_CLIENT = ['erp', 'kraft', 'bandeau', 'plan', 'matrice', 'galerie', 'suisse', 'affiche', 'lateral', 'diagonale'];
 
+// Ligne budgétaire d'une demande d'achat : le compte de charge du fournisseur
+SOCIETE.ligneBudget = (c) => ({ F11: '602600', F12: '606300', F13: '602200', F14: '606300', F15: '602600', F20: '602200' })[c.tiers.code] || '607000';
 module.exports = { POIDS, FROID, SOCIETE, NOMS, ENSEIGNES, FOURNISSEURS, VENTES, NATURES, TAGS, BANQUES, RUES, PERSONNES, CONTACTS, CONTACTS_CLIENT, PALETTES, TYPOS, GABARITS_CLIENT };
