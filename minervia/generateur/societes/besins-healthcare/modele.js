@@ -34,7 +34,7 @@ module.exports = function modele(lignes) {
     const slug = nom.replace(/^SARL | Monaco$/g, '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z]+/g, '-');
     const base = { nom, denom: nom, court: nom.replace(/^SARL | Monaco$/g, ''), adresse: [`${r.int(2, 48)} ${r.un(C.RUES)}`, '98000 Monaco'], tel: '+377 00 00 ' + p2(r.int(10, 99)) + ' ' + p2(r.int(10, 99)),
       mail: `contact@${slug}.example`, site: `www.${slug}.example`, rci: `00 S ${r.int(10000, 99999)}`, tva: `FR 00 000 ${r.int(100, 999)} ${r.int(100, 999)}`, capital: r.un(['15 000', '30 000', '50 000', '150 000']),
-      contact: r.un(C.CONTACTS), banque: banqueDe[nom], iban: iban('besins' + nom, banqueDe[nom]), bic: (banqueDe[nom] + 'XXXX').slice(0, 4) + 'MC00', code: (f >= 0 ? 'F' : 'C') + p2(k + 1) };
+      contact: r.un(f >= 0 ? C.CONTACTS : C.CONTACTS_CLIENT), banque: banqueDe[nom], iban: iban('besins' + nom, banqueDe[nom]), bic: (banqueDe[nom] + 'XXXX').slice(0, 4) + 'MC00', code: (f >= 0 ? 'F' : 'C') + p2(k + 1) };
     if (f >= 0) return { ...base, style: C.FOURNISSEURS[f] };
     const [ens, pic] = C.NATURES[nom.split(' ')[0]], [c1, c2] = C.PALETTES[(k * 5 + Math.floor(k / 12)) % C.PALETTES.length], [t, x] = C.TYPOS[(k * 3) % C.TYPOS.length];
     return { ...base, style: { g: C.GABARITS_CLIENT[(k * 4) % C.GABARITS_CLIENT.length], c1, c2, t, x, p: pic[Math.floor(k / 4) % pic.length], dt: r.un(['barre', 'long', 'point', 'court']), nb: r.un(['fr', 'fr', 'colle', 'apos']), lab: k % 5, ens, tag: C.TAGS[nom.split(' ')[0]] } };
@@ -48,7 +48,7 @@ module.exports = function modele(lignes) {
     V.sort((a, b) => a.d.facture - b.d.facture || a.n - b.n).forEach((c, i) => { c.no.facture = `BH26-${String(i + 1).padStart(4, '0')}`; for (const l of c.L) l.lot = prod.lotVendu(l.ref, c.mois); });
     V.filter((c) => c.av).forEach((c, i) => { c.no.avoir = `BA26-${String(i + 1).padStart(4, '0')}`; });
     prod.quantites(A); for (const c of A) chiffrer(c); prod.relier(A); for (const c of V) if (c.av) for (const l of c.av.l) l.lot = c.L[0].lot; };
-  const chiffrer = (c) => { for (const l of c.L) l.ht = cent(l.q * l.pu); c.tot = totaux(c.L); if (c.av) { const l0 = c.L[0], k = Math.max(1, Math.round(l0.q * 0.12)); c.av = { k, l: [{ ...l0, q: k, ht: cent(k * l0.pu) }] }; c.av.tot = totaux(c.av.l); } c.regle = cent(c.tot.ttc - (c.av ? c.av.tot.ttc : 0)); };
+  const chiffrer = (c) => { if (c.av) c.L.sort((x, y) => y.q - x.q); /* l'avoir porte sur la plus grosse quantité, jamais sur une ligne entière */ for (const l of c.L) l.ht = cent(l.q * l.pu); c.tot = totaux(c.L); if (c.av) { const l0 = c.L[0], k = Math.max(1, Math.round(l0.q * 0.12)); c.av = { k, l: [{ ...l0, q: k, ht: cent(k * l0.pu) }] }; c.av.tot = totaux(c.av.l); } c.regle = cent(c.tot.ttc - (c.av ? c.av.tot.ttc : 0)); };
   const chaine = (num) => { preparer(); return calculer(num); };
   function calculer(num) {
     if (memo[num]) return memo[num];
@@ -87,7 +87,7 @@ module.exports = function modele(lignes) {
   // ---- Contenu d'un document commercial ----
   const ferme = (c) => c.ferme;
   // Où la prestation est faite : toujours dans les locaux de la société (quai d'expédition ou atelier)
-  const lieu = (c, ach) => [C.SOCIETE.nom, ...C.SOCIETE.atelier].join(', '); // tous les achats arrivent à l'atelier
+  const lieu = (c, ach) => (c.achat ? [C.SOCIETE.nom, ...C.SOCIETE.atelier] : [ach.nom, ...ach.adresse]).join(', '); // une vente est livrée chez le client ; // tous les achats arrivent à l'atelier
   const brut = (c) => { const net = c.L.reduce((s, l) => s + l.q * C.POIDS[l.ref], 0), palettes = Math.max(1, Math.ceil(net / 320)), colis = c.L.reduce((s, l) => s + Math.ceil(l.q / (C.POIDS[l.ref] > 5 ? 1 : C.POIDS[l.ref] > 1 ? 10 : 50)), 0); return { palettes, colis, poids: Math.ceil((net + palettes * 22) * 10) / 10 }; };
   const PRIX = ['ref', 'des', 'q', 'un', 'pu', 'tva', 'ht'];
   function commercial(typ, c) {

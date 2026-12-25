@@ -26,7 +26,7 @@ const ENSEIGNES = {
 // F01 à F20, dans l'ordre du classeur. g = gabarit ; ens = gamme qui achète ; mat = la quantité achetée suit les besoins de la production (voir production.js)
 const FOURNISSEURS = [
   { p: 'goutte', g: 'erp', c1: '#1d4e89', c2: '#f7b267', t: 'IBM Plex Sans', x: 'IBM Plex Sans', dt: 'barre', nb: 'fr', lab: 1, ens: 'gels', delai: 45, tag: 'Substances actives pour la pharmacie', support: 'pdf', mat: true, art: [
-    ['AC-101', 'Substance active A, micronisée', 'Fût 5 kg', 'kg', 385, 20, 5, 20], ['AC-102', 'Substance active B, micronisée', 'Fût 5 kg', 'kg', 290, 20, 5, 20], ['AC-103', 'Substance active C, cristallisée', 'Fût 5 kg', 'kg', 340, 20, 5, 20], ['AC-104', 'Substance active D, soluble', 'Fût 5 kg', 'kg', 260, 20, 5, 20]] },
+    ['AC-101', 'Substance active A, micronisée', 'Bidon scellé 1 kg', 'kg', 385, 20, 5, 20], ['AC-102', 'Substance active B, micronisée', 'Bidon scellé 1 kg', 'kg', 290, 20, 5, 20], ['AC-103', 'Substance active C, cristallisée', 'Bidon scellé 1 kg', 'kg', 340, 20, 5, 20], ['AC-104', 'Substance active D, soluble', 'Bidon scellé 1 kg', 'kg', 260, 20, 5, 20]] },
   { p: 'grain', g: 'suisse', c1: '#3d5a45', c2: '#e9c46a', t: 'Work Sans', x: 'Work Sans', dt: 'point', nb: 'fr', lab: 0, ens: 'comprimes', delai: 30, tag: 'Excipients de qualité pharmaceutique', support: 'pdf', mat: true, art: [
     ['EX-201', 'Lactose monohydraté', 'Sac 25 kg', 'kg', 3.9, 20, 50, 200], ['EX-202', 'Cellulose microcristalline', 'Sac 25 kg', 'kg', 7.8, 20, 50, 200], ['EX-203', 'Stéarate de magnésium', 'Sac 10 kg', 'kg', 11.5, 20, 10, 40], ['EX-204', 'Agent de pelliculage', 'Carton 10 kg', 'kg', 28.4, 20, 10, 40]] },
   { p: 'feuille', g: 'lateral', c1: '#53687e', c2: '#c2b2b4', t: 'Fraunces', x: 'Inter', dt: 'long', nb: 'fr', lab: 3, ens: 'gels', delai: 45, tag: 'Bases galéniques pour gels et capsules', support: 'pdf', mat: true, art: [
@@ -101,10 +101,11 @@ const BANQUES = {
 for (const b of Object.values(BANQUES)) b.denom = b.nom;
 const POIDS = { 'GT-080': 0.14, 'GT-050': 0.08, 'GT-081': 0.14, 'GT-051': 0.08, 'GT-052': 0.08, 'CM-100': 0.05, 'CM-200': 0.04, 'CM-101': 0.12, 'CM-201': 0.08, 'CM-300': 0.06, 'CP-025': 0.03, 'CP-050': 0.03, 'CP-051': 0.07, 'CP-100': 0.04, 'CP-150': 0.03, 'SB-125': 0.29, 'SB-126': 0.29, 'SB-030': 0.09, 'SB-031': 0.09, 'SB-127': 0.29 }; // kg par unité, emballage compris
 const RUES = ['rue de Démonstration', 'avenue de Démonstration', 'quai de Démonstration', 'allée de Démonstration'];
-const CONTACTS = ['Responsable du compte', 'Service des ventes', 'Service de la comptabilité', 'Responsable des approvisionnements', 'Assistant du service commercial', 'Direction de l’établissement'];
+const CONTACTS = ['Responsable du compte', 'Service des ventes', 'Responsable des ventes', 'Assistant du service commercial']; // fournisseurs
+const CONTACTS_CLIENT = ['Responsable des achats', 'Responsable des approvisionnements', 'Service des achats', 'Direction de l’établissement'];
 const PERSONNES = ['Responsable administratif et financier', 'Directeur de la production', 'Responsable des achats', 'Pharmacien responsable qualité', 'Président du conseil', 'Administrateur délégué unique', 'Administrateur sans délégation', 'Responsable des ventes', 'Comptable de la société', 'Technicien de production principal'];
 const PALETTES = [['#0f4c5c', '#f2a65a'], ['#4c2a85', '#f7c948'], ['#17553b', '#f2c14e'], ['#1e3a8a', '#7cc6f2'], ['#7a3413', '#f3b562'], ['#1b2430', '#4fc79a'], ['#7a1f3d', '#f2a7bd'], ['#3b5a1a', '#b5d96b'], ['#0c4a6e', '#f59a5b'], ['#54207a', '#6fd3e0'], ['#3f3f46', '#f08a80'], ['#134e4a', '#d9b382'], ['#1d2d50', '#d8b84a']];
 const TYPOS = [['Space Grotesk', 'Inter'], ['Libre Baskerville', 'Work Sans'], ['Archivo', 'Archivo'], ['Playfair Display', 'DM Sans'], ['Barlow Condensed', 'Work Sans'], ['Bitter', 'IBM Plex Sans'], ['Josefin Sans', 'Work Sans'], ['Fraunces', 'Inter'], ['Oswald', 'Oswald'], ['IBM Plex Mono', 'IBM Plex Sans'], ['Work Sans', 'DM Sans']];
 const GABARITS_CLIENT = ['bandeau', 'suisse', 'matrice', 'erp', 'lateral', 'diagonale', 'plan', 'galerie', 'kraft', 'affiche'];
 
-module.exports = { POIDS, SOCIETE, NOMS, ENSEIGNES, FOURNISSEURS, VENTES, NOMENCLATURES, NATURES, TAGS, BANQUES, RUES, PERSONNES, CONTACTS, PALETTES, TYPOS, GABARITS_CLIENT };
+module.exports = { POIDS, SOCIETE, NOMS, ENSEIGNES, FOURNISSEURS, VENTES, NOMENCLATURES, NATURES, TAGS, BANQUES, RUES, PERSONNES, CONTACTS, CONTACTS_CLIENT, PALETTES, TYPOS, GABARITS_CLIENT };

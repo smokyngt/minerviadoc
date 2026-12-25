@@ -11,7 +11,7 @@ const FILIALE = { nom: 'Filiale immobilière', denom: 'Filiale immobilière', ac
 
 // --- Notes de frais (les justificatifs sont dessinés dans speciaux.js)
 const FRAIS = [['Restaurant', 'RESTAURANT', 10, 38, 126, '625700'], ['Parking', 'PARKING', 20, 6, 28, '625100'], ['Taxi', 'TAXI', 10, 18, 62, '625100'], ['Quincaillerie', 'QUINCAILLERIE', 20, 9, 64, '606300'], ['Carburant', 'STATION DE CARBURANT', 20, 45, 96, '606100']];
-function calculFrais(mois) { const r = rng('besins-frais' + mois); return r.melange(FRAIS).slice(0, 4).map(([cat, ens, tva, a, b, compte]) => { const ttc = cent(r.int(a * 100, b * 100) / 100), ht = cent(ttc / (1 + tva / 100)); return { cat, ens, tva, compte, ttc, ht, mt: cent(ttc - ht), d: jour(AN, mois, r.int(2, 26)), no: r.int(1000, 9999), h: `${r.int(8, 22)}:${p2(r.int(0, 59))}`, a: r.int(-5, 5) }; }).sort((x, y) => x.d - y.d); }
+function calculFrais(mois) { const r = rng('besins-frais' + mois); return r.melange(FRAIS).slice(0, 4).map(([cat, ens, tva, a, b, compte]) => { const ttc = cent(r.int(a * 100, b * 100) / 100), ht = cent(ttc / (1 + tva / 100)); return { cat, ens, tva, compte, ttc, ht, mt: cent(ttc - ht), d: ouvre(jour(AN, mois, r.int(2, 24))), no: r.int(1000, 9999), h: `${r.int(8, 22)}:${p2(r.int(0, 59))}`, a: r.int(-5, 5) }; }).sort((x, y) => x.d - y.d); }
 
 // --- Fournisseurs de frais généraux (hors F01 à F20) : une facture par prélèvement
 const T0 = (nom, activite, adresse, capital, rci, tva, x) => ({ nom, denom: nom, activite, adresse: [adresse, '98000 Monaco'], capital, rci, tva, tel: '+377 00 00 7' + rci.slice(-1) + ' ' + rci.slice(-2), ...x });
