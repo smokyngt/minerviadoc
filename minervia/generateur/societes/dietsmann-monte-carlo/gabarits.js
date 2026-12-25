@@ -1,0 +1,5 @@
+// Gabarits propres à Dietsmann Monte-Carlo : les gabarits communs, resserrés pour que tout tienne sur la page sans réduction.
+const { G } = require('../../lib/gabarits'), plus = (n, css) => ({ ...G[n], css: G[n].css + css });
+const serre = (n) => `.${n} .lignes td{padding-top:1.1mm;padding-bottom:1.1mm}.${n} .note{margin:1.5mm 0}.${n} .encart{margin:2mm 0;padding:1.8mm 3mm}.${n} .signes{margin:3mm 0 2mm}.${n} .signes>div{height:25mm}.${n} .signes .sig{height:17mm}`;
+module.exports = Object.fromEntries(['erp', 'plan', 'matrice', 'carnet', 'diagonale', 'artisan', 'reception', 'lateral', 'suisse', 'bandeau', 'galerie', 'kraft', 'affiche'].map((n) => [n, plus(n, `.${n} .lignes td.c-tva{white-space:nowrap}` + (n === 'lateral' ? '.lateral .lignes td{font-size:.93em;padding-left:.8mm;padding-right:.8mm}' : '') + (['carnet', 'diagonale', 'artisan', 'suisse', 'bandeau', 'plan'].includes(n) ? serre(n) : ''))]));
+for (const n of ['lateral', 'suisse', 'plan', 'diagonale', 'galerie', 'bandeau', 'artisan', 'kraft', 'affiche']) module.exports[n].css += `.${n} .lignes td.c-un{font-size:.78em;overflow-wrap:normal}`; // unités en toutes lettres
