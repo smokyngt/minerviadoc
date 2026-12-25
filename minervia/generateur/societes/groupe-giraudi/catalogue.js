@@ -1,13 +1,13 @@
-// Identités et articles. Tout est inventé : sociétés, adresses, banques, personnes.
+// Identités et articles. Le nom vient du classeur ; les adresses, les banques et les personnes sont fictives.
 // Article : [référence, désignation, précision, unité, prix HT, TVA %, qté min, qté max, 'façon']
 // 'façon' : travail à façon sur denrées, au taux de la denrée (Code des taxes, art. 51-0 B, II)
 const SOCIETE = {
   nomDossier: 'groupe-giraudi',      // nom du dossier de travail
-  nom: 'Groupe Girandole',           // nom affiché sur les documents (pseudonyme)
+  nom: 'Groupe Giraudi',           // nom affiché sur les documents, celui du classeur
   adresse: ['9 quai des Amarres', '98000 Monaco'],
   forme: 'SAM', capital: '300 000', rci: '00 S 04210', tva: 'FR 00 000 420 100',
   // Réglages lus par les outils communs
-  code: 'GIR', styleDefaut: 'viandes', interdits: 'Giraudi|BNP Paribas', comptePaiement: { banque: 'BNP', graine: 'compte1' },
+  code: 'GIR', styleDefaut: 'viandes', interdits: 'Girandole|BNP Paribas', comptePaiement: { banque: 'BNP', graine: 'compte1' },
   frais: { salarie: 'Sacha Brévaine', service: 'achats', responsable: 'Alix Montferran', no: '07', libelles: { Carburant: 'GAZOLE FOURGON', Parking: 'PARKING FOURGON' } },
   expedition: 'Livraison par l’entrée de service. Relever la température à cœur avant déchargement. Aucun arrêt moteur du groupe froid.',
 };
@@ -18,10 +18,10 @@ const NOMS = { BDC: 'Bon de commande', BDL: 'Bon de livraison', BDS: 'Bon de ser
 
 // Les quatre enseignes du groupe : quatre chartes différentes pour les documents qu'il émet.
 const ENSEIGNES = {
-  viandes:   { nom: 'Girandole Viandes', tag: 'Importateur de bœuf d’exception', g: 'bandeau', bl: 'carnet', c1: '#5a1220', c2: '#d8a24a', t: 'Fraunces', x: 'Work Sans', p: 'vache', dt: 'barre', nb: 'fr', lab: 0, adr: ['9 quai des Amarres', '98000 Monaco'] },
-  selection: { nom: 'Girandole Sélection', tag: 'Épicerie fine & hôtellerie', g: 'galerie', c1: '#1d3b34', c2: '#b98b4e', t: 'Cormorant Garamond', x: 'Josefin Sans', p: 'arche', dt: 'long', nb: 'fr', lab: 2, adr: ['3 impasse du Cadran', '98000 Monaco'] },
-  conseil:   { nom: 'Girandole Conseil', tag: 'Cartes, formation, affinage', g: 'cartes', c1: '#3a2f8f', c2: '#ff7a59', t: 'Space Grotesk', x: 'DM Sans', p: 'etoile', dt: 'long', nb: 'fr', lab: 3, adr: ['21 montée des Orangers', '98000 Monaco'] },
-  froid:     { nom: 'Girandole Logistique', tag: 'Stockage et distribution sous froid', g: 'erp', c1: '#0c4a6e', c2: '#38a3c9', t: 'Barlow Condensed', x: 'IBM Plex Sans', p: 'cube', dt: 'point', nb: 'point', lab: 1, adr: ['Entrepôt B, 40 voie du Terre-Plein', '98000 Monaco'] },
+  viandes:   { nom: 'Giraudi Viandes', tag: 'Importateur de bœuf d’exception', g: 'bandeau', bl: 'carnet', c1: '#5a1220', c2: '#d8a24a', t: 'Fraunces', x: 'Work Sans', p: 'vache', dt: 'barre', nb: 'fr', lab: 0, adr: ['9 quai des Amarres', '98000 Monaco'] },
+  selection: { nom: 'Giraudi Sélection', tag: 'Épicerie fine & hôtellerie', g: 'galerie', c1: '#1d3b34', c2: '#b98b4e', t: 'Cormorant Garamond', x: 'Josefin Sans', p: 'arche', dt: 'long', nb: 'fr', lab: 2, adr: ['3 impasse du Cadran', '98000 Monaco'] },
+  conseil:   { nom: 'Giraudi Conseil', tag: 'Cartes, formation, affinage', g: 'cartes', c1: '#3a2f8f', c2: '#ff7a59', t: 'Space Grotesk', x: 'DM Sans', p: 'etoile', dt: 'long', nb: 'fr', lab: 3, adr: ['21 montée des Orangers', '98000 Monaco'] },
+  froid:     { nom: 'Giraudi Logistique', tag: 'Stockage et distribution sous froid', g: 'erp', c1: '#0c4a6e', c2: '#38a3c9', t: 'Barlow Condensed', x: 'IBM Plex Sans', p: 'cube', dt: 'point', nb: 'point', lab: 1, adr: ['Entrepôt B, 40 voie du Terre-Plein', '98000 Monaco'] },
 };
 
 // g = gabarit ; bl = gabarit du bon de livraison s'il diffère ; ens = enseigne qui achète

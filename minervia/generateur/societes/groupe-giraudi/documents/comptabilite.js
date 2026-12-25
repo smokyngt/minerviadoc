@@ -176,7 +176,7 @@ ${et(1, `Solde du relevé au ${date(F(m))}`, `Ouverture ${fr(rel.ouverture)}, cr
 
   // ---------- Compte rendu d'intégration ----------
   function integration(l, { mois: m }) {
-    const J = journaux(m), t = cotes(K.ecritures(m)), ct = controles(m), no = `INT-2026-${p2(m)}`, d = ouvre(m + 1, 7), v = m % 3, r = O.rng('integration' + m), fic = `GIRANDOLE_ECR_2026-${p2(m)}.txt`, B = K.balance(m), prec = m > 1 ? K.balance(m - 1) : null;
+    const J = journaux(m), t = cotes(K.ecritures(m)), ct = controles(m), no = `INT-2026-${p2(m)}`, d = ouvre(m + 1, 7), v = m % 3, r = O.rng('integration' + m), fic = `GIRAUDI_ECR_2026-${p2(m)}.txt`, B = K.balance(m), prec = m > 1 ? K.balance(m - 1) : null;
     const taille = t.li * 118 + 240, emp = [1, 2, 3, 4].map((i) => O.hash(fic + i + t.d).toString(16).padStart(8, '0')).join('-').toUpperCase(), neufs = B.l.filter((x) => (x.moisD || x.moisC) && !(prec && prec.l.some((y) => y.compte === x.compte))), touches = B.l.filter((x) => x.moisD || x.moisC);
     const avant = (c) => { const x = B.l.find((y) => y.compte === c); return cent(x.solde - x.moisD + x.moisC); }, suivis = ['401000', '411000', '445510', '512001', '512002', '512003'];
     const tabS = T([['Compte suivi'], ['Avant', '27mm', 'n'], ['Mouvement', '27mm', 'n'], ['Après', '27mm', 'n']], suivis.map((c) => { const x = B.l.find((y) => y.compte === c); return R([`<span class="m">${c}</span> ${K.PLAN[c]}`, N0(avant(c)), [sg(cent(x.moisD - x.moisC)), 'n'], N0(x.solde)]); }).join(''));

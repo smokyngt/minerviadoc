@@ -4,7 +4,7 @@ const O = require('../../lib/outils'), C = require('./catalogue'); const { rng, 
 const AN = 2026, finMois = (m) => jour(AN, m + 1, 0), somme = (l, f) => cent(l.reduce((s, x) => s + f(x), 0));
 
 const COMPTES = { '01': { nom: 'Compte courant fournisseurs', solde: 214380.55 }, '02': { nom: 'Compte encaissements clients', solde: 96512.18 }, '03': { nom: 'Compte charges et salaires', solde: 58240.9 } };
-const FILIALE = { nom: 'Girandole Entrepôts', denom: 'Girandole Entrepôts SARL', activite: 'Exploitation d’entrepôts frigorifiques équipés', adresse: ['40 voie du Terre-Plein', '98000 Monaco'], capital: '150 000', rci: '00 S 04388', tva: 'FR 00 000 438 800', part: 90, titres: 135000 };
+const FILIALE = { nom: 'Filiale Entrepôts', denom: 'Filiale Entrepôts SARL', activite: 'Exploitation d’entrepôts frigorifiques équipés', adresse: ['40 voie du Terre-Plein', '98000 Monaco'], capital: '150 000', rci: '00 S 04388', tva: 'FR 00 000 438 800', part: 90, titres: 135000 };
 
 // --- Notes de frais (les justificatifs sont dessinés dans speciaux.js)
 const FRAIS = [['Restaurant', 'LA TABLE D’AUBE', 10, 38, 126, '625700'], ['Parking', 'PARC DU FANAL', 20, 6, 28, '625100'], ['Taxi', 'TAXI BLEU 00', 10, 18, 62, '625100'], ['Fournitures', 'PAPETERIE LUSSAN', 20, 9, 48, '606400'], ['Carburant', 'STATION DU CAP', 20, 45, 96, '606100']];
@@ -71,7 +71,7 @@ module.exports = function compta({ chaine, moisDe, banques }) {
       add('01', j(15), 'FRAIS TENUE DE COMPTE', '', -18.5, 'frais'); add('01', j(20), `PRLV SEPA ECHEANCE PRET ${PRET.no}`, 'CAPITAL ET INTERETS', -PRET.mensualite, 'pret');
       add('03', paie(m).versement, 'VIR SALAIRES', `LOT PAIE ${p2(m)}/${AN} ${SALARIES.length} BENEFICIAIRES`, -paie(m).net, 'salaires');
       add('03', j(15), 'PRLV CAISSES SOCIALES', `PERIODE ${p2(m === 1 ? 12 : m - 1)}`, -paie(m - 1).charges, 'charges');
-      add('03', j(3), 'PRLV LOYER ENTREPOT B', `GIRANDOLE ENTREPOTS LOY-26-${p2(m)}`, -3150, 'loyer'); add('03', j(9), 'PRLV ENERGIE', `CONTRAT 48210 PERIODE ${p2(m === 1 ? 12 : m - 1)}`, -v(640, 1480), 'energie'); add('03', j(13), 'PRLV TELECOM', '', -v(118, 164), 'telecom'); add('03', j(18), 'CB CARBURANT', 'CARTE 00X4', -v(62, 118), 'carburant'); add('03', j(21), 'CB PEAGE', 'CARTE 00X4', -v(9, 46), 'peage');
+      add('03', j(3), 'PRLV LOYER ENTREPOT B', `FILIALE ENTREPOTS LOY-26-${p2(m)}`, -3150, 'loyer'); add('03', j(9), 'PRLV ENERGIE', `CONTRAT 48210 PERIODE ${p2(m === 1 ? 12 : m - 1)}`, -v(640, 1480), 'energie'); add('03', j(13), 'PRLV TELECOM', '', -v(118, 164), 'telecom'); add('03', j(18), 'CB CARBURANT', 'CARTE 00X4', -v(62, 118), 'carburant'); add('03', j(21), 'CB PEAGE', 'CARTE 00X4', -v(9, 46), 'peage');
       add('03', ouvre(jour(AN, m, 28)), 'VIR REMBT NOTE DE FRAIS', `NDF-${p2(m)}-07 S BREVAINE`, -somme(calculFrais(m), (x) => x.ttc), 'ndf', { dc: jour(AN, m, 28) });
       if (m === 1) add('03', jour(AN, 1, 15), 'PRLV ASSURANCE ACCIDENTS TRAVAIL', 'POLICE AT-60418 EXERCICE 2026', -accidents().total, 'accidents');
       if (m === 3) add('03', jour(AN, 3, 31), 'PRLV ASSURANCE MULTIRISQUE', 'PERIODE 01/04/2026 AU 31/03/2027', -5400, 'assurance'); if (m === 9) add('03', jour(AN, 9, 1), 'PRLV ABONNEMENT LOGICIEL', 'PERIODE 01/09/2026 AU 31/08/2027', -1440, 'logiciel'); }

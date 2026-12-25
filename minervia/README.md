@@ -1,6 +1,6 @@
 # Minervia : documents de démonstration
 
-Documents comptables **fictifs** générés pour la démo. Tout est inventé : sociétés, banques, personnes et montants.
+Documents comptables **fictifs** générés pour la démo. Les noms des sociétés, des clients et des fournisseurs viennent du classeur. Les adresses, identifiants, personnes et montants sont inventés.
 
 ## Arborescence
 
@@ -43,9 +43,9 @@ minervia/
 
 | Société | Activité | Nom affiché | Documents | Prévus par la v4 | Ajoutés jusqu’à la v7 |
 |---|---|---|---|---|---|
-| Groupe Giraudi | viande et épicerie fine | Groupe Girandole SAM | 2 318 | 1 936 | 382 |
-| SIAMP-CEDAP | mécanismes de chasse et robinetterie | Sirocane-Cédrat SAM | 2 713 | 2 184 | 529 |
-| J.B. Pastor & Fils | bâtiment : travaux, préfabrication, métallerie | Bastérane & Fils SAM | 2 664 | 1 963 | 701 |
+| Groupe Giraudi | viande et épicerie fine | Groupe Giraudi SAM | 2 318 | 1 936 | 382 |
+| SIAMP-CEDAP | mécanismes de chasse et robinetterie | SIAMP-CEDAP SAM | 2 713 | 2 184 | 529 |
+| J.B. Pastor & Fils | bâtiment : travaux, préfabrication, métallerie | J.B. Pastor & Fils SAM | 2 664 | 1 963 | 701 |
 | Besins Healthcare | laboratoire pharmaceutique : gels, capsules, comprimés, solutions | Besins Healthcare SAM | 2 109 | 2 109 | 0 |
 | Mercure International of Monaco | négoce : alimentaire, gros, sport et mode | Mercure International of Monaco SAM | 2 148 | 2 148 | 0 |
 | Dietsmann Monte-Carlo | services : maintenance et exploitation d’installations industrielles | Dietsmann Monte-Carlo SAM | 1 592 | 1 592 | 0 |
@@ -72,6 +72,6 @@ Sans `--societe`, la commande porte sur `groupe-giraudi`. `--controle` vérifie 
 
 ## Conventions
 
-- **Noms :** le dossier garde son nom de travail, mais les documents affichent un nom inventé (`SOCIETE` dans `catalogue.js`).
+- **Noms :** les documents affichent le nom de la société donné par le classeur (`SOCIETE` dans `catalogue.js`).
 - **Banques :** les initiales BNP, CFM, SG, CMB et BPCE des noms de fichiers désignent des banques inventées.
 - **Sécurité :** chaque page porte la mention « SPÉCIMEN », et les IBAN ont une clé `00` toujours invalide.

@@ -114,7 +114,7 @@ Cinq relectures indépendantes ont confronté les documents aux textes. Principa
 
 Le RCI (`00 S 00000`) et la TVA (`FR 00 000 000 000`) respectent la forme observée, mais commencent volontairement par `00`.
 
-## Particularités de SIAMP-CEDAP (Sirocane-Cédrat)
+## Particularités de SIAMP-CEDAP
 
 - **TVA :** toutes les ventes sont des livraisons de biens à Monaco, à 20 %. La taxe est due à la livraison ; l'option « d'après les débits » n'a pas lieu d'être.
 - **Prestataires :** transport (F14) et maintenance (F20) ont un bon de service, et leur TVA est déduite au paiement.

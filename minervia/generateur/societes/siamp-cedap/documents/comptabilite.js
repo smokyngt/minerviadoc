@@ -261,7 +261,7 @@ ${et(1, `Solde du relevé au ${AU(m)}`, `Ouverture ${fr(rel.ouverture)}, crédit
 
   // ---------- Compte rendu d'intégration, émis par le cabinet ----------
   function integration(l, { mois: m }) {
-    const J = journaux(m), E = K.ecritures(m), t = cotes(E), ct = controles(m), no = `INT-2026-${p2(m)}`, d = ouvre(m + 1, 7), v = m % 3, r = O.rng('siamp-integration' + m), fic = `SIROCANE_ECR_2026-${p2(m)}.txt`, B = K.balance(m), prec = m > 1 ? K.balance(m - 1) : null;
+    const J = journaux(m), E = K.ecritures(m), t = cotes(E), ct = controles(m), no = `INT-2026-${p2(m)}`, d = ouvre(m + 1, 7), v = m % 3, r = O.rng('siamp-integration' + m), fic = `SIAMP_CEDAP_ECR_2026-${p2(m)}.txt`, B = K.balance(m), prec = m > 1 ? K.balance(m - 1) : null;
     const taille = t.li * 118 + 240, emp = [1, 2, 3, 4].map((i) => O.hash(fic + i + t.d).toString(16).padStart(8, '0')).join('-').toUpperCase(), neufs = B.l.filter((x) => (x.moisD || x.moisC) && !(prec && prec.l.some((y) => y.compte === x.compte))), touches = B.l.filter((x) => x.moisD || x.moisC);
     const suivis = ['401000', '411000', '445510', '310000', '355000'], ligS = (n, L2) => { const s = som(L2, (x) => x.solde), mv = som(L2, (x) => x.moisD - x.moisC); return R([n, N0(cent(s - mv)), S0(mv), N0(s)]); };
     const tabS = T([['Compte suivi'], ['Avant', '29mm', 'n'], ['Mouvement', '29mm', 'n'], ['Après', '29mm', 'n']], suivis.map((c) => ligS(`<span class="m">${c}</span> ${K.PLAN[c]}`, B.l.filter((x) => x.compte === c))).join('') + ligS('<span class="m">5121 à 5123</span> Neuf comptes bancaires', B.l.filter((x) => x.compte.startsWith('512'))), 'fin');

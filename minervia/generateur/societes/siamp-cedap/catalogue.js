@@ -1,12 +1,12 @@
-// Identités et articles de Sirocane-Cédrat, fabricant de mécanismes de chasse et de robinetterie. Tout est inventé.
+// Identités et articles de SIAMP-CEDAP, fabricant de mécanismes de chasse et de robinetterie. Le nom vient du classeur ; les adresses, les banques et les personnes sont fictives.
 // Article : [référence, désignation, précision, unité, prix HT, TVA %, qté min, qté max]
 const SOCIETE = {
   nomDossier: 'siamp-cedap',         // nom du dossier de travail
-  nom: 'Sirocane-Cédrat',            // nom affiché sur les documents (pseudonyme)
+  nom: 'SIAMP-CEDAP',            // nom affiché sur les documents, celui du classeur
   adresse: ['24 quai des Fondeurs', '98000 Monaco'],
   forme: 'SAM', capital: '1 500 000', rci: '00 S 05730', tva: 'FR 00 000 573 000',
   // Réglages lus par les outils communs
-  code: 'SIR', marque: 'Gamme', atelier: ['Bâtiment C', '11 voie des Ateliers', '98000 Monaco'], styleDefaut: 'mecanismes', interdits: 'SIAMP|CEDAP|Société Générale|Indosuez|CMB Monaco|Girandole', comptePaiement: { banque: 'SG', graine: 'siamp-SG01' },
+  code: 'SIR', marque: 'Gamme', atelier: ['Bâtiment C', '11 voie des Ateliers', '98000 Monaco'], styleDefaut: 'mecanismes', interdits: 'Sirocane|Cédrat|Société Générale|Indosuez|CMB Monaco|Girandole', comptePaiement: { banque: 'SG', graine: 'siamp-SG01' },
   frais: { salarie: 'Milan Estagnol', service: 'achats et méthodes', responsable: 'Agathe Corvalan', no: '03', libelles: { Carburant: 'RECHARGE UTILITAIRE', Parking: 'PARKING UTILITAIRE' } },
   expedition: 'Déchargement par hayon ou chariot. Ne pas gerber les palettes. Tenir les cartons au sec, à l’abri du soleil. Compter les colis avant de signer.',
 };

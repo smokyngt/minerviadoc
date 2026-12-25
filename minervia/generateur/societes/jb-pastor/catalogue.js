@@ -1,11 +1,11 @@
-// Identités, articles et ouvrages de Bastérane & Fils, entreprise de bâtiment. Tout est inventé.
+// Identités, articles et ouvrages de J.B. Pastor & Fils, entreprise de bâtiment. Le nom vient du classeur ; les adresses, les banques et les personnes sont fictives.
 // Article : [référence, désignation, précision, unité, prix HT, TVA %, qté min, qté max]
 const SOCIETE = {
   nomDossier: 'jb-pastor',           // nom du dossier de travail
-  nom: 'Bastérane & Fils',           // nom affiché sur les documents (pseudonyme)
+  nom: 'J.B. Pastor & Fils',           // nom affiché sur les documents, celui du classeur
   adresse: ['9 rue des Carriers', '98000 Monaco'],
   forme: 'SAM', capital: '900 000', rci: '00 S 06418', tva: 'FR 00 000 641 800',
-  code: 'BAS', marque: 'Pôle', atelier: ['Dépôt et ateliers', '33 chemin des Terrassiers', '98000 Monaco'], styleDefaut: 'gros', interdits: 'Pastor|BNP Paribas|Indosuez|Crédit Agricole|Girandole|Sirocane|CEDAP',
+  code: 'BAS', marque: 'Pôle', atelier: ['Dépôt et ateliers', '33 chemin des Terrassiers', '98000 Monaco'], styleDefaut: 'gros', interdits: 'Bastérane & Fils|Bastérane Immobilier|BNP Paribas|Indosuez|Crédit Agricole|Girandole|Sirocane|CEDAP',
   comptePaiement: { banque: 'BNP', graine: 'pastor-BNP01' },
   frais: { salarie: 'Bastien Olmière', service: 'travaux', responsable: 'Héloïse Castérou', no: '03', libelles: { Carburant: 'PLEIN FOURGON', Parking: 'PARKING CHANTIER' } },
   expedition: 'Déchargement au chariot ou à la grue auxiliaire. Garder les éléments en béton debout et calés. Ne pas sangler sur les arêtes. Compter les pièces avant de signer.',

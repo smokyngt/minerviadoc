@@ -39,7 +39,7 @@ module.exports = function modele(lignes) {
     const [ens, pic] = C.NATURES[nom.split(' ')[0]], [c1, c2] = C.PALETTES[(k * 5 + Math.floor(k / 12)) % C.PALETTES.length], [t, x] = C.TYPOS[(k * 3) % C.TYPOS.length];
     return { ...base, style: { g: C.GABARITS_CLIENT[(k * 4) % C.GABARITS_CLIENT.length], c1, c2, t, x, p: pic[Math.floor(k / 4) % pic.length], dt: r.un(['barre', 'long', 'point', 'court']), nb: r.un(['fr', 'fr', 'colle', 'apos']), lab: k % 5, ens, tag: { Boucherie: 'Boucherie de quartier', Restaurant: 'Cuisine de saison', 'Hôtel': 'Chambres & table', Grossiste: 'Distribution alimentaire' }[nom.split(' ')[0]] } };
   }
-  const enseigne = (e) => { const s = C.ENSEIGNES[e]; return { nom: s.nom, court: s.nom, denom: C.SOCIETE.denom, enseigne: s.nom, adresse: s.adr, tel: '+377 00 00 40 ' + (10 + Object.keys(C.ENSEIGNES).indexOf(e)), mail: `${e}@girandole.example`, site: 'www.girandole.example', rci: C.SOCIETE.rci, tva: C.SOCIETE.tva, capital: C.SOCIETE.capital, contact: rng(e).un(C.PERSONNES), banque: 'BNP', iban: iban('compte2'), bic: 'BNPXMC00', code: 'GIR', style: s }; };
+  const enseigne = (e) => { const s = C.ENSEIGNES[e]; return { nom: s.nom, court: s.nom, denom: C.SOCIETE.denom, enseigne: s.nom, adresse: s.adr, tel: '+377 00 00 40 ' + (10 + Object.keys(C.ENSEIGNES).indexOf(e)), mail: `${e}@giraudi.example`, site: 'www.giraudi.example', rci: C.SOCIETE.rci, tva: C.SOCIETE.tva, capital: C.SOCIETE.capital, contact: rng(e).un(C.PERSONNES), banque: 'BNP', iban: iban('compte2'), bic: 'BNPXMC00', code: 'GIR', style: s }; };
 
   const memo = {};
   // Factures de vente : une seule série, continue et dans l'ordre des dates
@@ -90,7 +90,7 @@ module.exports = function modele(lignes) {
   const ferme = (c) => c.ferme;
   // Où la prestation est faite : entrepôt, cave d'affinage, atelier du prestataire, sinon chez le client
   const lieu = (c, ach) => { const chez = [ach.court, ...ach.adresse].join(', '); if (c.ferme) return chez; if (c.achat) return c.tiers.code === 'F02' ? [c.tiers.court, ...c.tiers.adresse].join(', ') : chez;
-    if (c.tiers.style.ens === 'froid') return ['Girandole Logistique', ...C.ENSEIGNES.froid.adr].join(', '); return c.L.some((l) => l.ref === 'GC-AFF') ? `${chez}. Affinage : cave du groupe, ${C.SOCIETE.adresse.join(', ')}` : chez; };
+    if (c.tiers.style.ens === 'froid') return ['Giraudi Logistique', ...C.ENSEIGNES.froid.adr].join(', '); return c.L.some((l) => l.ref === 'GC-AFF') ? `${chez}. Affinage : cave du groupe, ${C.SOCIETE.adresse.join(', ')}` : chez; };
   const denree = (l) => l.tva === 5.5 && !l.facon, durable = (c) => c.L.some((l) => l.dlc), froide = (c) => c.L.some((l) => l.temp);
   const PRIX = ['ref', 'des', 'q', 'un', 'pu', 'tva', 'ht'];
   function commercial(typ, c) {

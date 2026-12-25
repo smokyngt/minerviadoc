@@ -32,7 +32,7 @@ python -m pip install pymupdf openpyxl
 python .claude/skills/piloter-deepseek/scripts/extraire.py <classeur.xlsx> "<nom dans le classeur>" <société>
 ```
 
-Annonce le nombre de lignes trouvées. Demande ensuite un accord sur le nom inventé affiché sur les documents : le vrai nom n'y figure jamais.
+Annonce le nombre de lignes trouvées. Les documents affichent le nom de la société donné par le classeur. N'invente aucun nom de société.
 
 ## 2. Découper en lots
 

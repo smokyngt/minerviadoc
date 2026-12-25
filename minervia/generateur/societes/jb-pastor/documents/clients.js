@@ -2,7 +2,7 @@
 // Ce que l'on écrit d'un client dépend de sa forme : société civile, copropriété, hôtel (SARL), société immobilière (SAM) ou particulier.
 const O = require('../../../lib/outils'), C = require('../catalogue'), { mentions, legal } = require('../../../lib/gabarits');
 const { esc, cent, plus, p2, jour, rng, qte, picto, signature, tampon, codeBarres } = O;
-const SOC = C.SOCIETE, SIEGE = SOC.adresse, DEPOT = SOC.atelier, MAIL = 'donnees@basterane.example';
+const SOC = C.SOCIETE, SIEGE = SOC.adresse, DEPOT = SOC.atelier, MAIL = 'donnees@jb-pastor.example';
 const D = (d) => O.date(d), DL = (d) => O.date(d, 'long'), nb = (x, n = 2) => O.nombre(x, 'fr', n), eu = (x) => nb(x) + ' €', pc = (t) => nb(t, t % 1 ? 1 : 0) + ' %', som = (l, f) => cent(l.reduce((s, x) => s + f(x), 0));
 const ouvre = (d, pas = 1) => { while (!O.estOuvre(d)) d = plus(d, pas); return d; }; // jour ouvré suivant, ou précédent si pas = -1
 const main = (x, st = '') => `<i class="m" style="${st}">${esc(x)}</i>`; // écriture à la main
