@@ -140,3 +140,13 @@ Le RCI (`00 S 00000`) et la TVA (`FR 00 000 000 000`) respectent la forme observ
 - **Responsabilité de dix ans (extrait) :** Code civil monégasque, art. 1630, à compter de la réception. L'assurance n'est pas présentée comme obligatoire.
 - **À valider en plus :** clauses des marchés de travaux, garantie contractuelle de 24 mois, plafonds et franchises d'assurance, forme du plan de sécurité et de la demande de voie publique, impôt sur les bénéfices (société présentée comme non soumise).
 - **Approximations connues :** le poids des éléments en béton sur les bons d'expédition est plus faible que celui de leur nomenclature, et certains ordres de fabrication sont rapides pour leur quantité.
+
+## Particularités de Besins Healthcare (laboratoire pharmaceutique)
+
+- **Nom et forme :** le nom affiché est celui du classeur. La forme « SAM » n'y figure pas : elle a été donnée par la personne qui a commandé le dossier. L'adresse, le capital, le RCI, la TVA et les IBAN sont fictifs.
+- **TVA des médicaments (extrait, à valider) :** 2,1 % pour les références remboursables, 10 % pour les autres. Ces taux n'ont pas été lus dans le texte complet.
+- **Crédit de TVA :** les ventes à taux réduit et les achats à 20 % laissent un crédit presque toute l'année. Il est reporté ; aucune demande de remboursement n'est présentée.
+- **Produits :** références et substances actives A à D inventées. Les essais suivent des « procédures internes » et leurs limites sont fictives. Aucune autorisation réelle n'est citée. À ne jamais utiliser comme information médicale.
+- **Réglementation du médicament (non vérifiée) :** la libération des lots par le pharmacien responsable, la conservation des échantillons et la péremption de trois ans sont des choix de démonstration.
+- **Personnes :** le classeur ne donne ni salarié ni dirigeant. Les documents affichent une fonction ou un matricule.
+- **À valider en plus :** les mêmes points que SIAMP-CEDAP pour les douanes, le bail, la consolidation, l'impôt sur les bénéfices et la forme du bilan.
