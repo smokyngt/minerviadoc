@@ -3,8 +3,8 @@
 // Article : [référence, désignation, précision, unité, prix HT, TVA %, qté min, qté max]
 const SOCIETE = {
   nomDossier: 'besins-healthcare',
-  nom: 'Besins Healthcare',            // nom du classeur, affiché tel quel ; le classeur ne donne pas la forme sociale
-  denom: 'Besins Healthcare',
+  nom: 'Besins Healthcare',            // nom du classeur, affiché tel quel
+  denom: 'Besins Healthcare SAM', forme: 'SAM', // forme sociale donnée par la personne, absente du classeur
   adresse: ['1 rue de Démonstration', '98000 Monaco'],
   capital: '1 500 000', rci: '00 S 06240', tva: 'FR 00 000 624 000',
   // Réglages lus par les outils communs
