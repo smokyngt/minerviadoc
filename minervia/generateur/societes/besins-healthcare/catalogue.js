@@ -3,8 +3,8 @@
 // Article : [référence, désignation, précision, unité, prix HT, TVA %, qté min, qté max]
 const SOCIETE = {
   nomDossier: 'besins-healthcare',
-  nom: 'Besins Healthcare',            // nom du classeur, affiché tel quel ; le classeur ne donne pas la forme sociale
-  denom: 'Besins Healthcare',
+  nom: 'Besins Healthcare',            // nom du classeur, affiché tel quel
+  denom: 'Besins Healthcare SAM', forme: 'SAM', // forme sociale donnée par la personne, absente du classeur
   adresse: ['1 rue de Démonstration', '98000 Monaco'],
   capital: '1 500 000', rci: '00 S 06240', tva: 'FR 00 000 624 000',
   // Réglages lus par les outils communs
@@ -39,7 +39,7 @@ const FOURNISSEURS = [
     ['NO-601', 'Notice pliée 148 × 420', 'Papier 50 g, recto verso', 'mille', 46, 20, 5, 30], ['NO-602', 'Étiquette de flacon', 'Adhésif permanent', 'mille', 31, 20, 5, 30], ['NO-603', 'Vignette d’inviolabilité', 'Transparente', 'mille', 18, 20, 5, 30]] },
   { p: 'etoile', g: 'plan', c1: '#1b4965', c2: '#62b6cb', t: 'IBM Plex Mono', x: 'IBM Plex Mono', dt: 'court', nb: 'fr', lab: 3, ens: 'solutions', delai: 30, tag: 'Réactifs et kits d’analyse', support: 'pdf', art: [
     ['SA-01', 'Kit de contrôle microbiologique', '50 tests', 'kit', 186, 20, 1, 5], ['SA-02', 'Solution tampon pH 7', 'Flacon 1 L', 'flacon', 22.4, 20, 4, 16], ['SA-03', 'Étalon de référence', 'Flacon 100 mg', 'flacon', 148, 20, 1, 5], ['SA-04', 'Milieu de culture gélosé', 'Carton de 20', 'ct', 54, 20, 2, 12]] },
-  { p: 'flocon', g: 'suisse', c1: '#386641', c2: '#a7c957', t: 'DM Sans', x: 'DM Sans', dt: 'barre', nb: 'fr', lab: 0, ens: 'solutions', delai: 30, tag: 'Consommables stériles', support: 'pdf', art: [
+  { p: 'flocon', g: 'suisse', c1: '#386641', c2: '#a7c957', t: 'DM Sans', x: 'DM Sans', dt: 'barre', nb: 'fr', lab: 0, ens: 'solutions', delai: 15, tag: 'Consommables stériles', support: 'pdf', art: [
     ['ES-11', 'Gants stériles en nitrile', 'Boîte de 50 paires', 'bte', 38.5, 20, 6, 30], ['ES-12', 'Lingettes stériles', 'Sachet de 100', 'sachet', 24.9, 20, 6, 30], ['ES-13', 'Poche de transfert 5 L', 'Lot de 10', 'lot', 92, 20, 2, 10], ['ES-14', 'Écouvillon de surface', 'Boîte de 100', 'bte', 41, 20, 2, 10]] },
   { p: 'engrenage', g: 'matrice', c1: '#3a0ca3', c2: '#f9c74f', t: 'Space Grotesk', x: 'Inter', dt: 'point', nb: 'apos', lab: 2, ens: 'comprimes', delai: 60, tag: 'Instruments de laboratoire', support: 'pdf', art: [
     ['VI-21', 'Balance de précision 0,1 mg', 'Certificat joint', 'pce', 2480, 20, 1, 1], ['VI-22', 'Agitateur magnétique chauffant', '', 'pce', 312, 20, 1, 3], ['VI-23', 'Micropipette réglable', '100 à 1 000 µl', 'pce', 178, 20, 1, 6], ['VI-24', 'Verrerie jaugée', 'Classe A, assortiment', 'lot', 126, 20, 1, 5], ['VI-25', 'pH-mètre de paillasse', 'Électrode fournie', 'pce', 640, 20, 1, 2]] },
@@ -60,7 +60,7 @@ const FOURNISSEURS = [
   { p: 'cube', g: 'suisse', c1: '#7c4a1e', c2: '#e6b88a', t: 'Space Grotesk', x: 'Work Sans', dt: 'barre', nb: 'fr', lab: 2, ens: 'capsules', delai: 45, tag: 'Étuis et caisses en carton', support: 'pdf', mat: true, art: [
     ['CA-801', 'Étui carton imprimé, petit format', 'Braille en relief', 'mille', 92, 20, 5, 30], ['CA-802', 'Étui carton imprimé, grand format', 'Braille en relief', 'mille', 128, 20, 5, 30], ['CA-803', 'Caisse de groupage', 'Double cannelure', 'mille', 640, 20, 1, 4]] },
   { p: 'vague', g: 'lateral', c1: '#006d77', c2: '#ffddd2', t: 'Fraunces', x: 'DM Sans', dt: 'long', nb: 'fr', lab: 0, ens: 'solutions', delai: 30, tag: 'Filtres et membranes', support: 'pdf', art: [
-    ['NF-81', 'Cartouche filtrante 0,2 µm', '10 pouces', 'pce', 148, 20, 2, 8], ['NF-82', 'Membrane 47 mm', 'Boîte de 100', 'bte', 96, 20, 1, 6], ['NF-83', 'Préfiltre 5 µm', '', 'pce', 34, 20, 4, 16], ['NF-84', 'Joint sanitaire', 'Lot de 10', 'lot', 27, 20, 2, 10]] },
+    ['NF-81', 'Cartouche filtrante 0,2 µm', '10 pouces', 'pce', 148, 20, 2, 8], ['NF-82', 'Membrane 47 mm', 'Boîte de 100', 'bte', 96, 20, 1, 6], ['NF-83', 'Préfiltre 5 µm', '', 'pce', 34, 20, 4, 16], ['NF-84', 'Joint de porte-filtre', 'Lot de 10', 'lot', 27, 20, 2, 10]] },
   { p: 'cle', g: 'plan', c1: '#343a40', c2: '#e63946', t: 'IBM Plex Mono', x: 'IBM Plex Sans', dt: 'point', nb: 'fr', lab: 3, ens: 'comprimes', delai: 30, tag: 'Étalons et appareils de mesure', support: 'pdf', art: [
     ['NM-91', 'Masse étalon 100 g', 'Certificat joint', 'pce', 164, 20, 1, 3], ['NM-92', 'Thermomètre de référence', 'Certificat joint', 'pce', 286, 20, 1, 2], ['NM-93', 'Manomètre numérique', '', 'pce', 212, 20, 1, 3], ['NM-94', 'Pied à coulisse numérique', '150 mm', 'pce', 78, 20, 1, 4]] },
   { p: 'soleil', g: 'bandeau', c1: '#2d6a4f', c2: '#ffb703', t: 'Archivo', x: 'Inter', dt: 'barre', nb: 'fr', lab: 1, ens: 'solutions', delai: 30, tag: 'Hygiène et désinfection des locaux', support: 'pdf', art: [
