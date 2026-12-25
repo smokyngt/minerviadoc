@@ -1,0 +1,320 @@
+﻿Code;Processus;Métier;Couvert;Giraudi;SIAMP-CEDAP;J.B. Pastor & Fils;Types de documents
+CPT-01;Préparer la saisie comptable;Comptabilité;oui;262;307;346;Bulletin de paie, Facture, Déclaration aux Caisses Sociales, Fichier d’écritures et liste de contrôle, Journal de paie, Avoir fournisseur, Feuille d’heures des chantiers, Journal de recettes du comptoir
+CPT-02;Préparer les rapprochements bancaires;Comptabilité;oui;261;388;296;Avis de paiement, Relevé bancaire, État de rapprochement bancaire, RIB, Bordereau de remise de chèques, Relevé monétique, Contrat de prêt, Échéancier du prêt
+CPT-03;Contrôler la balance générale;Comptabilité;oui;12;12;12;Balance générale
+CPT-04;Préparer la clôture annuelle;Comptabilité;oui;6;6;6;Dossier de clôture annuelle, Comptes annuels, Livre-journal, Livre des inventaires, Inventaire physique des stocks, Comptes annuels de l’exercice précédent
+CPT-05;Préparer les déclarations de TVA;Comptabilité;oui;27;25;49;Déclaration de TVA, Accusé de dépôt TVA, Attestation de taux réduit de TVA, Déclaration de TVA de l’exercice précédent, Option pour la TVA d’après les débits, Registre des travaux à façon
+CPT-06;Préparer les autres déclarations fiscales;Comptabilité;oui;2;2;2;Autres déclarations fiscales, Déclaration annuelle des rémunérations
+CPT-07;Préparer la facturation clients;Comptabilité;oui;242;202;326;Facture, BDL, BDS, Facture corrigée, Procès-verbal de réception des travaux, Attestation de taux réduit de TVA
+CPT-08;Suivre les encaissements et relancer;Comptabilité;oui;80;77;90;RIB, Balance âgée clients, Relance de paiement, Avoir client, Facture de l’exercice précédent
+CPT-09;Contrôler les notes de frais;Comptabilité;oui;12;12;12;Note de frais et justificatifs
+CPT-10;Contrôler les factures fournisseurs;Comptabilité;oui;355;441;405;Facture, BDL, Bon de réception, Facture d’énergie, Facture de loyer, Facture de télécommunications, Relevé de carte carburant, Facture de péage, BDS, Facture de fournitures de bureau, Demande d’avoir, Facture de location d’engins, Facture d’honoraires, Avis d’échéance d’assurance, Facture d’évacuation des déchets, Facture de collecte des déchets, Facture de logiciel, Documentation des contrôles de facturation, Facture de vérification périodique
+CPT-11;Suivre les immobilisations;Comptabilité;oui;11;13;13;Facture d’immobilisation, Registre des immobilisations, Tableau d’amortissement, Acte d’achat du fonds de commerce
+CPT-12;Collecter les relevés bancaires multi-comptes;Comptabilité;oui;39;117;78;Relevé bancaire, RIB
+CPT-13;Exporter les écritures comptables validées;Comptabilité;oui;12;12;12;Fichier d’écritures et liste de contrôle
+CPT-14;Suivre les points d'attention de pré-comptabilité;Comptabilité;oui;12;12;12;Points d’attention de pré-comptabilité
+CPT-15;Suivre les avoirs fournisseurs jusqu’au règlement;Comptabilité;oui;22;24;22;État des avoirs fournisseurs ouverts, Demande d’avoir, Avoir fournisseur
+CPT-16;Vérifier l’intégration des écritures après export;Comptabilité;oui;12;12;12;Compte rendu d’intégration des écritures
+CPT-17;Préparer les factures non parvenues;Comptabilité;oui;27;32;45;Facture d’énergie, État des factures non parvenues, Facture de location d’engins, Facture d’honoraires, Lettre de mission
+CPT-18;Instruire les avoirs clients;Comptabilité;oui;6;5;6;Avoir client
+CPT-19;Traiter les rejets et refus de factures électroniques;Comptabilité;oui;5;5;5;Avis de rejet de facture électronique, Facture corrigée, Documentation des contrôles de facturation
+CPT-20;Rapprocher les données de transactions transmises;Comptabilité;oui;12;12;12;Rapport des transactions transmises
+CPT-21;Gérer les abonnements et la facturation à l’usage;Comptabilité;oui;121;101;121;Facture, Échéancier des abonnements
+CPT-22;Rattacher les produits et charges à la bonne période;Comptabilité;oui;4;4;5;Avis d’échéance d’assurance, Calendrier de rattachement des charges et produits, Facture de logiciel, Attestation d’assurance
+ACH-01;Qualifier un fournisseur;Achats;oui;40;40;40;Fiche fournisseur, Justificatif d’immatriculation
+ACH-02;Contrôler le risque fournisseur;Achats;oui;40;40;40;RIB, Fiche de risque fournisseur
+ACH-03;Comparer les offres fournisseurs;Achats;oui;103;123;103;Devis, Comparatif des offres
+ACH-04;Préparer une commande;Achats;oui;185;228;200;BDC, Bon de réception
+ACH-05;Suivre les contrats fournisseurs;Achats;oui;20;20;20;Contrat fournisseur
+ACH-06;Évaluer la performance fournisseur;Achats;oui;20;20;20;Bilan de performance fournisseur
+ACH-07;Instruire un changement de coordonnées bancaires;Achats;oui;24;30;27;RIB, Demande de changement de RIB
+ACH-08;Contrôler les remises de fin d’année;Achats;oui;8;9;8;Demande d’avoir, Calcul de remise de fin d’année
+ACH-09;Instruire les demandes d’achat;Achats;oui;100;120;100;Demande d’achat
+ACH-10;Analyser les dépenses par catégorie;Achats;oui;4;4;4;Analyse des dépenses par catégorie
+ACH-11;Organiser une consultation fournisseurs;Achats;oui;3;3;3;Cahier des charges
+ACH-12;Mesurer les économies réellement obtenues;Achats;oui;1;1;1;Bilan des économies d’achat
+ACH-13;Attester le service fait pour un achat de prestation;Achats;oui;30;24;0;BDS, Attestation de service fait
+COM-01;Qualifier les prospects entrants;Commerce;oui;50;50;50;Fiche client
+COM-02;Enrichir les fiches prospects;Commerce;oui;70;70;70;Fiche client, Fiche fournisseur
+COM-04;Préparer une proposition commerciale;Commerce;oui;120;100;120;Devis
+COM-05;Suivre les opportunités et relances;Commerce;oui;120;100;120;Devis
+COM-07;Identifier les appels d'offres;Commerce;oui;2;2;2;Appel d’offres
+COM-08;Préparer la réponse à un appel d’offres;Commerce;oui;4;4;4;Dossier de réponse, Preuve de dépôt de l’offre
+COM-09;Enregistrer une commande client;Commerce;oui;120;100;120;BDC
+COR-03;Surveiller les signaux de réputation;Communication institutionnelle;oui;1;1;1;Alerte de réputation
+COR-04;Préparer une communication de crise;Communication institutionnelle;oui;1;1;1;Projet de déclaration publique
+DAT-01;Contrôler la qualité des référentiels;Gestion des données;oui;1;1;1;Fichier de reprise des données
+DAT-03;Rapprocher des bases de données;Gestion des données;oui;1;1;1;Fichier de reprise des données
+DAT-04;Préparer une migration de données;Gestion des données;oui;1;1;1;Fichier de reprise des données
+DAT-06;Vérifier une reprise d’immobilisations après bascule;Gestion des données;oui;1;1;1;Registre des immobilisations
+DIR-01;Préparer un comité de direction;Direction générale;oui;4;4;4;Compte rendu de comité de direction
+DIR-02;Produire un reporting d'activité;Direction générale;oui;1;1;1;Rapport d’activité
+DIR-03;Suivre les décisions de gouvernance;Direction générale;oui;4;4;4;Compte rendu de comité de direction
+DOC-02;Contrôler la complétude d'un dossier;Gestion documentaire;oui;18;18;18;Points d’attention de pré-comptabilité, Liste des pièces manquantes et relances, Dossier de réponse
+DOC-07;Relancer les pièces manquantes;Gestion documentaire;oui;4;4;4;Liste des pièces manquantes et relances
+FIN-01;Consolider les données financières;Finance;oui;1;1;1;Comptes consolidés
+FIN-02;Préparer le reporting financier;Finance;oui;12;12;12;Reporting financier
+FIN-04;Analyser les écarts budgétaires;Finance;oui;4;4;4;Analyse des écarts budgétaires
+FIN-07;Préparer un budget prévisionnel;Finance;oui;1;1;1;Budget prévisionnel
+FIN-08;Résoudre les écarts entre filiales;Finance;oui;4;4;4;État des écarts intercompagnies
+FIN-09;Évaluer la rentabilité d’un investissement;Finance;oui;1;1;1;Dossier d’investissement
+FIN-10;Préparer une campagne de paiements;Finance;oui;124;144;124;Avis de paiement, Lot de virements à signer, Accusé de dépôt bancaire
+FIN-11;Rapprocher les retours de paiement;Finance;oui;124;144;124;Avis de paiement, Accusé de dépôt TVA, Retour bancaire des paiements
+FIN-13;Actualiser les prévisions glissantes;Finance;oui;4;4;4;Prévision glissante
+JUR-01;Préparer un contrat ou un acte;Juridique;oui;70;70;70;Contrat client signé, Contrat fournisseur
+JUR-07;Suivre les obligations contractuelles;Juridique;oui;70;70;70;Contrat client signé, Contrat fournisseur
+JUR-08;Préparer les formalités de signature;Juridique;oui;50;50;50;Contrat client signé
+MKT-04;Suivre la veille concurrentielle;Marketing;oui;1;1;1;Alerte de réputation
+PRD-01;Équilibrer la charge et la capacité;Production industrielle;oui;12;12;0;Plan de production
+PRD-02;Ordonnancer les ordres de fabrication;Production industrielle;oui;35;60;36;Ordre de fabrication
+PRD-03;Autoriser le lancement d’une fabrication;Production industrielle;oui;35;60;36;Ordre de fabrication
+PRD-04;Tracer les consommations et les lots produits;Production industrielle;oui;35;60;0;Fiche de lot et libération qualité
+PRD-05;Contrôler et libérer un lot fabriqué;Production industrielle;oui;35;60;0;Fiche de lot et libération qualité
+PRJ-13;Faire accepter le livrable par le client;Gestion de projet;oui;60;0;60;BDS
+REL-01;Qualifier les demandes clients;Relation client;oui;3;3;3;Demande de garantie
+RH-14;Contrôler la paie avant clôture;Ressources humaines;oui;135;171;240;Bulletin de paie, Déclaration aux Caisses Sociales, Journal de paie, Feuille d’heures des chantiers, Certificat de congés du bâtiment, Livre de paie, Registre du personnel
+SAV-01;Instruire une demande de garantie;Service après-vente;oui;5;8;9;Bon de retour, Demande de garantie
+SAV-02;Organiser une réparation ou un échange;Service après-vente;oui;3;3;3;Rapport d’intervention
+SAV-03;Planifier et clôturer une intervention client;Service après-vente;oui;3;3;3;Rapport d’intervention
+SAV-04;Mesurer la satisfaction après intervention;Service après-vente;oui;3;3;3;Rapport d’intervention
+SC-01;Suivre les stocks et ruptures;Supply chain;oui;12;12;12;État des stocks et réapprovisionnement
+SC-02;Préparer les réapprovisionnements;Supply chain;oui;12;12;12;État des stocks et réapprovisionnement
+SC-03;Suivre les livraisons;Supply chain;oui;60;100;60;BDL
+SC-04;Préparer des formalités douanières;Supply chain;oui;12;12;0;Déclaration en douane
+SC-05;Prévoir la demande par produit;Supply chain;oui;12;12;0;Plan de production
+SC-06;Enregistrer une réception de marchandises;Supply chain;oui;85;108;100;Bon de réception
+SC-08;Préparer une expédition client;Supply chain;oui;60;100;60;Bon d’expédition et transport
+SC-09;Organiser le transport sortant;Supply chain;oui;60;100;60;Bon d’expédition et transport
+SC-10;Traiter les retours de marchandises;Supply chain;oui;2;5;6;Bon de retour
+COM-03;Préparer les rendez-vous commerciaux;Commerce;non;0;0;0;
+COM-06;Rapprocher offres et demandes clients;Commerce;non;0;0;0;
+COM-10;Autoriser une remise exceptionnelle;Commerce;non;0;0;0;
+COM-11;Anticiper les renouvellements clients;Commerce;non;0;0;0;
+COM-12;Calculer les commissions commerciales;Commerce;non;0;0;0;
+COM-13;Organiser la prospection sortante;Commerce;non;0;0;0;
+COM-14;Fixer les territoires et objectifs de vente;Commerce;non;0;0;0;
+COM-15;Publier les grilles de prix et conditions;Commerce;non;0;0;0;
+COM-16;Gérer un réseau de revendeurs;Commerce;non;0;0;0;
+CON-01;Constituer un dossier KYC ou KYB;Risques et conformité;non;0;0;0;
+CON-02;Identifier les bénéficiaires effectifs;Risques et conformité;non;0;0;0;
+CON-03;Préparer une revue LCB-FT;Risques et conformité;non;0;0;0;
+CON-04;Actualiser les dossiers de vigilance;Risques et conformité;non;0;0;0;
+CON-05;Préparer un rapport réglementaire;Risques et conformité;non;0;0;0;
+CON-06;Préparer un contrôle interne;Risques et conformité;non;0;0;0;
+CON-07;Suivre les plans de remédiation;Risques et conformité;non;0;0;0;
+CON-08;Préparer les réponses aux audits;Risques et conformité;non;0;0;0;
+CON-09;Traiter les demandes de droits sur les données;Risques et conformité;non;0;0;0;
+CON-10;Actualiser la cartographie des risques d’entreprise;Risques et conformité;non;0;0;0;
+CON-11;Tenir le registre des traitements de données;Risques et conformité;non;0;0;0;
+CON-12;Examiner les usages de l’intelligence artificielle;Risques et conformité;non;0;0;0;
+CON-13;Instruire une violation de données personnelles;Risques et conformité;non;0;0;0;
+CON-14;Évaluer la nécessité d’une analyse d’impact et la conduire;Risques et conformité;non;0;0;0;
+CON-15;Instruire une alerte éthique confidentielle;Risques et conformité;non;0;0;0;
+CON-16;Déclarer les intérêts et encadrer les invitations;Risques et conformité;non;0;0;0;
+CON-17;Bâtir le plan d’audit fondé sur les risques;Risques et conformité;non;0;0;0;
+COR-01;Préparer une communication interne;Communication institutionnelle;non;0;0;0;
+COR-02;Mesurer la compréhension d’une communication;Communication institutionnelle;non;0;0;0;
+COR-05;Suivre les engagements envers les autorités;Communication institutionnelle;non;0;0;0;
+COR-06;Recueillir les attentes des riverains et collectivités;Communication institutionnelle;non;0;0;0;
+DAT-02;Enrichir les référentiels tiers;Gestion des données;non;0;0;0;
+DAT-05;Contrôler les flux de données;Gestion des données;non;0;0;0;
+DAT-07;Tenir un catalogue de données métier;Gestion des données;non;0;0;0;
+DAT-08;Analyser les impacts d’un changement de donnée;Gestion des données;non;0;0;0;
+DAT-09;Arbitrer les doublons d’un référentiel;Gestion des données;non;0;0;0;
+DAT-10;Gérer les règles et versions des interfaces;Gestion des données;non;0;0;0;
+DAT-11;Certifier les indicateurs et tableaux de bord;Gestion des données;non;0;0;0;
+DIR-04;Préparer une assemblée générale;Direction générale;non;0;0;0;
+DIR-05;Préparer un procès-verbal d'assemblée;Direction générale;non;0;0;0;
+DIR-06;Élaborer les orientations stratégiques;Direction générale;non;0;0;0;
+DIR-07;Décliner les objectifs par direction;Direction générale;non;0;0;0;
+DIR-08;Arbitrer les investissements;Direction générale;non;0;0;0;
+DIR-09;Organiser un exercice de continuité d’activité;Direction générale;non;0;0;0;
+DIR-10;Comparer les modèles économiques;Direction générale;non;0;0;0;
+DIR-11;Redessiner les responsabilités entre entités;Direction générale;non;0;0;0;
+DIR-12;Instruire une acquisition ou une cession;Direction générale;non;0;0;0;
+DIR-13;Intégrer ou séparer une filiale;Direction générale;non;0;0;0;
+DIR-14;Évaluer l’impact d’une interruption;Direction générale;non;0;0;0;
+DIR-15;Activer la continuité et piloter le retour à la normale;Direction générale;non;0;0;0;
+DIR-16;Organiser les relations avec les investisseurs;Direction générale;non;0;0;0;
+DIR-17;Piloter les alliances et leurs résultats;Direction générale;non;0;0;0;
+DOC-01;Collecter les pièces d'un dossier;Gestion documentaire;non;0;0;0;
+DOC-03;Extraire les données des documents;Gestion documentaire;non;0;0;0;
+DOC-04;Classer et archiver les documents;Gestion documentaire;non;0;0;0;
+DOC-05;Synthétiser un dossier documentaire;Gestion documentaire;non;0;0;0;
+DOC-06;Comparer les versions de documents;Gestion documentaire;non;0;0;0;
+DOC-08;Traduire un document professionnel;Gestion documentaire;non;0;0;0;
+DOC-09;Attribuer les pièces au bon dossier client;Gestion documentaire;non;0;0;0;
+DOC-10;Traiter les exceptions documentaires;Gestion documentaire;non;0;0;0;
+DOC-11;Capitaliser les savoirs critiques et les transmettre;Gestion documentaire;non;0;0;0;
+FIN-03;Suivre la trésorerie;Finance;non;0;0;0;
+FIN-05;Préparer un dossier de crédit;Finance;non;0;0;0;
+FIN-06;Suivre les positions patrimoniales;Finance;non;0;0;0;
+FIN-12;Instruire une limite de crédit client;Finance;non;0;0;0;
+FIN-14;Analyser la marge par activité;Finance;non;0;0;0;
+FIN-15;Négocier un échéancier et traiter les créances à risque;Finance;non;0;0;0;
+FIN-16;Gérer les comptes bancaires et les pouvoirs;Finance;non;0;0;0;
+FIN-17;Piloter les emprunts et engagements financiers;Finance;non;0;0;0;
+FIN-18;Suivre les expositions de change et de taux;Finance;non;0;0;0;
+HSE-01;Évaluer les risques par poste de travail;Hygiène, sécurité et environnement;non;0;0;0;
+HSE-02;Programmer les actions de prévention;Hygiène, sécurité et environnement;non;0;0;0;
+HSE-03;Analyser un accident ou un presque-accident;Hygiène, sécurité et environnement;non;0;0;0;
+HSE-04;Contrôler les vérifications périodiques des équipements;Hygiène, sécurité et environnement;non;0;0;0;
+HSE-05;Préparer une intervention extérieure sur site;Hygiène, sécurité et environnement;non;0;0;0;
+IMM-01;Constituer un dossier de mandat immobilier;Immobilier et copropriété;non;0;0;0;
+IMM-02;Assurer la veille urbanistique;Immobilier et copropriété;non;0;0;0;
+IMM-03;Préparer les appels de fonds;Immobilier et copropriété;non;0;0;0;
+IMM-04;Suivre les copropriétés et résidents;Immobilier et copropriété;non;0;0;0;
+JUR-02;Analyser les clauses contractuelles;Juridique;non;0;0;0;
+JUR-03;Effectuer une recherche juridique;Juridique;non;0;0;0;
+JUR-04;Préparer un dossier contentieux;Juridique;non;0;0;0;
+JUR-05;Transcrire et synthétiser une audience;Juridique;non;0;0;0;
+JUR-06;Assurer une veille réglementaire;Juridique;non;0;0;0;
+JUR-09;Suivre les droits de propriété intellectuelle;Juridique;non;0;0;0;
+JUR-10;Instruire un sinistre assuré;Juridique;non;0;0;0;
+JUR-11;Piloter les délégations de signature;Juridique;non;0;0;0;
+JUR-12;Tenir les mouvements de titres et droits associés;Juridique;non;0;0;0;
+JUR-13;Actualiser les garanties et renouveler les polices;Juridique;non;0;0;0;
+MKT-01;Préparer des contenus marketing;Marketing;non;0;0;0;
+MKT-02;Préparer une brochure ou une annonce;Marketing;non;0;0;0;
+MKT-03;Analyser les campagnes;Marketing;non;0;0;0;
+MKT-05;Auditer la visibilité dans les réponses IA;Marketing;non;0;0;0;
+MKT-06;Lancer une offre sur les canaux retenus;Marketing;non;0;0;0;
+MKT-07;Segmenter le marché et dimensionner la demande;Marketing;non;0;0;0;
+MKT-08;Concevoir, budgéter et lancer une campagne;Marketing;non;0;0;0;
+MKT-09;Gérer les préférences de contact multicanales;Marketing;non;0;0;0;
+PRD-06;Analyser les coûts de fabrication;Production industrielle;non;0;0;0;
+PRD-07;Analyser les arrêts de production;Production industrielle;non;0;0;0;
+PRD-08;Piloter un retrait ou rappel de lots;Production industrielle;non;0;0;0;
+PRD-09;Piloter la sous-traitance industrielle;Production industrielle;non;0;0;0;
+PRJ-01;Préparer un compte rendu de réunion;Gestion de projet;non;0;0;0;
+PRJ-02;Suivre un plan d'action;Gestion de projet;non;0;0;0;
+PRJ-03;Préparer un reporting projet;Gestion de projet;non;0;0;0;
+PRJ-04;Suivre les risques et dépendances;Gestion de projet;non;0;0;0;
+PRJ-05;Analyser les demandes de changement;Gestion de projet;non;0;0;0;
+PRJ-06;Repérer les prestations réalisées hors contrat;Gestion de projet;non;0;0;0;
+PRJ-07;Cadrer et lancer un projet;Gestion de projet;non;0;0;0;
+PRJ-08;Organiser la conduite du changement;Gestion de projet;non;0;0;0;
+PRJ-09;Mesurer les bénéfices après projet;Gestion de projet;non;0;0;0;
+PRJ-10;Définir le catalogue des prestations;Gestion de projet;non;0;0;0;
+PRJ-11;Affecter les ressources aux missions;Gestion de projet;non;0;0;0;
+PRJ-12;Valider les temps et frais facturables;Gestion de projet;non;0;0;0;
+PRJ-14;Piloter un chantier jusqu’à la levée des réserves;Gestion de projet;non;0;0;0;
+PRJ-15;Arbitrer le portefeuille de projets non informatiques;Gestion de projet;non;0;0;0;
+QUA-01;Enregistrer une non-conformité;Qualité;non;0;0;0;
+QUA-02;Contenir une non-conformité;Qualité;non;0;0;0;
+QUA-03;Établir la cause d’un défaut;Qualité;non;0;0;0;
+QUA-04;Piloter les actions correctives et préventives;Qualité;non;0;0;0;
+QUA-05;Vérifier l’efficacité d’une correction;Qualité;non;0;0;0;
+QUA-06;Programmer les audits qualité;Qualité;non;0;0;0;
+QUA-07;Conduire un audit de processus;Qualité;non;0;0;0;
+QUA-08;Diffuser une procédure maîtrisée;Qualité;non;0;0;0;
+QUA-09;Préparer la revue de direction qualité;Qualité;non;0;0;0;
+QUA-10;Suivre les défauts d’un fournisseur;Qualité;non;0;0;0;
+QUA-11;Gérer le cycle de vie du référentiel de processus;Qualité;non;0;0;0;
+QUA-12;Mesurer les délais réels et les reprises;Qualité;non;0;0;0;
+RDI-01;Qualifier les idées d’innovation;Recherche et innovation;non;0;0;0;
+RDI-02;Cadrer une expérimentation produit;Recherche et innovation;non;0;0;0;
+RDI-03;Évaluer un prototype;Recherche et innovation;non;0;0;0;
+RDI-04;Préparer l’industrialisation d’un produit;Recherche et innovation;non;0;0;0;
+RDI-05;Documenter les contributions à une innovation;Recherche et innovation;non;0;0;0;
+RDI-06;Prioriser les besoins des utilisateurs;Recherche et innovation;non;0;0;0;
+RDI-07;Piloter la feuille de route et les versions;Recherche et innovation;non;0;0;0;
+RDI-08;Publier les nomenclatures et les gammes;Recherche et innovation;non;0;0;0;
+RDI-09;Gérer une modification après lancement;Recherche et innovation;non;0;0;0;
+RDI-10;Organiser la fin de vie d’une offre;Recherche et innovation;non;0;0;0;
+REL-02;Préparer les réponses aux clients;Relation client;non;0;0;0;
+REL-03;Traiter les réclamations;Relation client;non;0;0;0;
+REL-04;Suivre les demandes de conciergerie;Relation client;non;0;0;0;
+REL-05;Suivre les engagements clients;Relation client;non;0;0;0;
+REL-06;Préparer le reporting client;Relation client;non;0;0;0;
+REL-07;Consolider et suivre un dossier client;Relation client;non;0;0;0;
+REL-08;Interroger un dossier client et ses échanges;Relation client;non;0;0;0;
+REL-09;Organiser l’accueil et l’activation du client;Relation client;non;0;0;0;
+REL-10;Suivre l’adoption et prévenir le départ;Relation client;non;0;0;0;
+REL-11;Clôturer la relation à la résiliation;Relation client;non;0;0;0;
+RH-01;Préparer un dossier d'embauche;Ressources humaines;non;0;0;0;
+RH-02;Organiser l'intégration d'un collaborateur;Ressources humaines;non;0;0;0;
+RH-03;Préparer les variables de paie;Ressources humaines;non;0;0;0;
+RH-04;Suivre les habilitations et certifications;Ressources humaines;non;0;0;0;
+RH-05;Préparer les plannings de personnel;Ressources humaines;non;0;0;0;
+RH-06;Répondre aux questions RH;Ressources humaines;non;0;0;0;
+RH-07;Organiser le départ d'un collaborateur;Ressources humaines;non;0;0;0;
+RH-08;Autoriser une ouverture de poste;Ressources humaines;non;0;0;0;
+RH-09;Préparer et publier une offre d’emploi;Ressources humaines;non;0;0;0;
+RH-10;Organiser les entretiens de recrutement;Ressources humaines;non;0;0;0;
+RH-11;Formaliser la décision de recrutement;Ressources humaines;non;0;0;0;
+RH-12;Instruire les congés et absences;Ressources humaines;non;0;0;0;
+RH-13;Contrôler les temps et heures déclarés;Ressources humaines;non;0;0;0;
+RH-15;Organiser les entretiens de développement;Ressources humaines;non;0;0;0;
+RH-16;Construire le plan de formation;Ressources humaines;non;0;0;0;
+RH-17;Mesurer les acquis après formation;Ressources humaines;non;0;0;0;
+RH-18;Accompagner une mobilité interne;Ressources humaines;non;0;0;0;
+RH-19;Produire le bilan social de pilotage;Ressources humaines;non;0;0;0;
+RH-20;Prévoir les effectifs et compétences à moyen terme;Ressources humaines;non;0;0;0;
+RH-21;Gérer le contrat et les avenants du salarié;Ressources humaines;non;0;0;0;
+RH-22;Conduire la revue salariale et les primes;Ressources humaines;non;0;0;0;
+RH-23;Administrer les avantages et affiliations;Ressources humaines;non;0;0;0;
+RH-24;Suivre la DSN et les retours des organismes;Ressources humaines;non;0;0;0;
+RH-25;Préparer le dialogue avec les représentants du personnel;Ressources humaines;non;0;0;0;
+RH-26;Instruire un différend individuel;Ressources humaines;non;0;0;0;
+RH-27;Préparer la relève sur les postes clés;Ressources humaines;non;0;0;0;
+RSE-01;Consolider les consommations d’énergie;Responsabilité sociétale;non;0;0;0;
+RSE-02;Préparer un inventaire des émissions;Responsabilité sociétale;non;0;0;0;
+RSE-03;Suivre les flux de déchets;Responsabilité sociétale;non;0;0;0;
+RSE-04;Évaluer les engagements responsables des fournisseurs;Responsabilité sociétale;non;0;0;0;
+RSE-05;Consolider les indicateurs de durabilité;Responsabilité sociétale;non;0;0;0;
+RSE-06;Suivre l’eau et les rejets par site;Responsabilité sociétale;non;0;0;0;
+RSE-07;Identifier les impacts sur les milieux naturels;Responsabilité sociétale;non;0;0;0;
+RSE-08;Piloter le réemploi et la circularité;Responsabilité sociétale;non;0;0;0;
+SAN-01;Rechercher une information clinique documentée;Santé;non;0;0;0;
+SAN-02;Préparer la synthèse administrative d'un dossier patient;Santé;non;0;0;0;
+SAN-03;Suivre les actions qualité et sécurité;Santé;non;0;0;0;
+SAN-04;Préparer un dossier d'audit qualité;Santé;non;0;0;0;
+SC-07;Rapprocher l’inventaire physique et le stock;Supply chain;non;0;0;0;
+SC-11;Arbitrer ventes, production et stocks;Supply chain;non;0;0;0;
+SC-12;Calculer les besoins nets en composants;Supply chain;non;0;0;0;
+SC-13;Transférer du stock entre sites;Supply chain;non;0;0;0;
+SC-14;Rapprocher les factures de fret;Supply chain;non;0;0;0;
+SG-01;Suivre les demandes d'intervention;Services généraux;non;0;0;0;
+SG-02;Planifier la maintenance;Services généraux;non;0;0;0;
+SG-03;Contrôler les inventaires d'équipements;Services généraux;non;0;0;0;
+SG-04;Préparer un état des lieux ou une remise de clés;Services généraux;non;0;0;0;
+SG-05;Affecter les espaces et postes de travail;Services généraux;non;0;0;0;
+SG-06;Piloter le parc de véhicules;Services généraux;non;0;0;0;
+SG-07;Révoquer les badges et accès physiques;Services généraux;non;0;0;0;
+SG-08;Suivre les baux et échéances locatives;Services généraux;non;0;0;0;
+SG-09;Gérer les pièces de rechange critiques;Services généraux;non;0;0;0;
+SG-10;Céder, réformer ou détruire un bien;Services généraux;non;0;0;0;
+SG-11;Contractualiser, remettre et reprendre un bien loué;Services généraux;non;0;0;0;
+SI-01;Qualifier les tickets de support;Systèmes d'information;non;0;0;0;
+SI-02;Rechercher une solution à un incident;Systèmes d'information;non;0;0;0;
+SI-03;Mettre à jour la documentation SI;Systèmes d'information;non;0;0;0;
+SI-04;Préparer une revue des accès;Systèmes d'information;non;0;0;0;
+SI-05;Suivre les changements et mises en production;Systèmes d'information;non;0;0;0;
+SI-06;Provisionner les accès d’un arrivant;Systèmes d'information;non;0;0;0;
+SI-07;Adapter les accès après mobilité;Systèmes d'information;non;0;0;0;
+SI-08;Fermer les accès d’un sortant;Systèmes d'information;non;0;0;0;
+SI-09;Coordonner un incident majeur;Systèmes d'information;non;0;0;0;
+SI-10;Gérer les problèmes récurrents;Systèmes d'information;non;0;0;0;
+SI-11;Optimiser le parc de licences;Systèmes d'information;non;0;0;0;
+SI-12;Planifier le renouvellement du parc informatique;Systèmes d'information;non;0;0;0;
+SI-13;Instruire une demande d’évolution applicative;Systèmes d'information;non;0;0;0;
+SI-14;Organiser la recette d’une application;Systèmes d'information;non;0;0;0;
+SI-15;Surveiller les traitements planifiés;Systèmes d'information;non;0;0;0;
+SI-16;Arbitrer le portefeuille informatique;Systèmes d'information;non;0;0;0;
+SI-17;Évaluer une architecture applicative cible;Systèmes d'information;non;0;0;0;
+SI-18;Publier le catalogue et les niveaux de service;Systèmes d'information;non;0;0;0;
+SI-19;Cartographier les composants et dépendances techniques;Systèmes d'information;non;0;0;0;
+SI-20;Attribuer et optimiser les coûts du cloud;Systèmes d'information;non;0;0;0;
+SI-21;Surveiller un usage d’IA après déploiement;Systèmes d'information;non;0;0;0;
+SI-22;Sélectionner et évaluer les automatisations;Systèmes d'information;non;0;0;0;
+SSI-01;Tenir le registre des risques numériques;Sécurité des systèmes d’information;non;0;0;0;
+SSI-02;Qualifier une alerte de sécurité;Sécurité des systèmes d’information;non;0;0;0;
+SSI-03;Coordonner la réponse à un incident numérique;Sécurité des systèmes d’information;non;0;0;0;
+SSI-04;Tester la restauration des sauvegardes;Sécurité des systèmes d’information;non;0;0;0;
+SSI-05;Suivre la sensibilisation à la sécurité;Sécurité des systèmes d’information;non;0;0;0;
+SSI-06;Évaluer les garanties de sécurité d’un prestataire;Sécurité des systèmes d’information;non;0;0;0;
+SSI-07;Piloter les correctifs de sécurité jusqu’à vérification;Sécurité des systèmes d’information;non;0;0;0;
+YAC-01;Préparer les formalités portuaires;Yachting;non;0;0;0;
+YAC-02;Suivre les dossiers d'équipage;Yachting;non;0;0;0;
+YAC-03;Suivre les préférences des invités;Yachting;non;0;0;0;

@@ -1,0 +1,14 @@
+﻿entreprise;dossier;type;fichier;support;numero;date;ht;tva;ttc;facture_liee;chaine
+groupe-giraudi;Interne;Avis d’échéance d’assurance;minervia/clients/groupe-giraudi/Interne/Document comptable/2026-Avis d’échéance d’assurance accidents du travail.pdf;PDF scanné;AVE-26-0118;2026-01-05;;;8157.60;;
+groupe-giraudi;Interne;Avis d’échéance d’assurance;minervia/clients/groupe-giraudi/Interne/Document comptable/2026-Avis d’échéance d’assurance multirisque.pdf;PDF texte;AVE-26-0733;2026-03-02;;;5400.00;;
+groupe-giraudi;Interne;Calendrier de rattachement des charges et produits;minervia/clients/groupe-giraudi/Interne/Document comptable/2026-Calendrier de rattachement des charges et produits.pdf;PDF texte;RAT-2026;2027-01-14;;;;;
+groupe-giraudi;Interne;Facture de logiciel;minervia/clients/groupe-giraudi/Interne/Document comptable/2026-Facture de logiciel.pdf;PDF texte;CL-2026-0914;2026-09-01;1200.00;240.00;1440.00;;
+jb-pastor;Interne;Attestation d’assurance;minervia/clients/jb-pastor/Interne/Document juridique/2026-Attestation d’assurance de responsabilité des constructeurs.pdf;PDF texte;ATT-26-0461;2026-04-01;;;;;
+jb-pastor;Interne;Avis d’échéance d’assurance;minervia/clients/jb-pastor/Interne/Document comptable/2026-Avis d’échéance d’assurance accidents du travail.pdf;PDF scanné;AVE-26-1044;2026-01-05;;;35694.69;;
+jb-pastor;Interne;Avis d’échéance d’assurance;minervia/clients/jb-pastor/Interne/Document comptable/2026-Avis d’échéance d’assurance de responsabilité des constructeurs.pdf;PDF texte;AVE-26-1391;2026-03-03;;;34800.00;;
+jb-pastor;Interne;Calendrier de rattachement des charges et produits;minervia/clients/jb-pastor/Interne/Document comptable/2026-Calendrier de rattachement des charges et produits.pdf;PDF texte;RAT-2026;2027-01-14;;;;;
+jb-pastor;Interne;Facture de logiciel;minervia/clients/jb-pastor/Interne/Document comptable/2026-Facture de logiciel.pdf;PDF texte;ML-26-0733;2026-07-01;2880.00;576.00;3456.00;;
+siamp-cedap;Interne;Avis d’échéance d’assurance;minervia/clients/siamp-cedap/Interne/Document comptable/2026-Avis d’échéance d’assurance accidents du travail.pdf;PDF scanné;AVI-26-1044;2026-01-05;;;15529.47;;
+siamp-cedap;Interne;Avis d’échéance d’assurance;minervia/clients/siamp-cedap/Interne/Document comptable/2026-Avis d’échéance d’assurance multirisque industrielle.pdf;PDF texte;AVI-26-1391;2026-03-03;;;14400.00;;
+siamp-cedap;Interne;Calendrier de rattachement des charges et produits;minervia/clients/siamp-cedap/Interne/Document comptable/2026-Calendrier de rattachement des charges et produits.pdf;PDF texte;RAT-2026;2027-01-14;;;;;
+siamp-cedap;Interne;Facture de logiciel;minervia/clients/siamp-cedap/Interne/Document comptable/2026-Facture de logiciel.pdf;PDF texte;PI-26-0733;2026-07-01;3600.00;720.00;4320.00;;

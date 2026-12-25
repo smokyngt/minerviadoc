@@ -1,0 +1,19 @@
+﻿entreprise;dossier;type;fichier;support;numero;date;ht;tva;ttc;facture_liee;chaine
+groupe-giraudi;Interne;Comptes annuels;minervia/clients/groupe-giraudi/Interne/Document comptable/2026-Comptes annuels.pdf;PDF texte;CA-2026;2027-03-25;;;;;
+groupe-giraudi;Interne;Comptes annuels de l’exercice précédent;minervia/clients/groupe-giraudi/Interne/Document comptable/2025-Comptes annuels.pdf;PDF texte;CA-2025;2026-03-24;;;;;
+groupe-giraudi;Interne;Dossier de clôture annuelle;minervia/clients/groupe-giraudi/Interne/Document comptable/2026-Dossier de clôture annuelle.pdf;PDF texte;CLO-2026;2027-02-19;;;;;
+groupe-giraudi;Interne;Inventaire physique des stocks;minervia/clients/groupe-giraudi/Interne/Document comptable/2026-Inventaire physique des stocks.pdf;PDF scanné;IPS-2026;2026-12-31;;;;;
+groupe-giraudi;Interne;Livre des inventaires;minervia/clients/groupe-giraudi/Interne/Document comptable/2026-Livre des inventaires.pdf;PDF texte;LI-2026;2027-03-25;;;;;
+groupe-giraudi;Interne;Livre-journal;minervia/clients/groupe-giraudi/Interne/Document comptable/2026-Livre-journal.pdf;PDF texte;LJ-2026;2026-12-31;;;;;
+jb-pastor;Interne;Comptes annuels;minervia/clients/jb-pastor/Interne/Document comptable/2026-Comptes annuels.pdf;PDF texte;CA-2026;2027-03-30;;;;;
+jb-pastor;Interne;Comptes annuels de l’exercice précédent;minervia/clients/jb-pastor/Interne/Document comptable/2025-Comptes annuels.pdf;PDF texte;CA-2025;2026-03-31;;;;;
+jb-pastor;Interne;Dossier de clôture annuelle;minervia/clients/jb-pastor/Interne/Document comptable/2026-Dossier de clôture annuelle.pdf;PDF texte;CLO-2026;2027-02-19;;;;;
+jb-pastor;Interne;Inventaire physique des stocks;minervia/clients/jb-pastor/Interne/Document comptable/2026-Inventaire physique des stocks.pdf;PDF scanné;IPS-2026;2026-12-31;;;;;
+jb-pastor;Interne;Livre des inventaires;minervia/clients/jb-pastor/Interne/Document comptable/2026-Livre des inventaires.pdf;PDF texte;LI-2026;2027-03-30;;;;;
+jb-pastor;Interne;Livre-journal;minervia/clients/jb-pastor/Interne/Document comptable/2026-Livre-journal.pdf;PDF texte;LJ-2026;2026-12-31;;;;;
+siamp-cedap;Interne;Comptes annuels;minervia/clients/siamp-cedap/Interne/Document comptable/2026-Comptes annuels.pdf;PDF texte;CA-2026;2027-03-24;;;;;
+siamp-cedap;Interne;Comptes annuels de l’exercice précédent;minervia/clients/siamp-cedap/Interne/Document comptable/2025-Comptes annuels.pdf;PDF texte;CA-2025;2026-03-26;;;;;
+siamp-cedap;Interne;Dossier de clôture annuelle;minervia/clients/siamp-cedap/Interne/Document comptable/2026-Dossier de clôture annuelle.pdf;PDF texte;CLO-2026;2027-02-19;;;;;
+siamp-cedap;Interne;Inventaire physique des stocks;minervia/clients/siamp-cedap/Interne/Document comptable/2026-Inventaire physique des stocks.pdf;PDF scanné;IPS-2026;2026-12-31;;;;;
+siamp-cedap;Interne;Livre des inventaires;minervia/clients/siamp-cedap/Interne/Document comptable/2026-Livre des inventaires.pdf;PDF texte;LI-2026;2027-03-24;;;;;
+siamp-cedap;Interne;Livre-journal;minervia/clients/siamp-cedap/Interne/Document comptable/2026-Livre-journal.pdf;PDF texte;LJ-2026;2026-12-31;;;;;
