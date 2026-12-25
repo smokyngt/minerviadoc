@@ -1,0 +1,4 @@
+# Consignes et essais locaux (skill piloter-deepseek)
+.travail/
+# Le classeur cite de vraies sociétés : il reste hors du dépôt
+*.xlsx
