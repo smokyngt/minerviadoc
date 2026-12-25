@@ -26,7 +26,7 @@ const barres = (h, w = 480, ht = 110) => { const max = Math.max(...h.map((x) => 
 module.exports = (M) => {
   const K = M.compta(), FIN = jour(2026, 12, 31);
   const G = (t) => M.enseigne(t.style.ens);
-  const signataire = (t) => { const g = G(t).contact; return g !== t.contact ? g : 'Charlie Peyrolles'; };
+  const signataire = (t) => { const g = G(t).contact; return g !== t.contact ? g : 'Responsable des ventes'; };
   const ventes = (t) => K.ventes.filter((c) => c.tiers.nom === t.nom).sort((a, b) => a.d.facture - b.d.facture);
   const etat = (t) => { // situation du client au 31 décembre 2026
     const ag = K.agee(12).l, h = ventes(t).map((c) => { const o = ag.find((x) => x.chaine === c); return { c, no: c.no.facture, date: c.d.facture, ech: c.d.ech, brut: c.tot.ht, av: c.av ? c.av.tot : null, ht: cent(c.tot.ht - (c.av ? c.av.tot.ht : 0)), ttc: c.regle, solde: o ? o.solde : 0, retard: o ? o.retard : 0, paie: o ? null : c.d.paie, etat: o ? (o.retard ? 'Échue' : 'À échoir') : 'Payée' }; });

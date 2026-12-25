@@ -43,7 +43,7 @@ module.exports = (M) => {
   const K = M.compta(), FIN = jour(2026, 12, 31), AUJ = K.aLa('vente', FIN), DG = K.DIRECTION.delegue;
   // La société signe sous son nom, à son siège ; le pôle ne donne que ses coordonnées et sa charte
   const emet = (c) => { const e = M.enseigne(c.gamme); return { ...e, pole: e.nom, nom: SOC.nom, enseigne: null, adresse: SIEGE }; };
-  const ref = (t) => +t.code.slice(1) - 1, dix = (t) => Math.floor(ref(t) / 10), nomDe = (t) => t.contact.replace(/^(Mme|M\.) /, ''), poli = (t) => t.forme !== 'particulier' ? 'Madame, Monsieur,' : /^Mme/.test(t.contact) ? 'Madame,' : 'Monsieur,';
+  const ref = (t) => +t.code.slice(1) - 1, dix = (t) => Math.floor(ref(t) / 10), nomDe = (t) => t.contact.replace(/^(Mme|M\.) /, ''), poli = (t) => t.forme !== 'particulier' ? 'Madame, Monsieur,' : 'Madame, Monsieur,';
   const ventes = (t) => K.ventes.filter((c) => c.tiers.nom === t.nom).sort((a, b) => a.d.facture - b.d.facture);
   const role = (n) => (K.salarie(n) || { emploi: '' }).emploi.toLowerCase();
   const jours = (l) => l.length === 1 ? `${l[0]} jours` : `${l.slice(0, -1).join(', ')} ou ${l[l.length - 1]} jours`;

@@ -40,7 +40,7 @@ function dessiner(d) {
   else if (d.genre === 'libre') { s = d.s || C.ENSEIGNES[C.SOCIETE.styleDefaut]; classe = d.classe; classes = d.classes; pages = d.pages; css = d.css; if (d.format) format = d.format; }
   else { const g = S[d.genre], r = g.h(d); s = d.s || C.BANQUES[d.b] || C.ENSEIGNES[C.SOCIETE.styleDefaut]; ({ classe, classes, pages } = r); css = g.css; }
   const papier = PAPIERS[O.hash(d.no || '') % 4];
-  const html = `<!doctype html><html lang="fr"><meta charset="utf-8"><title>${O.esc(d.typ)} ${O.esc(d.no || '')}</title><style>${BASE}${css}</style><body style="--c1:${s.c1};--c2:${s.c2};--t:'${s.t}';--x:'${s.x || s.t}';--papier:${papier}">${pages.map((p, i) => `<section class="page ${classes ? classes[i] : classe}">${p}<div class="spec">SPÉCIMEN – document fictif de démonstration, sans valeur</div></section>`).join('')}</body></html>`;
+  const html = `<!doctype html><html lang="fr"><meta charset="utf-8"><title>${O.esc(d.typ)} ${O.esc(d.no || '')}</title><style>${BASE}${css}</style><body style="--c1:${s.c1};--c2:${s.c2};--t:'${s.t}';--x:'${s.x || s.t}';--papier:${papier}">${pages.map(C.SOCIETE.tournures ? O.tournures : (p) => p).map((p, i) => `<section class="page ${classes ? classes[i] : classe}">${p}<div class="spec">SPÉCIMEN – document fictif de démonstration, sans valeur</div></section>`).join('')}</body></html>`;
   return { html, format, gabarit: classe.split(' ').pop(), nb: pages.length };
 }
 
@@ -86,7 +86,7 @@ const csv = (v) => { v = String(v ?? ''); return /[;"\n]/.test(v) ? `"${v.replac
     if (format[1] && deb.some((q) => q[0] > 1 || q[3])) reduits.push(`${l.nom} [${gabarit}]`);
     for (let k = 0.95; k > 0.68 && format[1] && deb.some((q) => q[0] > 1 || q[3]); k -= 0.05) { await pg.evaluate(([k, w, h]) => document.querySelectorAll('.page').forEach((p) => { p.style.cssText += `;zoom:${k};width:${w / k}px!important;height:${h / k}px!important`; }), [k, format[0], format[1]]); deb = await pg.evaluate(mesurer); if (reduits.length) reduits[reduits.length - 1] = `${l.nom} [${gabarit}] ${Math.round(k * 100)} %`; }
     deb.forEach((q, i) => { if (q[0] > 1 || q[1] > 1 || q[2] || q[3]) soucis.push(`${l.nom} p.${i + 1} [${gabarit}] bas ${q[0]} droite ${q[1]} cellules ${q[2]} pied ${!!q[3]}`); });
-    const abs = await pg.evaluate(verifier, [mentionsDe(d), C.SOCIETE.interdits]); if (abs.length) manques.push(`${l.nom} [${gabarit}] ${abs.join(' | ')}`);
+    const abs = await pg.evaluate(verifier, [mentionsDe(d).map((x) => (C.SOCIETE.tournures && x === 'Administrateur délégué unique' ? 'administrateur délégué' : x)), C.SOCIETE.interdits]); if (abs.length) manques.push(`${l.nom} [${gabarit}] ${abs.join(' | ')}`);
     if (opt('controle')) { n++; continue; }
     const boite = await pg.evaluate(() => { const r = document.querySelector('.page').getBoundingClientRect(); return [Math.ceil(r.width), Math.ceil(r.height)]; });
     const r = O.rng('support' + l.nom), em = d.em && d.em.style, recu = d.em && d.em.code !== C.SOCIETE.code;

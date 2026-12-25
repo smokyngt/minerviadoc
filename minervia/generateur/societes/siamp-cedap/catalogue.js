@@ -3,10 +3,10 @@
 const SOCIETE = {
   nomDossier: 'siamp-cedap',         // nom du dossier de travail
   nom: 'SIAMP-CEDAP',            // nom affiché sur les documents, celui du classeur
-  adresse: ['24 quai des Fondeurs', '98000 Monaco'],
+  adresse: ['24 quai de Démonstration', '98000 Monaco'],
   forme: 'SAM', capital: '1 500 000', rci: '00 S 05730', tva: 'FR 00 000 573 000',
   // Réglages lus par les outils communs
-  code: 'SIR', marque: 'Gamme', atelier: ['Bâtiment C', '11 voie des Ateliers', '98000 Monaco'], styleDefaut: 'mecanismes', interdits: 'Sirocane|Cédrat|Société Générale|Indosuez|CMB Monaco|Girandole', comptePaiement: { banque: 'SG', graine: 'siamp-SG01' },
+  code: 'SIR', tournures: true, marque: 'Gamme', atelier: ['Bâtiment C', '11 voie de Démonstration', '98000 Monaco'], styleDefaut: 'mecanismes', interdits: 'Sirocane|Cédrat|Nérée|Vauclair|Marquisat|Lorquier|Vérilis', comptePaiement: { banque: 'SG', graine: 'siamp-SG01' },
   frais: { salarie: 'Milan Estagnol', service: 'achats et méthodes', responsable: 'Agathe Corvalan', no: '03', libelles: { Carburant: 'RECHARGE UTILITAIRE', Parking: 'PARKING UTILITAIRE' } },
   expedition: 'Déchargement par hayon ou chariot. Ne pas gerber les palettes. Tenir les cartons au sec, à l’abri du soleil. Compter les colis avant de signer.',
 };
@@ -15,10 +15,10 @@ const NOMS = { BDC: 'Bon de commande', BDL: 'Bon de livraison', BDS: 'Bon de ser
 
 // Les quatre gammes : quatre chartes pour les documents que la société émet
 const ENSEIGNES = {
-  mecanismes:   { nom: 'Cascadel', tag: 'Mécanismes de chasse économes en eau', g: 'circuit', bl: 'bordereau', c1: '#0b4f7d', c2: '#3cc0d2', t: 'Archivo', x: 'Inter', p: 'chasse', dt: 'barre', nb: 'fr', lab: 1, adr: ['24 quai des Fondeurs', '98000 Monaco'] },
-  robinetterie: { nom: 'Flotéa', tag: 'Robinets flotteurs et arrêts', g: 'reglette', bl: 'listing', c1: '#8a3b12', c2: '#e8b36b', t: 'Space Grotesk', x: 'IBM Plex Sans', p: 'robinet', dt: 'point', nb: 'fr', lab: 3, adr: ['24 quai des Fondeurs', '98000 Monaco'] },
-  supports:     { nom: 'Murélis', tag: 'Bâti-supports et plaques de commande', g: 'ossature', bl: 'paysage', c1: '#2f3a40', c2: '#c9d64a', t: 'Oswald', x: 'Work Sans', p: 'lavabo', dt: 'long', nb: 'fr', lab: 0, adr: ['11 voie des Ateliers', '98000 Monaco'] },
-  pieces:       { nom: 'Siphoria', tag: 'Siphons, bondes et pièces détachées', g: 'fiche', bl: 'souche', c1: '#4b2e83', c2: '#f2a65a', t: 'Bitter', x: 'DM Sans', p: 'tuyau', dt: 'barre', nb: 'fr', lab: 4, adr: ['11 voie des Ateliers', '98000 Monaco'] },
+  mecanismes:   { nom: 'Cascadel', tag: 'Mécanismes de chasse économes en eau', g: 'circuit', bl: 'bordereau', c1: '#0b4f7d', c2: '#3cc0d2', t: 'Archivo', x: 'Inter', p: 'chasse', dt: 'barre', nb: 'fr', lab: 1, adr: ['24 quai de Démonstration', '98000 Monaco'] },
+  robinetterie: { nom: 'Flotéa', tag: 'Robinets flotteurs et arrêts', g: 'reglette', bl: 'listing', c1: '#8a3b12', c2: '#e8b36b', t: 'Space Grotesk', x: 'IBM Plex Sans', p: 'robinet', dt: 'point', nb: 'fr', lab: 3, adr: ['24 quai de Démonstration', '98000 Monaco'] },
+  supports:     { nom: 'Murélis', tag: 'Bâti-supports et plaques de commande', g: 'ossature', bl: 'paysage', c1: '#2f3a40', c2: '#c9d64a', t: 'Oswald', x: 'Work Sans', p: 'lavabo', dt: 'long', nb: 'fr', lab: 0, adr: ['11 voie de Démonstration', '98000 Monaco'] },
+  pieces:       { nom: 'Siphoria', tag: 'Siphons, bondes et pièces détachées', g: 'fiche', bl: 'souche', c1: '#4b2e83', c2: '#f2a65a', t: 'Bitter', x: 'DM Sans', p: 'tuyau', dt: 'barre', nb: 'fr', lab: 4, adr: ['11 voie de Démonstration', '98000 Monaco'] },
 };
 
 // g = gabarit ; ens = gamme qui achète ; mat = la quantité achetée suit les besoins de la production (voir production.js)
@@ -95,11 +95,12 @@ const TAGS = { Distribution: 'Négoce en équipement sanitaire', Comptoir: 'Sall
 // Banques fictives, les mêmes pour toutes les sociétés du jeu
 const BANQUES = require('../groupe-giraudi/catalogue').BANQUES;
 const POIDS = { 'CA-310': 0.42, 'CA-320': 0.38, 'CA-305': 0.27, 'CA-350': 0.61, 'CA-370': 0.31, 'FL-095': 0.24, 'FL-099': 0.25, 'FL-050': 0.19, 'FL-080': 0.22, 'MU-112': 13.8, 'MU-082': 12.4, 'MU-P1B': 0.31, 'MU-P2N': 0.31, 'MU-P3X': 0.52, 'SP-032': 0.18, 'SP-046': 0.16, 'SP-KJT': 0.07, 'SP-FIX': 0.12, 'SP-ABA': 1.75, 'SP-CLA': 0.05 }; // kg par unité, emballage compris
-const RUES = ['rue des Fonderies', 'quai du Levant', 'allée des Lauriers', 'montée des Remparts bleus', 'impasse du Tour', 'rue de l’Écluse', 'traverse des Verriers', 'place du Lavoir', 'chemin des Aqueducs', 'rue des Tuiliers'];
-const CONTACTS = ['Sidonie Marvejols', 'Ilan Corbières', 'Perrine Vaugines', 'Mehdi Saorge', 'Célestin Ampus', 'Romane Lurs', 'Ugo Trigance', 'Flavie Oppède', 'Anselme Rians', 'Dalia Cotignac', 'Loris Bargème', 'Maud Sillans', 'Timéo Goult', 'Yasmine Ongles'];
-const PERSONNES = ['Agathe Corvalan', 'Octave Lérins', 'Milan Estagnol', 'Jeanne Rochemaure', 'Aurélien Vauclair', 'Solène Marquisat', 'Théo Valcluse', 'Victor Allauch', 'Elsa Moustiers', 'Raphaël Montbrun'];
+const RUES = ['rue de Démonstration', 'avenue de Démonstration', 'quai de Démonstration', 'allée de Démonstration'];
+const CONTACTS = ['Responsable du compte', 'Service des ventes', 'Responsable des ventes', 'Assistant du service commercial']; // fournisseurs
+const CONTACTS_CLIENT = ['Responsable des achats', 'Responsable des approvisionnements', 'Service des achats', 'Direction de l’établissement'];
+const PERSONNES = ['Agathe Corvalan', 'Octave Lérins', 'Milan Estagnol', 'Jeanne Rochemaure', 'Président du conseil', 'Administrateur délégué unique', 'Administrateur sans délégation', 'Victor Allauch', 'Elsa Moustiers', 'Raphaël Montbrun'];
 const PALETTES = [['#0f4c5c', '#f2a65a'], ['#4c2a85', '#f7c948'], ['#17553b', '#f2c14e'], ['#1e3a8a', '#7cc6f2'], ['#7a3413', '#f3b562'], ['#1b2430', '#4fc79a'], ['#7a1f3d', '#f2a7bd'], ['#3b5a1a', '#b5d96b'], ['#0c4a6e', '#f59a5b'], ['#54207a', '#6fd3e0'], ['#3f3f46', '#f08a80'], ['#134e4a', '#d9b382'], ['#1d2d50', '#d8b84a']];
 const TYPOS = [['Space Grotesk', 'Inter'], ['Libre Baskerville', 'Work Sans'], ['Archivo', 'Archivo'], ['Playfair Display', 'DM Sans'], ['Barlow Condensed', 'Work Sans'], ['Bitter', 'IBM Plex Sans'], ['Josefin Sans', 'Work Sans'], ['Fraunces', 'Inter'], ['Oswald', 'Oswald'], ['IBM Plex Mono', 'IBM Plex Sans'], ['Abril Fatface', 'DM Sans']];
 const GABARITS_CLIENT = ['onglets', 'synthese', 'japonais', 'tableur', 'bento', 'listing', 'carbone', 'journal', 'anneau', 'cartouche', 'telecopie', 'souche', 'paysage', 'caisse', 'bordereau', 'reglette', 'circuit', 'fiche', 'kraft', 'ossature', 'erp'];
 
-module.exports = { POIDS, SOCIETE, NOMS, ENSEIGNES, FOURNISSEURS, VENTES, NOMENCLATURES, NATURES, TAGS, BANQUES, RUES, PERSONNES, CONTACTS, PALETTES, TYPOS, GABARITS_CLIENT };
+module.exports = { POIDS, SOCIETE, NOMS, ENSEIGNES, FOURNISSEURS, VENTES, NOMENCLATURES, NATURES, TAGS, BANQUES, RUES, PERSONNES, CONTACTS, CONTACTS_CLIENT, PALETTES, TYPOS, GABARITS_CLIENT };

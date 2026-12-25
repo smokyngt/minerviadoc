@@ -1,6 +1,6 @@
 # Minervia : documents de démonstration
 
-Documents comptables **fictifs** générés pour la démo. Les noms des sociétés, des clients et des fournisseurs viennent du classeur. Les adresses, identifiants, personnes et montants sont inventés.
+Documents comptables **fictifs** générés pour la démo. Les noms des sociétés, des clients, des fournisseurs, des banques et des salariés viennent du classeur. Une personne ou un prestataire que le classeur ne nomme pas est désigné par sa fonction. Les adresses, identifiants et montants sont fictifs.
 
 ## Arborescence
 
@@ -73,5 +73,6 @@ Sans `--societe`, la commande porte sur `groupe-giraudi`. `--controle` vérifie 
 ## Conventions
 
 - **Noms :** les documents affichent le nom de la société donné par le classeur (`SOCIETE` dans `catalogue.js`).
-- **Banques :** les initiales BNP, CFM, SG, CMB et BPCE des noms de fichiers désignent des banques inventées.
+- **Aucun nom inventé :** un tiers absent du classeur est désigné par sa fonction (« Président du conseil », « Fournisseur d’électricité »), et les rues sont « de Démonstration ».
+- **Banques :** les documents affichent les banques du classeur (BNP, CFM, SG, CMB et BPCE), sans logo réel. Capital, RCI et IBAN sont fictifs.
 - **Sécurité :** chaque page porte la mention « SPÉCIMEN », et les IBAN ont une clé `00` toujours invalide.

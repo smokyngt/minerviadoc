@@ -3,7 +3,7 @@
 const O = require('../../../lib/outils'), C = require('../catalogue'), { mentions } = require('../../../lib/gabarits'), GP = require('./gestion-production');
 const { esc, nombre, cent, rng, jour, ouvre, MOIS } = O;
 
-const LABO = { denom: 'Laboratoire Sarrancel SARL', nom: 'Laboratoire Sarrancel', court: 'Laboratoire Sarrancel', adresse: ['6 rue de la Citerne', '98000 Monaco'], capital: '60 000', rci: '00 S 03172', tva: 'FR 00 000 317 200', tel: '+377 00 00 73 72', mail: 'resultats@sarrancel.example', responsable: 'Clémence Aubanel' };
+const LABO = { denom: 'Laboratoire d’analyses SARL', nom: 'Laboratoire d’analyses', court: 'Laboratoire d’analyses', adresse: ['6 rue de Démonstration', '98000 Monaco'], capital: '60 000', rci: '00 S 03172', tva: 'FR 00 000 317 200', tel: '+377 00 00 73 72', mail: 'resultats@laboratoire.example', responsable: 'Responsable du laboratoire' };
 
 const CSS_LAB = `
 .lb .c3{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:4mm}.lb .tb td{padding:.8mm 1.5mm}.lb h2{margin:3mm 0 1.3mm}.lb .vis{margin-top:3mm}.lb .vis>div{height:21mm}.lb .vis .sig{width:70px}.lb .kp{margin:3mm 0}.lb p{line-height:1.36;margin-bottom:1.4mm}.lb .ok{color:#1d7a46;font-weight:700}.lb dl{margin:0}.lb dl div{display:flex;justify-content:space-between;gap:3mm;border-bottom:1px solid #dfe3e6;padding:1.2mm 0}.lb dt{color:#5d666c}.lb dd{margin:0;font-weight:600;text-align:right}

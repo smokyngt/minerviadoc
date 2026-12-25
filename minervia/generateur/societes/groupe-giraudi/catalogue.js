@@ -4,10 +4,10 @@
 const SOCIETE = {
   nomDossier: 'groupe-giraudi',      // nom du dossier de travail
   nom: 'Groupe Giraudi',           // nom affiché sur les documents, celui du classeur
-  adresse: ['9 quai des Amarres', '98000 Monaco'],
+  adresse: ['9 quai de Démonstration', '98000 Monaco'],
   forme: 'SAM', capital: '300 000', rci: '00 S 04210', tva: 'FR 00 000 420 100',
   // Réglages lus par les outils communs
-  code: 'GIR', styleDefaut: 'viandes', interdits: 'Girandole|BNP Paribas', comptePaiement: { banque: 'BNP', graine: 'compte1' },
+  code: 'GIR', tournures: true, styleDefaut: 'viandes', interdits: 'Girandole|Nérée|Tuillet|Orsane|Lorquier|Ondelya|Badgélia', comptePaiement: { banque: 'BNP', graine: 'compte1' },
   frais: { salarie: 'Sacha Brévaine', service: 'achats', responsable: 'Alix Montferran', no: '07', libelles: { Carburant: 'GAZOLE FOURGON', Parking: 'PARKING FOURGON' } },
   expedition: 'Livraison par l’entrée de service. Relever la température à cœur avant déchargement. Aucun arrêt moteur du groupe froid.',
 };
@@ -18,10 +18,10 @@ const NOMS = { BDC: 'Bon de commande', BDL: 'Bon de livraison', BDS: 'Bon de ser
 
 // Les quatre enseignes du groupe : quatre chartes différentes pour les documents qu'il émet.
 const ENSEIGNES = {
-  viandes:   { nom: 'Giraudi Viandes', tag: 'Importateur de bœuf d’exception', g: 'bandeau', bl: 'carnet', c1: '#5a1220', c2: '#d8a24a', t: 'Fraunces', x: 'Work Sans', p: 'vache', dt: 'barre', nb: 'fr', lab: 0, adr: ['9 quai des Amarres', '98000 Monaco'] },
-  selection: { nom: 'Giraudi Sélection', tag: 'Épicerie fine & hôtellerie', g: 'galerie', c1: '#1d3b34', c2: '#b98b4e', t: 'Cormorant Garamond', x: 'Josefin Sans', p: 'arche', dt: 'long', nb: 'fr', lab: 2, adr: ['3 impasse du Cadran', '98000 Monaco'] },
-  conseil:   { nom: 'Giraudi Conseil', tag: 'Cartes, formation, affinage', g: 'cartes', c1: '#3a2f8f', c2: '#ff7a59', t: 'Space Grotesk', x: 'DM Sans', p: 'etoile', dt: 'long', nb: 'fr', lab: 3, adr: ['21 montée des Orangers', '98000 Monaco'] },
-  froid:     { nom: 'Giraudi Logistique', tag: 'Stockage et distribution sous froid', g: 'erp', c1: '#0c4a6e', c2: '#38a3c9', t: 'Barlow Condensed', x: 'IBM Plex Sans', p: 'cube', dt: 'point', nb: 'point', lab: 1, adr: ['Entrepôt B, 40 voie du Terre-Plein', '98000 Monaco'] },
+  viandes:   { nom: 'Giraudi Viandes', tag: 'Importateur de bœuf d’exception', g: 'bandeau', bl: 'carnet', c1: '#5a1220', c2: '#d8a24a', t: 'Fraunces', x: 'Work Sans', p: 'vache', dt: 'barre', nb: 'fr', lab: 0, adr: ['9 quai de Démonstration', '98000 Monaco'] },
+  selection: { nom: 'Giraudi Sélection', tag: 'Épicerie fine & hôtellerie', g: 'galerie', c1: '#1d3b34', c2: '#b98b4e', t: 'Cormorant Garamond', x: 'Josefin Sans', p: 'arche', dt: 'long', nb: 'fr', lab: 2, adr: ['3 impasse de Démonstration', '98000 Monaco'] },
+  conseil:   { nom: 'Giraudi Conseil', tag: 'Cartes, formation, affinage', g: 'cartes', c1: '#3a2f8f', c2: '#ff7a59', t: 'Space Grotesk', x: 'DM Sans', p: 'etoile', dt: 'long', nb: 'fr', lab: 3, adr: ['21 montée de Démonstration', '98000 Monaco'] },
+  froid:     { nom: 'Giraudi Logistique', tag: 'Stockage et distribution sous froid', g: 'erp', c1: '#0c4a6e', c2: '#38a3c9', t: 'Barlow Condensed', x: 'IBM Plex Sans', p: 'cube', dt: 'point', nb: 'point', lab: 1, adr: ['Entrepôt B, 40 voie de Démonstration', '98000 Monaco'] },
 };
 
 // g = gabarit ; bl = gabarit du bon de livraison s'il diffère ; ens = enseigne qui achète
@@ -39,7 +39,7 @@ const FOURNISSEURS = [
   { p: 'feuille', g: 'etal', c1: '#2f6b2f', c2: '#e2572b', t: 'Bitter', x: 'Work Sans', dt: 'barre', nb: 'fr', lab: 1, ens: 'selection', delai: 8, tag: 'Fruits et légumes du matin', support: 'scan', art: [
     ['FL01', 'Tomate cœur de bœuf', 'Cat. I, Italie', 'kg', 3.2, 5.5, 15, 60], ['FL07', 'Courgette fleur', 'Cat. I, Var', 'pce', 0.85, 5.5, 60, 180], ['FL12', 'Citron de Menton', 'Cat. extra', 'kg', 5.9, 5.5, 8, 25], ['FL15', 'Artichaut violet', 'Botte de 5', 'botte', 4.6, 5.5, 10, 30], ['FL22', 'Mesclun niçois', 'Barquette 500 g', 'pce', 4.1, 5.5, 12, 40], ['FL30', 'Fraise gariguette', 'Cat. I, France', 'kg', 9.8, 5.5, 6, 20], ['FL34', 'Pomme de terre grenaille', 'Sac 5 kg', 'sac', 7.4, 5.5, 6, 18], ['FL41', 'Basilic grand vert', 'Botte', 'botte', 1.6, 5.5, 15, 50], ['FL44', 'Aubergine graffiti', 'Cat. I, Italie', 'kg', 3.7, 5.5, 8, 25]] },
   { p: 'raisin', g: 'domaine', c1: '#5c1a33', c2: '#b08d57', t: 'Playfair Display', x: 'Cormorant Garamond', dt: 'long', nb: 'fr', lab: 0, ens: 'selection', delai: 30, tag: 'Négociants en vins fins', support: 'pdf', art: [
-    ['LC-18R', 'Coteaux de Lauriane rouge 2018', 'Carton de 6 × 75 cl', 'ct', 148, 20, 4, 12], ['LC-22B', 'Blanc des Restanques 2022', 'Carton de 6 × 75 cl', 'ct', 96, 20, 6, 15], ['LC-23S', 'Rosé de l’Aube 2023', 'Carton de 6 × 75 cl', 'ct', 72, 20, 8, 24], ['LC-MG', 'Magnum Grande Réserve 2016', 'Caisse bois', 'btl', 89, 20, 3, 10], ['LC-EFF', 'Effervescent brut', 'Carton de 6 × 75 cl', 'ct', 112, 20, 5, 14]] },
+    ['LC-18R', 'Vin rouge 2018', 'Carton de 6 × 75 cl', 'ct', 148, 20, 4, 12], ['LC-22B', 'Vin blanc 2022', 'Carton de 6 × 75 cl', 'ct', 96, 20, 6, 15], ['LC-23S', 'Vin rosé 2023', 'Carton de 6 × 75 cl', 'ct', 72, 20, 8, 24], ['LC-MG', 'Magnum Grande Réserve 2016', 'Caisse bois', 'btl', 89, 20, 3, 10], ['LC-EFF', 'Effervescent brut', 'Carton de 6 × 75 cl', 'ct', 112, 20, 5, 14]] },
   { p: 'bocal', g: 'lateral', c1: '#b4432f', c2: '#f0c05a', t: 'Bitter', x: 'DM Sans', dt: 'barre', nb: 'fr', lab: 2, ens: 'selection', delai: 30, tag: 'Épicerie de Méditerranée', support: 'pdf', art: [
     ['EP-301', 'Huile d’olive vierge extra', 'Bidon 5 L', 'bidon', 58.5, 5.5, 6, 20], ['EP-314', 'Fleur de sel', 'Seau 1 kg', 'seau', 14.2, 5.5, 4, 15], ['EP-322', 'Truffe d’été en lamelles', 'Bocal 180 g', 'bocal', 39.9, 5.5, 4, 14], ['EP-340', 'Poivre noir concassé', 'Boîte 500 g', 'boîte', 17.6, 5.5, 5, 12], ['EP-351', 'Riz carnaroli', 'Sac 5 kg', 'sac', 23.4, 5.5, 6, 20], ['EP-366', 'Vinaigre balsamique 8 ans', 'Flacon 250 ml', 'flacon', 27.8, 5.5, 6, 18]] },
   { p: 'goutte', g: 'bulle', c1: '#2a7fba', c2: '#ffd166', t: 'Josefin Sans', x: 'DM Sans', dt: 'barre', nb: 'fr', lab: 4, ens: 'selection', delai: 15, tag: 'Lait, crème et beurre', support: 'pdf', art: [
@@ -77,29 +77,30 @@ const VENTES = {
 };
 const NATURES = { Boucherie: ['viandes', ['couteau', 'vache', 'flamme']], Restaurant: ['conseil', ['assiette', 'toque', 'feuille', 'soleil']], 'Hôtel': ['selection', ['arche', 'etoile', 'vague', 'losange']], Grossiste: ['froid', ['cube', 'camion', 'ble']] };
 
-// Banques fictives : les initiales reprennent celles du tableau de cadrage.
+// Banques : noms du classeur. Capital, RCI et couleurs fictifs, aucun logo réel.
 const BANQUES = {
-  BNP: { nom: 'Banque Nérée de la Principauté', capital: '12 000 000', rci: '00 S 01012', c1: '#12664f', c2: '#c9e4d8', t: 'Work Sans', p: 'vague' },
-  CFM: { nom: 'Comptoir Financier Mistral', capital: '10 000 000', rci: '00 S 01026', c1: '#1b2a4a', c2: '#c4a35a', t: 'Libre Baskerville', p: 'losange' },
-  SG: { nom: 'Banque Sorgue & Garance', capital: '15 000 000', rci: '00 S 01033', c1: '#8c1c2e', c2: '#222222', t: 'Archivo', p: 'soleil' },
-  CMB: { nom: 'Comptoir Maritime Bergance', capital: '18 000 000', rci: '00 S 01047', c1: '#0d5c75', c2: '#e6b655', t: 'Cormorant Garamond', p: 'arche' },
-  BPCE: { nom: 'Banque des Ports, Calanques et Estérel', capital: '14 000 000', rci: '00 S 01058', c1: '#5b2a86', c2: '#f28f3b', t: 'DM Sans', p: 'etoile' },
+  BNP: { nom: 'BNP Paribas Monaco', capital: '12 000 000', rci: '00 S 01012', c1: '#3d4f5c', c2: '#d5dde2', t: 'Work Sans', p: 'vague' },
+  CFM: { nom: 'CFM Indosuez & Crédit Agricole Monaco', capital: '10 000 000', rci: '00 S 01026', c1: '#4a4458', c2: '#d6d0e0', t: 'Libre Baskerville', p: 'losange' },
+  SG: { nom: 'Société Générale Private Banking Monaco', capital: '15 000 000', rci: '00 S 01033', c1: '#4f4a41', c2: '#8f8878', t: 'Archivo', p: 'arche' },
+  CMB: { nom: 'CMB Monaco', capital: '18 000 000', rci: '00 S 01047', c1: '#35524a', c2: '#cfe0d8', t: 'Cormorant Garamond', p: 'cube' },
+  BPCE: { nom: 'Banque Populaire Méditerranée & Caisse d’Épargne Côte d’Azur', capital: '14 000 000', rci: '00 S 01058', c1: '#59485a', c2: '#dccfdc', t: 'DM Sans', p: 'etoile' },
 };
-for (const b of Object.values(BANQUES)) b.denom = b.nom + ' SAM';
+for (const b of Object.values(BANQUES)) b.denom = b.nom;
 // Conservation par référence : température à la livraison (°C) et durée restante (jours). Durées internes, pas des seuils légaux.
 const GEL = [-220, -181], FROID = [5, 34];
 const CONSERVATION = [[/^GL-(VAN|CIT|NOI|FRA)$/, GEL, [240, 420]], [/^GV-241$|^GS-40$/, GEL, [120, 240]], [/^GL-COR$|^CAF-(ET|BL|DK)$|^EP-|^GS-22$/, null, [180, 500]], [/^GS-31$/, null, null], [/^FL/, FROID, null], [/^VO-30$/, FROID, [18, 24]], [/^VO-/, FROID, [6, 9]], [/^FR-|^LT-05$/, FROID, [25, 60]], [/^LT-/, FROID, [9, 21]], [/^DF-|^GS-15$/, FROID, [20, 40]], [/^(BV|VE|AG|GV|GS)-/, FROID, [10, 21]]];
 const DESSECHE = { 'Loup de ligne 1/2 kg': 1, 'Daurade royale': 1, 'Gambero rosso': 1, 'Poulpe de roche': 1, 'Saint-pierre': 1 };
 const conserver = (l) => { if (l.un === 'mois' || l.un === 'forf.') return { temp: null, jours: null }; const x = CONSERVATION.find(([r]) => r.test(l.ref)); if (x) return { temp: x[1], jours: x[2] }; if (DESSECHE[l.des]) return { temp: [2, 18], jours: [2, 5] }; if (/Huîtres/.test(l.des)) return { temp: [50, 90], jours: [7, 10] }; return { temp: null, jours: null }; };
 const POIDS = { 'GV-241': 3.6, 'GS-08': 1.6, 'GS-15': 2, 'GS-22': 4.2, 'GS-31': 7.5 }; // poids net d'une unité, en kg
-const RUES = ['rue des Cigales', 'quai du Fanal', 'allée des Aloès', 'montée du Belvédère bleu', 'impasse des Tamaris', 'rue de la Citerne', 'traverse des Oliviers', 'place du Vieux Puits', 'chemin des Restanques', 'rue du Gréement'];
+const RUES = ['rue de Démonstration', 'avenue de Démonstration', 'quai de Démonstration', 'allée de Démonstration'];
 // Contacts des fournisseurs et des clients : jamais les mêmes personnes que dans le groupe
-const CONTACTS = ['Solal Mirande', 'Inès Carpentras', 'Rémi Vaugrenier', 'Maya Sorbière', 'Gaspard Loriol', 'Nour Estérel', 'Achille Camargue', 'Lison Verdier', 'Tom Aspremont', 'Salomé Ruffin', 'Hugo Malaucène', 'Joan Tramasset', 'Élie Roubion', 'Zoé Montclar'];
-const PERSONNES = ['Camille Orsane', 'Noa Verdelin', 'Alix Montferran', 'Sacha Brévaine', 'Maxence Tuillet', 'Lou Castagner', 'Charlie Peyrolles', 'Eden Roquevaire', 'Andréa Lussan', 'Morgan Estival'];
+const CONTACTS = ['Responsable du compte', 'Service des ventes', 'Responsable des ventes', 'Assistant du service commercial']; // fournisseurs
+const CONTACTS_CLIENT = ['Responsable des achats', 'Responsable des approvisionnements', 'Service des achats', 'Direction de l’établissement'];
+const PERSONNES = ['Administrateur délégué unique', 'Comptable de la société', 'Alix Montferran', 'Sacha Brévaine', 'Président du conseil', 'Administrateur sans délégation', 'Responsable des ventes', 'Gérant de la filiale', 'Responsable d’activité', 'Morgan Estival'];
 
 // Palettes et polices des 50 clients : combinées à dix gabarits, sans répétition.
 const PALETTES = [['#7b2d26', '#e0a458'], ['#22577a', '#57cc99'], ['#3c1642', '#1dd3b0'], ['#264653', '#e76f51'], ['#5f0f40', '#fb8b24'], ['#1b4332', '#95d5b2'], ['#3d405b', '#e07a5f'], ['#003049', '#f77f00'], ['#6f1d1b', '#bb9457'], ['#2b2d42', '#ef233c'], ['#386641', '#a7c957'], ['#4a4e69', '#c9ada7']];
 const TYPOS = [['Inter', 'Inter'], ['Playfair Display', 'Work Sans'], ['Oswald', 'DM Sans'], ['Bitter', 'Bitter'], ['Space Grotesk', 'IBM Plex Sans'], ['Josefin Sans', 'Josefin Sans'], ['Fraunces', 'DM Sans'], ['Barlow Condensed', 'Archivo'], ['Libre Baskerville', 'Libre Baskerville'], ['IBM Plex Mono', 'IBM Plex Mono'], ['Abril Fatface', 'Work Sans']];
 const GABARITS_CLIENT = ['suisse', 'lateral', 'erp', 'galerie', 'carnet', 'diagonale', 'cartes', 'artisan', 'bandeau', 'plan', 'etal', 'lettre', 'kraft', 'bulle', 'affiche', 'domaine', 'matrice'];
 
-module.exports = { conserver, POIDS, SOCIETE, NOMS, ENSEIGNES, FOURNISSEURS, VENTES, NATURES, BANQUES, RUES, PERSONNES, CONTACTS, PALETTES, TYPOS, GABARITS_CLIENT };
+module.exports = { conserver, POIDS, SOCIETE, NOMS, ENSEIGNES, FOURNISSEURS, VENTES, NATURES, BANQUES, RUES, PERSONNES, CONTACTS, CONTACTS_CLIENT, PALETTES, TYPOS, GABARITS_CLIENT };

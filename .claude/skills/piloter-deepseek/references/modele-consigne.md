@@ -17,7 +17,7 @@ Aucun autre.
 |---|---|---|
 
 ## Faits à respecter
-Activité, noms inventés, comptes bancaires et leur usage, taux de TVA, personnes et congés. Écris où les lire dans le code au lieu de les recopier.
+Activité, noms du classeur (aucun nom inventé), comptes bancaires et leur usage, taux de TVA, personnes et congés. Écris où les lire dans le code au lieu de les recopier.
 
 ## Apparence
 Univers visuel de la société. Au moins trois structures différentes dès 12 documents d'un type.

@@ -17,7 +17,6 @@ const ENCAISSE = { gros: 'BNP02', second: 'BNP02', prefa: 'CFM01', metal: 'CFM01
 const cle = (k) => [k.slice(0, -2), k.slice(-2)], ibanDe = (k) => iban('pastor-' + k, cle(k)[0]), bicDe = (b) => (b + 'XXXX').slice(0, 4) + 'MC00';
 
 // Un interlocuteur distinct par tiers : les prénoms et les noms de CONTACTS, croisés
-const interlocuteur = (i) => { const n = C.CONTACTS.length, p = C.CONTACTS.map((x) => x.split(' ')[0]), q = C.CONTACTS.map((x) => x.split(' ')[1]); return `${p[i % n]} ${q[(i + 3 * Math.floor(i / n)) % n]}`; };
 
 module.exports = function modele(lignes) {
   const nomsF = [...new Set(lignes.filter((l) => l.dossier === 'Fournisseur').map((l) => l.tiers))];
@@ -35,14 +34,14 @@ module.exports = function modele(lignes) {
     const f = nomsF.indexOf(nom), k = f >= 0 ? f : nomsC.indexOf(nom), r = rng('pastor-tiers' + nom);
     const slug = nom.replace(/^SARL | Monaco$/g, '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z]+/g, '-');
     const nat = f >= 0 ? null : C.NATURES[nom.split(' ')[0]], syndic = C.SYNDICS[Math.floor(k / 5) % C.SYNDICS.length], forme = nat ? nat.forme : 'sarl';
-    const base = { nom, forme, denom: f >= 0 ? nom : { civile: nom, copropriete: `Syndicat des copropriétaires ${nom}`, sarl: nom + ' SARL', sam: nom + ' SAM', particulier: `${nom} – ${C.PROPRIETAIRES[nom]}` }[forme], court: nom.replace(/^SARL | Monaco$/g, ''), adresse: [`${r.int(2, 48)} ${r.un(C.RUES)}`, '98000 Monaco'], tel: '+377 00 00 ' + p2(r.int(10, 99)) + ' ' + p2(r.int(10, 99)),
+    const base = { nom, forme, denom: f >= 0 ? nom : { civile: nom, copropriete: `Syndicat des copropriétaires ${nom}`, sarl: nom + ' SARL', sam: nom + ' SAM', particulier: `${nom} – Propriétaire occupant` }[forme], court: nom.replace(/^SARL | Monaco$/g, ''), adresse: [`${r.int(2, 48)} ${r.un(C.RUES)}`, '98000 Monaco'], tel: '+377 00 00 ' + p2(r.int(10, 99)) + ' ' + p2(r.int(10, 99)),
       mail: `contact@${slug}.example`, site: `www.${slug}.example`, rci: `00 S ${r.int(10000, 99999)}`, tva: `FR 00 000 ${r.int(100, 999)} ${r.int(100, 999)}`, capital: r.un(['15 000', '30 000', '50 000', '150 000']),
-      contact: (r.un(C.CONTACTS), interlocuteur((f >= 0 ? 0 : C.FOURNISSEURS.length) + k)), banque: banqueDe[nom], iban: iban('pastor' + nom, banqueDe[nom]), bic: (banqueDe[nom] + 'XXXX').slice(0, 4) + 'MC00', code: (f >= 0 ? 'F' : 'C') + p2(k + 1) };
+      contact: r.un(f >= 0 ? C.CONTACTS : forme === 'copropriete' ? ['Gestionnaire de la copropriété'] : forme === 'civile' ? ['Gérance de la société'] : C.CONTACTS_CLIENT), banque: banqueDe[nom], iban: iban('pastor' + nom, banqueDe[nom]), bic: (banqueDe[nom] + 'XXXX').slice(0, 4) + 'MC00', code: (f >= 0 ? 'F' : 'C') + p2(k + 1) };
     if (forme === 'sam') base.capital = r.un(['150 000', '300 000', '600 000']);
     // Identité imprimée quand le client n'est pas inscrit au répertoire du commerce : lib/gabarits.js affiche « statut » à la place du capital et du RCI
     if (forme === 'civile') Object.assign(base, { statut: `Société civile immobilière au capital de ${base.capital} €`, registre: `Registre spécial des sociétés civiles n° 00 SC ${r.int(10000, 99999)}`, rci: null });
     if (forme === 'copropriete') Object.assign(base, { statut: `Représenté par son syndic, ${syndic[0]}`, registre: `${syndic[1]}, 98000 Monaco`, syndic: syndic[0], rci: null, tva: null, capital: null });
-    if (forme === 'particulier') Object.assign(base, { statut: C.PROPRIETAIRES[nom] + ', propriétaire occupant', registre: null, contact: C.PROPRIETAIRES[nom], rci: null, tva: null, capital: null });
+    if (forme === 'particulier') Object.assign(base, { statut: 'Propriétaire occupant', registre: null, contact: C.PROPRIETAIRES[nom], rci: null, tva: null, capital: null });
     if (f >= 0) return { ...base, style: C.FOURNISSEURS[f] };
     const { ens, pic } = nat, [c1, c2] = C.PALETTES[(k * 5 + Math.floor(k / 12)) % C.PALETTES.length], [t, x] = C.TYPOS[(k * 3) % C.TYPOS.length];
     return { ...base, style: { g: C.GABARITS_CLIENT[(k * 4) % C.GABARITS_CLIENT.length], c1, c2, t, x, p: pic[Math.floor(k / 4) % pic.length], dt: r.un(['barre', 'long', 'point', 'court']), nb: r.un(['fr', 'fr', 'colle', 'apos']), lab: k % 5, ens, tag: nat.tag } };

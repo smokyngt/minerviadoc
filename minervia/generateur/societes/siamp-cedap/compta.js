@@ -8,34 +8,34 @@ const COMPTES = { SG01: { nom: 'Compte courant fournisseurs', solde: 214680.4 },
   CFM01: { nom: 'Compte encaissements Murélis et Siphoria', solde: 146930.22 }, CFM02: { nom: 'Compte frais généraux', solde: 41870.75 }, CFM03: { nom: 'Compte réserve de trésorerie', solde: 430000 },
   CMB01: { nom: 'Compte impôts et taxes', solde: 36540.9 }, CMB02: { nom: 'Compte emprunt et équipement', solde: 28310.06 }, CMB03: { nom: 'Compte carte d’entreprise', solde: 6240.33 } };
 const LIBRE = { SG: 1, CFM: 2, CMB: 3 }, compteBanque = (k) => `512${LIBRE[k.slice(0, -2)]}${k.slice(-2)}`; // SG01 → 512101, CFM02 → 512202
-const FILIALE = { nom: 'Filiale immobilière', denom: 'Filiale immobilière SARL', activite: 'Location d’ateliers et d’entrepôts équipés', adresse: ['11 voie des Ateliers', '98000 Monaco'], capital: '200 000', rci: '00 S 05812', tva: 'FR 00 000 581 200', part: 90, titres: 180000, parts: 2000, nominal: 100, gerant: 'Théo Valcluse', constituee: jour(2018, 9, 12), associes: [['SIAMP-CEDAP SAM', 1800, 90], ['Solène Marquisat', 100, 5], ['Théo Valcluse', 100, 5]], adresseLocaux: 'Bâtiment C, 11 voie des Ateliers', surface: 1150, loyerHT: 9500 };
+const FILIALE = { nom: 'Filiale immobilière', denom: 'Filiale immobilière SARL', activite: 'Location d’ateliers et d’entrepôts équipés', adresse: ['11 voie de Démonstration', '98000 Monaco'], capital: '200 000', rci: '00 S 05812', tva: 'FR 00 000 581 200', part: 90, titres: 180000, parts: 2000, nominal: 100, gerant: 'Administrateur sans délégation', constituee: jour(2018, 9, 12), associes: [['SIAMP-CEDAP SAM', 1800, 90], ['Administrateur délégué unique', 100, 5], ['Administrateur sans délégation', 100, 5]], adresseLocaux: 'Bâtiment C, 11 voie de Démonstration', surface: 1150, loyerHT: 9500 };
 
 // --- Notes de frais (les justificatifs sont dessinés dans speciaux.js)
-const FRAIS = [['Restaurant', 'LE COMPAS D’OR', 10, 38, 126, '625700'], ['Parking', 'PARC DU LEVANT', 20, 6, 28, '625100'], ['Taxi', 'TAXI ÉTOILE 00', 10, 18, 62, '625100'], ['Quincaillerie', 'QUINCAILLERIE DU TOUR', 20, 9, 64, '606300'], ['Carburant', 'GARAGE DE L’ÉCLUSE', 20, 45, 96, '606100']];
+const FRAIS = [['Restaurant', 'RESTAURANT', 10, 38, 126, '625700'], ['Parking', 'PARKING', 20, 6, 28, '625100'], ['Taxi', 'TAXI', 10, 18, 62, '625100'], ['Quincaillerie', 'QUINCAILLERIE', 20, 9, 64, '606300'], ['Carburant', 'STATION DE CARBURANT', 20, 45, 96, '606100']];
 function calculFrais(mois) { const r = rng('siamp-frais' + mois); return r.melange(FRAIS).slice(0, 4).map(([cat, ens, tva, a, b, compte]) => { const ttc = cent(r.int(a * 100, b * 100) / 100), ht = cent(ttc / (1 + tva / 100)); return { cat, ens, tva, compte, ttc, ht, mt: cent(ttc - ht), d: jour(AN, mois, r.int(2, 26)), no: r.int(1000, 9999), h: `${r.int(8, 22)}:${p2(r.int(0, 59))}`, a: r.int(-5, 5) }; }).sort((x, y) => x.d - y.d); }
 
 // --- Fournisseurs de frais généraux (hors F01 à F20) : une facture par prélèvement
 const T0 = (nom, activite, adresse, capital, rci, tva, x) => ({ nom, denom: nom, activite, adresse: [adresse, '98000 Monaco'], capital, rci, tva, tel: '+377 00 00 7' + rci.slice(-1) + ' ' + rci.slice(-2), ...x });
 const GENERAUX = {
-  energie: T0('Lumérance Énergie SAM', 'Fourniture d’électricité', '14 rue de la Citerne', '2 400 000', '00 S 03118', 'FR 00 000 311 800', { contrat: '51730' }),
-  telecom: T0('Ondelya Télécom SAM', 'Téléphonie et internet', '5 allée des Aloès', '1 200 000', '00 S 03127', 'FR 00 000 312 700', { contrat: 'TEL-80941' }),
-  carburant: T0('Garage de l’Écluse SARL', 'Carburants et entretien', '7 rue de l’Écluse', '30 000', '00 S 03209', 'FR 00 000 320 900', { contrat: 'Carte 00Y7' }),
-  peage: T0('Badgélia Mobilité SARL', 'Badges et relevés de péage', '8 traverse des Oliviers', '60 000', '00 S 03145', 'FR 00 000 314 500', { contrat: 'Badge 6038' }),
-  fournitures: T0('Papeterie des Remparts SARL', 'Fournitures de bureau', '16 montée des Remparts bleus', '20 000', '00 S 03218', 'FR 00 000 321 800', { contrat: 'Compte 1187' }),
-  logiciel: T0('Pilotec Industrie SARL', 'Logiciels de gestion de production', '3 place du Lavoir', '90 000', '00 S 03227', 'FR 00 000 322 700', { contrat: 'GP-4410' }),
-  dechets: T0('Recyclerie du Levant SARL', 'Collecte et recyclage de déchets industriels', '29 quai du Levant', '120 000', '00 S 03236', 'FR 00 000 323 600', { contrat: 'DIB-208' }),
-  controle: T0('Vérilis Contrôle SARL', 'Vérification périodique d’équipements', '9 rue des Tuiliers', '75 000', '00 S 03245', 'FR 00 000 324 500', { contrat: 'VP-0573' }),
-  assurance: T0('Assurances du Levant SAM', 'Assurances de dommages', '41 quai du Levant', '6 000 000', '00 S 03254', 'FR 00 000 325 400', { contrat: 'MRI-73150' }),
-  accidents: T0('Assurances du Levant SAM', 'Assurances de dommages', '41 quai du Levant', '6 000 000', '00 S 03254', 'FR 00 000 325 400', { contrat: 'AT-73151' }),
-  cabinet: T0('Cabinet Lorquier & Valsecca SAM', 'Société d’expertise comptable inscrite au tableau de l’Ordre des experts-comptables de la Principauté de Monaco', '12 allée des Aloès', '150 000', '00 S 05120', 'FR 00 000 512 000', { associes: ['Dany Lorquier', 'Ambre Valsecca'], mensuelHT: 1100 }),
+  energie: T0('Fournisseur d’électricité SAM', 'Fourniture d’électricité', '14 rue de Démonstration', '2 400 000', '00 S 03118', 'FR 00 000 311 800', { contrat: '51730' }),
+  telecom: T0('Opérateur de télécommunications SAM', 'Téléphonie et internet', '5 allée de Démonstration', '1 200 000', '00 S 03127', 'FR 00 000 312 700', { contrat: 'TEL-80941' }),
+  carburant: T0('Station de carburant SARL', 'Carburants et entretien', '7 rue de Démonstration', '30 000', '00 S 03209', 'FR 00 000 320 900', { contrat: 'Carte 00Y7' }),
+  peage: T0('Société de péage SARL', 'Badges et relevés de péage', '8 traverse de Démonstration', '60 000', '00 S 03145', 'FR 00 000 314 500', { contrat: 'Badge 6038' }),
+  fournitures: T0('Magasin de papeterie SARL', 'Fournitures de bureau', '16 montée de Démonstration', '20 000', '00 S 03218', 'FR 00 000 321 800', { contrat: 'Compte 1187' }),
+  logiciel: T0('Éditeur du logiciel de production SARL', 'Logiciels de gestion de production', '3 place de Démonstration', '90 000', '00 S 03227', 'FR 00 000 322 700', { contrat: 'GP-4410' }),
+  dechets: T0('Collecteur de déchets SARL', 'Collecte et recyclage de déchets industriels', '29 quai de Démonstration', '120 000', '00 S 03236', 'FR 00 000 323 600', { contrat: 'DIB-208' }),
+  controle: T0('Organisme de vérification SARL', 'Vérification périodique d’équipements', '9 rue de Démonstration', '75 000', '00 S 03245', 'FR 00 000 324 500', { contrat: 'VP-0573' }),
+  assurance: T0('Assureur de dommages SAM', 'Assurances de dommages', '41 quai de Démonstration', '6 000 000', '00 S 03254', 'FR 00 000 325 400', { contrat: 'MRI-73150' }),
+  accidents: T0('Assureur de dommages SAM', 'Assurances de dommages', '41 quai de Démonstration', '6 000 000', '00 S 03254', 'FR 00 000 325 400', { contrat: 'AT-73151' }),
+  cabinet: T0('Cabinet d’expertise comptable SAM', 'Société d’expertise comptable inscrite au tableau de l’Ordre des experts-comptables de la Principauté de Monaco', '12 allée de Démonstration', '150 000', '00 S 05120', 'FR 00 000 512 000', { associes: ['Premier associé du cabinet', 'Second associé du cabinet'], mensuelHT: 1100 }),
 };
 // Commissaires aux comptes : experts-comptables indépendants du groupe et de son cabinet
-const COMMISSAIRES = { titulaires: ['Gauthier Mazaugues', 'Noémie Tavernes'], suppleant: 'Lazare Pontevès', qualite: 'expert-comptable inscrit au tableau de l’Ordre', adresses: ['5 allée des Lauriers, 98000 Monaco', '22 rue des Tuiliers, 98000 Monaco'], nommes: jour(2025, 6, 12), exercices: [2025, 2026, 2027], mensuelHT: 650 };
+const COMMISSAIRES = { titulaires: ['Premier commissaire aux comptes', 'Second commissaire aux comptes'], suppleant: 'Commissaire aux comptes suppléant', qualite: 'expert-comptable inscrit au tableau de l’Ordre', adresses: ['5 allée de Démonstration, 98000 Monaco', '22 rue de Démonstration, 98000 Monaco'], nommes: jour(2025, 6, 12), exercices: [2025, 2026, 2027], mensuelHT: 650 };
 // Faits de société communs à toutes les pièces : ne jamais les redéfinir ailleurs
-const DIRECTION = { president: 'Aurélien Vauclair', delegue: 'Solène Marquisat', administrateurs: ['Aurélien Vauclair', 'Solène Marquisat', 'Théo Valcluse'], assemblee2025: jour(2026, 6, 11), arrete2025: jour(2026, 3, 26), arrete2026: jour(2027, 3, 24), assemblee2026: jour(2027, 6, 9), assembleeExtra: jour(2025, 12, 16) };
-const ACTIONNAIRES = [['Aurélien Vauclair', 8250, 55, '3 allée des Lauriers, 98000 Monaco', '22/05/1965'], ['Solène Marquisat', 4500, 30, '18 chemin des Aqueducs, 98000 Monaco', '09/11/1972'], ['Théo Valcluse', 1500, 10, '40 rue des Verriers, 98000 Monaco', '17/01/1980'], ['Isaure Delambre', 750, 5, '6 place du Lavoir, 98000 Monaco', '30/08/1988']].map(([nom, actions, part, domicile, naissance]) => ({ nom, actions, part, domicile, naissance }));
+const DIRECTION = { president: 'Président du conseil', delegue: 'Administrateur délégué unique', administrateurs: ['Président du conseil', 'Administrateur délégué unique', 'Administrateur sans délégation'], assemblee2025: jour(2026, 6, 11), arrete2025: jour(2026, 3, 26), arrete2026: jour(2027, 3, 24), assemblee2026: jour(2027, 6, 9), assembleeExtra: jour(2025, 12, 16) };
+const ACTIONNAIRES = [['Président du conseil', 8250, 55, '3 allée de Démonstration, 98000 Monaco', '22/05/1965'], ['Administrateur délégué unique', 4500, 30, '18 chemin de Démonstration, 98000 Monaco', '09/11/1972'], ['Administrateur sans délégation', 1500, 10, '40 rue de Démonstration, 98000 Monaco', '17/01/1980'], ['Actionnaire sans mandat', 750, 5, '6 place de Démonstration, 98000 Monaco', '30/08/1988']].map(([nom, actions, part, domicile, naissance]) => ({ nom, actions, part, domicile, naissance }));
 // Bail du bâtiment C (production et entrepôt) signé avec la filiale ; siège loué par le même bailleur dans le même bail. Eau, entretien commun et assurance de l'immeuble compris ; l'électricité est au contrat de la société.
-const SOCIETE = { constituee: jour(2009, 4, 8), actions: 15000, nominal: 100, bail: { signe: jour(2025, 12, 17), debut: jour(2026, 1, 1), fin: jour(2034, 12, 31), locaux: ['24 quai des Fondeurs (siège et bureaux, 260 m²)', 'Bâtiment C, 11 voie des Ateliers (atelier et entrepôt, 1 150 m²)'] } };
+const SOCIETE = { constituee: jour(2009, 4, 8), actions: 15000, nominal: 100, bail: { signe: jour(2025, 12, 17), debut: jour(2026, 1, 1), fin: jour(2034, 12, 31), locaux: ['24 quai de Démonstration (siège et bureaux, 260 m²)', 'Bâtiment C, 11 voie de Démonstration (atelier et entrepôt, 1 150 m²)'] } };
 // Assurance accidents du travail (loi n° 636) : taux fictif de démonstration, plus la contribution au fonds complémentaire (3 % de la prime)
 const ACCIDENTS = { taux: 3.1, fonds: 3 };
 
@@ -85,13 +85,13 @@ module.exports = function compta({ chaine, moisDe, production }) {
       add('SG03', j(15), 'PRLV CAISSES SOCIALES', `PERIODE ${prec}`, -paie(m - 1).charges, 'charges');
       add('SG03', ouvre(jour(AN, m, 28)), 'VIR REMBT NOTE DE FRAIS', `NDF-${p2(m)}-03 M ESTAGNOL`, -somme(calculFrais(m), (x) => x.ttc), 'ndf', { dc: jour(AN, m, 28) });
       add('CFM02', j(3), 'PRLV LOYER ATELIER ET SIEGE', `FILIALE IMMOBILIERE LOY-26-${p2(m)}`, -cent(FILIALE.loyerHT * 1.2), 'loyer'); add('CFM02', j(9), 'PRLV ENERGIE', `CONTRAT ${GENERAUX.energie.contrat} PERIODE ${prec}`, -v(m === 9 ? 2900 : 4300, m === 9 ? 3600 : 6400), 'energie'); add('CFM02', j(13), 'PRLV TELECOM', `CONTRAT ${GENERAUX.telecom.contrat}`, -v(228, 312), 'telecom');
-      if (m % 3 === 1) add('CFM02', j(12), 'PRLV CABINET LORQUIER VALSECCA', `HONORAIRES T${m === 1 ? '4/2025' : `${(m - 1) / 3}/2026`}`, -cent(GENERAUX.cabinet.mensuelHT * 3 * 1.2), 'honoraires');
-      if (m % 3 === 0) add('CFM02', j(22), 'PRLV RECYCLERIE DU LEVANT', `CONTRAT DIB-208 T${m / 3}`, -v(540, 980), 'dechets');
-      if (m === 5) add('CFM02', j(19), 'VIR VERILIS CONTROLE', 'VERIFICATIONS PERIODIQUES 2026', -2136, 'controle');
+      if (m % 3 === 1) add('CFM02', j(12), 'PRLV CABINET COMPTABLE', `HONORAIRES T${m === 1 ? '4/2025' : `${(m - 1) / 3}/2026`}`, -cent(GENERAUX.cabinet.mensuelHT * 3 * 1.2), 'honoraires');
+      if (m % 3 === 0) add('CFM02', j(22), 'PRLV COLLECTE DECHETS', `CONTRAT DIB-208 T${m / 3}`, -v(540, 980), 'dechets');
+      if (m === 5) add('CFM02', j(19), 'VIR ORGANISME CONTROLE', 'VERIFICATIONS PERIODIQUES 2026', -2136, 'controle');
       if (m === 1) add('SG03', j(15), 'PRLV ASSURANCE ACCIDENTS TRAVAIL', 'POLICE AT-73151 EXERCICE 2026', -accidents().total, 'accidents');
       if (m === 3) add('CFM02', j(31), 'PRLV ASSURANCE MULTIRISQUE', 'PERIODE 01/04/2026 AU 31/03/2027', -14400, 'assurance'); if (m === 7) add('CFM02', j(1), 'PRLV ABONNEMENT LOGICIEL', 'PERIODE 01/07/2026 AU 30/06/2027', -4320, 'logiciel');
       add('CMB02', j(20), `PRLV ECHEANCE PRET ${PRET.no}`, 'CAPITAL ET INTERETS', -PRET.mensualite, 'pret');
-      add('CMB03', j(18), 'CB CARBURANT', 'CARTE 00Y7', -v(94, 182), 'carburant'); add('CMB03', j(21), 'CB PEAGE', 'CARTE 00Y7', -v(14, 58), 'peage'); add('CMB03', j(10), 'CB PAPETERIE DES REMPARTS', 'CARTE 00Y7', -v(38, 214), 'fournitures');
+      add('CMB03', j(18), 'CB CARBURANT', 'CARTE 00Y7', -v(94, 182), 'carburant'); add('CMB03', j(21), 'CB PEAGE', 'CARTE 00Y7', -v(14, 58), 'peage'); add('CMB03', j(10), 'CB PAPETERIE', 'CARTE 00Y7', -v(38, 214), 'fournitures');
       if (m % 3 === 0) add('CFM03', finOuvre(m), 'INTERETS CREDITEURS', `T${m / 3}/2026`, v(310, 520), 'interets');
       Object.keys(COMPTES).forEach((k) => add(k, j(26), 'FRAIS TENUE DE COMPTE', '', -(k.endsWith('01') ? 24 : 14.5), 'frais')); }
     return o; });

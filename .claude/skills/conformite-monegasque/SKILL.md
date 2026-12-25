@@ -85,7 +85,7 @@ Pas de rapport : la réponse d'abord, puis une courte liste avec l'article et sa
 
 **Reçu marqué « SPÉCIMEN ».** Le contrôler comme une vraie pièce, mais dire qu'il ne peut pas justifier une écriture.
 
-**Documents de démonstration.** Ils doivent rester reconnaissables comme faux : sociétés, banques et personnes inventées, mention « SPÉCIMEN » sur chaque page, RCI et TVA commençant par `00`, IBAN à clé `00` (toujours invalide). Signaler les valeurs inventées, comme un taux d'accident du travail.
+**Documents de démonstration.** Ils doivent rester reconnaissables comme faux : noms du classeur sans logo réel, aucun nom inventé (une personne absente du classeur est désignée par sa fonction), mention « SPÉCIMEN » sur chaque page, RCI et TVA commençant par `00`, IBAN à clé `00` (toujours invalide). Signaler les valeurs inventées, comme un taux d'accident du travail.
 
 ## Pièges fréquents
 

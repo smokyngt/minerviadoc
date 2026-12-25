@@ -3,7 +3,7 @@
 const O = require('../../../lib/outils'), C = require('../catalogue'), { mentions } = require('../../../lib/gabarits');
 const { esc, date, nombre, cent, plus, jour, p2, signature, tampon, MOIS } = O;
 
-const SOC = { ...C.SOCIETE }, RAF = 'Agathe Corvalan', CPT = 'Elsa Moustiers', REV = 'Ambre Valsecca', EXP = 'Dany Lorquier';
+const SOC = { ...C.SOCIETE }, RAF = 'Agathe Corvalan', CPT = 'Elsa Moustiers', REV = 'Second associé du cabinet', EXP = 'Premier associé du cabinet';
 const st = (c1, c2, t, x) => ({ c1, c2, t, x: x || t });
 const LOG = st('#0b3d4f', '#f0b429', 'Barlow Condensed', 'IBM Plex Sans'), TAB = st('#7a4a00', '#fdeecb', 'Archivo'), SCAB = st('#5c1a33', '#c4a57b', 'Fraunces', 'Work Sans'), FORM = st('#5b3758', '#efe3ee', 'Bitter', 'DM Sans');
 const NET = st('#0a4d8c', '#27b3c9', 'Archivo', 'Inter'), LIM = st('#2f3a40', '#b7c52f', 'Oswald', 'Work Sans'), VIO = st('#4b2e83', '#f2994a', 'Space Grotesk');
@@ -103,7 +103,7 @@ const CSS = `
 const CLASSES = { 1: 'Capitaux', 2: 'Immobilisations', 3: 'Stocks', 4: 'Tiers', 5: 'Trésorerie', 6: 'Charges', 7: 'Produits' };
 
 module.exports = (M) => {
-  const K = M.compta(), CAB = { ...K.GENERAUX.cabinet, nom: 'Cabinet Lorquier & Valsecca', ordre: K.GENERAUX.cabinet.activite }, memo = {}, une = (k, f) => memo[k] || (memo[k] = f()), F = K.finMois;
+  const K = M.compta(), CAB = { ...K.GENERAUX.cabinet, nom: 'Cabinet d’expertise comptable', ordre: K.GENERAUX.cabinet.activite }, memo = {}, une = (k, f) => memo[k] || (memo[k] = f()), F = K.finMois;
   const CLES = Object.keys(K.COMPTES), nomC = (k) => `${k.slice(0, -2)} ${k.slice(-2)}`, JNL = { AN: 'À nouveaux', AC: 'Achats', VE: 'Ventes', ...Object.fromEntries(CLES.map((k) => [k, 'Banque ' + nomC(k)])), OD: 'Opérations diverses' };
   const doc = (o) => ({ css: CSS, ...o, pages: paginer(o.pages, o.pied) }), clot = (m) => `Situation au ${date(F(m), 'long')}`, AU = (m) => date(F(m));
   const T1 = 'État de rapprochement bancaire';
@@ -279,7 +279,7 @@ ${et(1, `Solde du relevé au ${AU(m)}`, `Ouverture ${fr(rel.ouverture)}, crédit
   }
 
   // ---------- Points d'attention ----------
-  const LIBF = { 'PRLV LOYER ATELIER ET SIEGE': 'loyer', 'PRLV ENERGIE': 'électricité', 'PRLV TELECOM': 'télécommunications', 'PRLV CABINET LORQUIER VALSECCA': 'honoraires du cabinet', 'PRLV RECYCLERIE DU LEVANT': 'collecte des déchets', 'VIR VERILIS CONTROLE': 'vérifications périodiques', 'PRLV ABONNEMENT LOGICIEL': 'abonnement logiciel', 'CB CARBURANT': 'carburant', 'CB PEAGE': 'péage', 'CB PAPETERIE DES REMPARTS': 'fournitures de bureau' };
+  const LIBF = { 'PRLV LOYER ATELIER ET SIEGE': 'loyer', 'PRLV ENERGIE': 'électricité', 'PRLV TELECOM': 'télécommunications', 'PRLV CABINET COMPTABLE': 'honoraires du cabinet', 'PRLV COLLECTE DECHETS': 'collecte des déchets', 'VIR ORGANISME CONTROLE': 'vérifications périodiques', 'PRLV ABONNEMENT LOGICIEL': 'abonnement logiciel', 'CB CARBURANT': 'carburant', 'CB PEAGE': 'péage', 'CB PAPETERIE': 'fournitures de bureau' };
   const points = (m) => une('pts' + m, () => { const o = [], jr = ouvre(m + 1, 5), f = F(m), add = (prio, titre, texte, montant, action, delai) => o.push({ prio, titre, texte, montant, action, delai: delai || ouvre(m + 1, 9) }), E = K.ecritures(m);
     for (const x of K.agee(m).l.filter((y) => y.retard)) { const c = x.chaine, paye = c.d.paie <= jr; add(paye ? 3 : x.retard > 10 ? 1 : 2, `${c.tiers.nom} : ${pl(x.retard, 'jour')} de retard`, `Facture ${c.no.facture}, échue le ${date(c.d.ech)}, non réglée au ${date(f)}.${c.retard && c.d.relance <= jr ? ` Relancé le ${date(c.d.relance)}.` : ''}${paye ? ` Virement reçu depuis, le ${date(c.d.paie)}.` : ''}`, x.solde, paye ? 'Rapprocher l’encaissement de la facture' : c.retard && c.d.relance <= jr ? 'Appeler le client et noter sa date de paiement' : `Prévoir une relance le ${date(c.d.relance)}`); }
     for (const c of K.avoirsAttendus(m)) add(1, `Avoir à recevoir : ${c.tiers.court}`, `Avoir demandé sur la facture ${c.no.facture}.`, c.av.tot.ttc, 'Relancer le fournisseur');

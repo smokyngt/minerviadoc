@@ -72,7 +72,7 @@ const partages = new Map();
 module.exports = (M) => {
   const K = M.compta(), P = M.production(), memo = {}, une = (k, f) => memo[k] || (memo[k] = f());
   const G = () => ({ ...M.enseigne('gros'), enseigne: '', nom: C.SOCIETE.nom, mail: 'contact@jb-pastor.example', adresse: C.SOCIETE.adresse, style: null });
-  const DEP = '33 chemin des Terrassiers', SIEGE = C.SOCIETE.adresse[0], POLES = C.ENSEIGNES, coulP = (g) => POLES[g].c1, F = (code) => M.tiers(M.nomsF[+code.slice(1) - 1]), dernier = (m) => avantOuvre(K.finMois(m));
+  const DEP = '33 chemin de Démonstration', SIEGE = C.SOCIETE.adresse[0], POLES = C.ENSEIGNES, coulP = (g) => POLES[g].c1, F = (code) => M.tiers(M.nomsF[+code.slice(1) - 1]), dernier = (m) => avantOuvre(K.finMois(m));
   const PR = { 'SABLE LAVE 0/4': 'Sable lavé 0/4', 'GRAVIER 6/16': 'Gravier 6/16', 'TOUT-VENANT 0/31': 'Tout-venant 0/31' }, mat = (x) => `<b>${x.ref}</b> ${esc(PR[x.des] || x.des)}`;
 
   // ---------------------------------------------------------------- Ordres : un ouvrier par métier, remplacé pendant ses congés

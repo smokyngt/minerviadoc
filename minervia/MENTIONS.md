@@ -127,7 +127,7 @@ Le RCI (`00 S 00000`) et la TVA (`FR 00 000 000 000`) respectent la forme observ
 - **Registre des déchets et preuves de conformité :** forme légale et preuves exigées dans les pays de vente à confirmer.
 - **Fiches de données de sécurité :** contenu inventé, à ne jamais utiliser comme consigne de sécurité.
 
-## Particularités de J.B. Pastor & Fils (Bastérane & Fils, bâtiment)
+## Particularités de J.B. Pastor & Fils (bâtiment)
 
 « Lu » : dans le Code des taxes fourni. « Extrait » : vu dans un résultat de recherche seulement, à valider.
 

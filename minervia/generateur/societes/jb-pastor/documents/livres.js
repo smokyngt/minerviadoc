@@ -2,7 +2,7 @@
 // décembre 2025, documentation des contrôles de facturation. Montants du moteur (compta.js) ; chaque total est comparé à la balance.
 const O = require('../../../lib/outils'), C = require('../catalogue'), { mentions } = require('../../../lib/gabarits');
 const { esc, date, nombre, cent, plus, jour, ouvre, p2, signature, tampon, MOIS } = O;
-const G = { ...C.SOCIETE }, REV = 'Ambre Valsecca', ENCRE = '#26407f', ADR = G.adresse.map(esc).join(', ');
+const G = { ...C.SOCIETE }, REV = 'Second associé du cabinet', ENCRE = '#26407f', ADR = G.adresse.map(esc).join(', ');
 const F = (x) => nombre(x), E0 = (x) => nombre(x, 'fr', 0), eur = (x) => F(x) + '\u00a0€', V = (x) => (x ? F(x) : ''), som = (l, f) => cent(l.reduce((s, x) => s + f(x), 0)), maj = (s) => s[0].toUpperCase() + s.slice(1), long = (d) => date(d, 'long'), sg = (x) => (x > 0 ? '+' : '') + F(x), pl = (n, s, p) => `${n} ${n > 1 ? p || s + 's' : s}`;
 const exact = (a, b, quoi) => { if (Math.abs(a - b) > 0.004) throw new Error(`${quoi} : ${a} au lieu de ${b}`); return a; };
 // Tableau : colonnes « Titre|classe|largeur » ; ligne = cellules, ou { k: classe, c: cellules } ; cellule fusionnée = { s, v }

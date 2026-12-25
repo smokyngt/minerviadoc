@@ -3,7 +3,7 @@
 const O = require('../../../lib/outils'), C = require('../catalogue'), { mentions } = require('../../../lib/gabarits');
 const { esc, date, nombre, cent, plus, jour, p2, signature, tampon, MOIS } = O;
 
-const SOC = { ...C.SOCIETE }, REV = 'Ambre Valsecca', EXP = 'Dany Lorquier', DEL = 'Odile Bastérane', ENCRE = '#26407f';
+const SOC = { ...C.SOCIETE }, REV = 'Second associé du cabinet', EXP = 'Premier associé du cabinet', DEL = 'Administrateur délégué unique', ENCRE = '#26407f';
 const st = (c1, c2, t, x) => ({ c1, c2, t, x: x || t });
 const fr = (x) => nombre(x), vide = (x) => (x ? fr(x) : ''), sg = (x) => (x > 0 ? '+' : '') + fr(x), eur = (x) => fr(x) + '\u00a0€', e0 = (x) => nombre(x, 'fr', 0), Maj = (s) => s[0].toUpperCase() + s.slice(1);
 const pl = (n, s, p) => `${n} ${n > 1 ? p || s + 's' : s}`, som = (l, f) => cent(l.reduce((s, x) => s + f(x), 0));
@@ -79,7 +79,7 @@ const CLASSES = { 1: 'Capitaux', 2: 'Immobilisations', 3: 'Stocks', 4: 'Tiers', 
 const POLE = { gros: 'Gros œuvre', second: 'Rénovation intérieure', prefa: 'Préfabrication béton', metal: 'Métallerie' };
 
 module.exports = (M) => {
-  const K = M.compta(), CAB = { ...K.GENERAUX.cabinet, nom: 'Cabinet Lorquier & Valsecca', ordre: K.GENERAUX.cabinet.activite }, memo = {}, une = (k, f) => memo[k] || (memo[k] = f()), F = K.finMois;
+  const K = M.compta(), CAB = { ...K.GENERAUX.cabinet, nom: 'Cabinet d’expertise comptable', ordre: K.GENERAUX.cabinet.activite }, memo = {}, une = (k, f) => memo[k] || (memo[k] = f()), F = K.finMois;
   const CLES = Object.keys(K.COMPTES), nomC = (k) => `${k.slice(0, -2)} ${k.slice(-2)}`, JNL = { AN: 'À nouveaux', AC: 'Achats', VE: 'Ventes', ...Object.fromEntries(CLES.map((k) => [k, 'Banque ' + nomC(k)])), OD: 'Opérations diverses' };
   const doc = ({ pied, pages, ...o }) => ({ css: CSS, chaine: null, ...o, pages: pages.map((x, i) => (x.includes('{PIED}') ? x.replace('{PIED}', pf(pied, i, pages.length)) : x + pf(pied, i, pages.length))) });
   const pf = (p, i, n) => `<div class="pf"><span>${p}</span><span>Page ${i + 1}/${n}</span></div>`, AU = (m) => date(F(m)), LE = (m) => date(F(m), 'long');

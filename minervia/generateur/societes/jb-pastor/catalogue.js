@@ -3,9 +3,9 @@
 const SOCIETE = {
   nomDossier: 'jb-pastor',           // nom du dossier de travail
   nom: 'J.B. Pastor & Fils',           // nom affiché sur les documents, celui du classeur
-  adresse: ['9 rue des Carriers', '98000 Monaco'],
+  adresse: ['9 rue de Démonstration', '98000 Monaco'],
   forme: 'SAM', capital: '900 000', rci: '00 S 06418', tva: 'FR 00 000 641 800',
-  code: 'BAS', marque: 'Pôle', atelier: ['Dépôt et ateliers', '33 chemin des Terrassiers', '98000 Monaco'], styleDefaut: 'gros', interdits: 'Bastérane & Fils|Bastérane Immobilier|BNP Paribas|Indosuez|Crédit Agricole|Girandole|Sirocane|CEDAP',
+  code: 'BAS', tournures: true, marque: 'Pôle', atelier: ['Dépôt et ateliers', '33 chemin de Démonstration', '98000 Monaco'], styleDefaut: 'gros', interdits: 'Bastérane|Nérée|Fauvergue|Lorquier|Mutualis|Vérilis',
   comptePaiement: { banque: 'BNP', graine: 'pastor-BNP01' },
   frais: { salarie: 'Bastien Olmière', service: 'travaux', responsable: 'Héloïse Castérou', no: '03', libelles: { Carburant: 'PLEIN FOURGON', Parking: 'PARKING CHANTIER' } },
   expedition: 'Déchargement au chariot ou à la grue auxiliaire. Garder les éléments en béton debout et calés. Ne pas sangler sur les arêtes. Compter les pièces avant de signer.',
@@ -15,10 +15,10 @@ const NOMS = { BDC: 'Bon de commande', BDL: 'Bon de livraison', BDS: 'Bon de ser
 
 // Les quatre pôles : gros et second (travaux chez le client), prefa et metal (éléments fabriqués puis livrés)
 const ENSEIGNES = {
-  gros:  { nom: 'Gros œuvre', tag: 'Maçonnerie, façades et étanchéité', g: 'ossature', bl: 'ossature', c1: '#7a2e1d', c2: '#e3a857', t: 'Barlow Condensed', x: 'Work Sans', p: 'brique', dt: 'barre', nb: 'fr', lab: 3, adr: ['9 rue des Carriers', '98000 Monaco'] },
-  second: { nom: 'Rénovation intérieure', tag: 'Cloisons, revêtements et salles de bains', g: 'fiche', bl: 'fiche', c1: '#2d4739', c2: '#d8c3a5', t: 'Fraunces', x: 'DM Sans', p: 'rouleau', dt: 'long', nb: 'fr', lab: 0, adr: ['9 rue des Carriers', '98000 Monaco'] },
-  prefa: { nom: 'Préfabrication béton', tag: 'Éléments en béton pour façades et jardins', g: 'cartouche', bl: 'listing', c1: '#3b3f46', c2: '#b8b2a7', t: 'Archivo', x: 'IBM Plex Sans', p: 'dalle', dt: 'point', nb: 'fr', lab: 1, adr: ['33 chemin des Terrassiers', '98000 Monaco'] },
-  metal: { nom: 'Métallerie', tag: 'Garde-corps, grilles et portes en acier', g: 'circuit', bl: 'bordereau', c1: '#1f3a5f', c2: '#e4572e', t: 'Oswald', x: 'Inter', p: 'enclume', dt: 'tiret', nb: 'fr', lab: 4, adr: ['33 chemin des Terrassiers', '98000 Monaco'] },
+  gros:  { nom: 'Gros œuvre', tag: 'Maçonnerie, façades et étanchéité', g: 'ossature', bl: 'ossature', c1: '#7a2e1d', c2: '#e3a857', t: 'Barlow Condensed', x: 'Work Sans', p: 'brique', dt: 'barre', nb: 'fr', lab: 3, adr: ['9 rue de Démonstration', '98000 Monaco'] },
+  second: { nom: 'Rénovation intérieure', tag: 'Cloisons, revêtements et salles de bains', g: 'fiche', bl: 'fiche', c1: '#2d4739', c2: '#d8c3a5', t: 'Fraunces', x: 'DM Sans', p: 'rouleau', dt: 'long', nb: 'fr', lab: 0, adr: ['9 rue de Démonstration', '98000 Monaco'] },
+  prefa: { nom: 'Préfabrication béton', tag: 'Éléments en béton pour façades et jardins', g: 'cartouche', bl: 'listing', c1: '#3b3f46', c2: '#b8b2a7', t: 'Archivo', x: 'IBM Plex Sans', p: 'dalle', dt: 'point', nb: 'fr', lab: 1, adr: ['33 chemin de Démonstration', '98000 Monaco'] },
+  metal: { nom: 'Métallerie', tag: 'Garde-corps, grilles et portes en acier', g: 'circuit', bl: 'bordereau', c1: '#1f3a5f', c2: '#e4572e', t: 'Oswald', x: 'Inter', p: 'enclume', dt: 'tiret', nb: 'fr', lab: 4, adr: ['33 chemin de Démonstration', '98000 Monaco'] },
 };
 
 // g = gabarit ; ens = pôle qui achète ; mat = la quantité achetée suit les besoins des chantiers et des ateliers (voir production.js)
@@ -90,19 +90,20 @@ const NATURES = {
   'Société': { ens: 'gros', pic: ['grue', 'cube', 'arche'], tag: 'Gestion de patrimoine immobilier', forme: 'sam' },
   Villa: { ens: 'second', pic: ['maison', 'soleil', 'feuille'], tag: 'Propriétaire occupant', forme: 'particulier' },
 };
-const PROPRIETAIRES = { 'Villa Cristalline': 'Mme Ondine Valbelle', 'Villa Houle': 'M. Tristan Escragnol', 'Villa Brisemer': 'Mme Capucine Ferragut', 'Villa Cistelle': 'M. Aubin Maravel', 'Villa Jacinthe': 'Mme Solveig Artignosc', 'Villa Dune': 'M. Joris Pélissane', 'Villa Amandine': 'Mme Bérénice Cadolive', 'Villa Vermeil': 'M. Lubin Tavernol', 'Villa Verdance': 'Mme Hermine Salernac', 'Villa Ventoline': 'M. Florian Gréolas' };
-const SYNDICS = [['Régie des Lauriers-Tins SARL', '8 montée des Remparts bleus'], ['Cabinet Aigremont Syndic SARL', '19 rue des Tuiliers'], ['Gestion Port-Clair SAM', '4 quai du Levant']];
+const PROPRIETAIRES = { 'Villa Cristalline': 'Propriétaire de la villa', 'Villa Houle': 'Propriétaire de la villa', 'Villa Brisemer': 'Propriétaire de la villa', 'Villa Cistelle': 'Propriétaire de la villa', 'Villa Jacinthe': 'Propriétaire de la villa', 'Villa Dune': 'Propriétaire de la villa', 'Villa Amandine': 'Propriétaire de la villa', 'Villa Vermeil': 'Propriétaire de la villa', 'Villa Verdance': 'Propriétaire de la villa', 'Villa Ventoline': 'Propriétaire de la villa' };
+const SYNDICS = [['Premier cabinet de syndic SARL', '8 montée de Démonstration'], ['Deuxième cabinet de syndic SARL', '19 rue de Démonstration'], ['Troisième cabinet de syndic SAM', '4 quai de Démonstration']];
 
 // Affaires de fin 2025 encore à encaisser au 1er janvier : [client, travaux, mois (0 : décembre, -1 : novembre), délai]
 const ANCIENNES = [['Résidence Mimosa', 1, -1, 60], ['SCI Jonquille', 1, 0, 30], ['Hôtel Romarin', 1, 0, 30], ['Villa Ventoline', 1, 0, 30], ['Société Immobilière Figuerol', 1, -1, 60], ['SCI Ilex', 0, 0, 30], ['Résidence Ivoire', 0, 0, 30], ['Hôtel Thym', 0, -1, 60], ['Villa Verdance', 0, 0, 60], ['Société Immobilière Calanque', 0, 0, 60]];
 
-const BANQUES = require('../groupe-giraudi/catalogue').BANQUES; // banques fictives, les mêmes pour toutes les sociétés du jeu
+const BANQUES = require('../groupe-giraudi/catalogue').BANQUES; // les mêmes pour toutes les sociétés du jeu
 const POIDS = { 'PB-APP': 22, 'PB-BOR': 14, 'PB-DAL': 14, 'PB-COU': 24, 'PB-CLA': 13, 'PB-REG': 31, 'MS-GCO': 14, 'MS-GRI': 24, 'MS-POR': 38, 'MS-MCO': 4, 'MS-PLE': 46, 'MS-CLO': 16 }; // kg par unité, sans palette
-const RUES = ['rue des Argiles', 'boulevard des Cyprès bleus', 'allée du Belvédère', 'montée des Citronniers', 'impasse du Four à chaux', 'avenue des Pins couchés', 'sentier des Gabians', 'place du Vieux Lavoir', 'chemin de la Vigie', 'rue de la Treille'];
-const CONTACTS = ['Séverin Aubagnol', 'Lila Mérindol', 'Achille Venasque', 'Judith Sospel', 'Farid Peillon', 'Coralie Bonnieux', 'Émeric Lacoste-Vial', 'Tessa Roussillon', 'Ivan Montauroux', 'Pénélope Seillans', 'Gaël Entrecasteaux', 'Nora Carcès', 'Hugues Fayol-Brun', 'Mina Tourrettes'];
-const PERSONNES = ['Blaise Bastérane', 'Odile Bastérane', 'Corentin Valsières', 'Héloïse Castérou', 'Bastien Olmière', 'Inès Garoube', 'Rémy Escorail', 'Noé Sabatérie'];
+const RUES = ['rue de Démonstration', 'avenue de Démonstration', 'quai de Démonstration', 'allée de Démonstration'];
+const CONTACTS = ['Responsable du compte', 'Service des ventes', 'Responsable des ventes', 'Assistant du service commercial']; // fournisseurs
+const CONTACTS_CLIENT = ['Responsable des achats', 'Responsable des approvisionnements', 'Service des achats', 'Direction de l’établissement'];
+const PERSONNES = ['Président du conseil', 'Administrateur délégué unique', 'Corentin Valsières', 'Héloïse Castérou', 'Bastien Olmière', 'Inès Garoube', 'Rémy Escorail', 'Noé Sabatérie'];
 const PALETTES = [['#1b4965', '#ffb703'], ['#5f0f40', '#fb8b24'], ['#31572c', '#ecf39e'], ['#3c1642', '#1dd3b0'], ['#8d0801', '#f4d58d'], ['#0b3954', '#ff6663'], ['#463f3a', '#e0afa0'], ['#2a4d14', '#f4a6a0'], ['#432818', '#99b898'], ['#11403f', '#f3a712'], ['#4a1942', '#c1d37f'], ['#26408b', '#c2e7d9'], ['#6f1d1b', '#bb9457']];
 const TYPOS = [['Fraunces', 'DM Sans'], ['Archivo', 'Work Sans'], ['Cormorant Garamond', 'Work Sans'], ['Space Grotesk', 'IBM Plex Sans'], ['Playfair Display', 'Inter'], ['Barlow Condensed', 'DM Sans'], ['Bitter', 'Bitter'], ['IBM Plex Mono', 'Inter'], ['Josefin Sans', 'DM Sans'], ['Oswald', 'Work Sans'], ['Libre Baskerville', 'IBM Plex Sans']];
 const GABARITS_CLIENT = ['journal', 'cartouche', 'souche', 'bento', 'fiche', 'telecopie', 'japonais', 'reglette', 'tableur', 'anneau', 'kraft', 'synthese', 'carbone', 'paysage', 'onglets', 'listing', 'caisse', 'circuit', 'bordereau', 'erp', 'ossature'];
 
-module.exports = { POIDS, SOCIETE, NOMS, ENSEIGNES, FOURNISSEURS, EQUIPEMENTS, VENTES, NOMENCLATURES, NATURES, PROPRIETAIRES, SYNDICS, ANCIENNES, BANQUES, RUES, PERSONNES, CONTACTS, PALETTES, TYPOS, GABARITS_CLIENT };
+module.exports = { POIDS, SOCIETE, NOMS, ENSEIGNES, FOURNISSEURS, EQUIPEMENTS, VENTES, NOMENCLATURES, NATURES, PROPRIETAIRES, SYNDICS, ANCIENNES, BANQUES, RUES, PERSONNES, CONTACTS, CONTACTS_CLIENT, PALETTES, TYPOS, GABARITS_CLIENT };

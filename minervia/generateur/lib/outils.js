@@ -113,4 +113,19 @@ const PICTO = {
 };
 const picto = (n, t = 40, c = 'currentColor') => `<svg class="picto" viewBox="0 0 48 48" width="${t}" height="${t}" fill="currentColor" style="color:${c}">${PICTO[n] || PICTO.losange}</svg>`;
 
-module.exports = { estOuvre, hash, rng, cent, esc, MOIS, p2, jour, plus, ouvre, iso, date, nombre, qte, iban, codeBarres, qr, signature, tampon, picto };
+// Personnes désignées par leur fonction : évite « Président du conseil, président » et « par Administrateur délégué ». Activé par SOCIETE.tournures
+const BAL = '((?:\\s|<[^>]*>)*)', TOURNURES = [
+  [`(Président du conseil)${BAL},\\s*président(?: délégué)?(?![\\wà-ÿ])`, '$1$2'],
+  [`(Administrateur délégué unique)${BAL},?${BAL}(?:en qualité d’)?administrat(?:eur délégué|rice déléguée)(?![\\wà-ÿ])`, '$1$2$3'],
+  [`(Gérant de la filiale)${BAL},\\s*gérant(?![\\wà-ÿ])`, '$1$2'], [`(Administrateur sans délégation)${BAL},\\s*gérant(?![\\wà-ÿ])`, 'Gérant de la filiale$2'],
+  [`((?:Premier|Second) associé du cabinet)${BAL},\\s*associée?(?![\\wà-ÿ])`, '$1$2'],
+  [`(?<![\\wà-ÿ])([Pp]ar|[Pp]our|[Aa]vec|et|que)(\\s(?:<b>)?)Président du conseil`, '$1$2le président du conseil'], [`(?<![\\wà-ÿ])([Pp]ar|[Pp]our|[Aa]vec|et|que)(\\s(?:<b>)?)Administrateur délégué unique`, '$1$2l’administrateur délégué'],
+  [`(?<![\\wà-ÿ])([Pp]ar|[Pp]our|[Aa]vec|et|que)(\\s(?:<b>)?)Administrateur sans délégation`, '$1$2l’administrateur sans délégation'], [`(?<![\\wà-ÿ])([Pp]ar|[Pp]our|[Aa]vec|et|que)(\\s(?:<b>)?)(Premier|Second) associé`, (_, a, b, c) => `${a}${b}le ${c.toLowerCase()} associé`],
+  [`d’Administrateur délégué unique`, 'de l’administrateur délégué'], [`(?<![\\wà-ÿ])(de|à) Administrateur délégué unique`, '$1 l’administrateur délégué'], [`(?<![\\wà-ÿ])de Président du conseil`, 'du président du conseil'],
+  [`Administrateur délégué unique (et l’administrateur|détient|est|a) `, 'L’administrateur délégué $1 '],
+  [`([Pp]ar\\s(?:<b>)?)Gérant de la filiale`, '$1le gérant de la filiale'], [`(Administrateur délégué unique)${BAL}, déléguée(?![\\wà-ÿ])`, '$1$2'],
+  [`Administrateur délégué unique${BAL},\\s*(détient|préside)`, 'L’administrateur délégué$1 $2'], [`Administrateur sans délégation${BAL},\\s*(détient|préside)`, 'L’administrateur sans délégation$1 $2'],
+  [`Second associé du cabinet${BAL},\\s*assure`, 'Le second associé du cabinet$1 assure'], [`, L’administrateur (délégué|sans)`, ', l’administrateur $1'],
+].map(([a, b]) => [new RegExp(a, 'g'), b]);
+const tournures = (p) => TOURNURES.reduce((s, [a, b]) => s.replace(a, b), p);
+module.exports = { tournures, estOuvre, hash, rng, cent, esc, MOIS, p2, jour, plus, ouvre, iso, date, nombre, qte, iban, codeBarres, qr, signature, tampon, picto };
