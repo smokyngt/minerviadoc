@@ -67,6 +67,15 @@ function tampon(l1, l2, coul = '#b3202a', forme = 'rect', angle = -8) {
 
 // Pictogrammes : tracés simples dans un carré de 48.
 const PICTO = {
+  brique: '<path d="M3 9h20v9H3zM26 9h19v9H26zM3 21h9v9H3zM15 21h20v9H15zM38 21h7v9h-7zM3 33h20v9H3zM26 33h19v9H26z"/>',
+  rouleau: '<path d="M6 6h30v12H6zM39 9h5v14H26v5h-4v-9h18v-6h-1zM20 29h8v15h-8z"/>',
+  dalle: '<path d="M24 5 45 16 24 27 3 16zM3 21l21 11 21-11v5L24 37 3 26zM3 31l21 11 21-11v4L24 46 3 35z"/>',
+  enclume: '<path d="M4 12h12v-2h28v5c-7 1-11 4-12 9l5 9v5H15v-5l5-9c-6 0-14-4-16-12z"/>',
+  grue: '<path d="M12 4h5v7h27v5H34v8h-3v-8H17v24h5v4H7v-4h5V16H4v-5h8zM29 24h7v7h-7z"/>',
+  maison: '<path d="M24 4 46 23h-6v21H28V31h-8v13H8V23H2z"/>',
+  echelle: '<path d="M11 3h4v7h18V3h4v42h-4v-6H15v6h-4zM15 14v6h18v-6zM15 24v6h18v-6zM15 34v1h18v-1z" fill-rule="evenodd"/>',
+  fenetre: '<path d="M6 4h36v40H6zM10 8v14h12V8zM26 8v14h12V8zM10 26v14h12V26zM26 26v14h12V26z" fill-rule="evenodd"/>',
+  marteau: '<path d="M6 8h22c6 0 10 3 13 8H28v5h-9v-5H6zM20 23h7v21h-7z"/>',
   vache: '<path d="M8 14c4 0 6 2 8 4 3-2 13-2 16 0 2-2 4-4 8-4 0 6-3 9-7 9l-2 11c-1 5-4 7-7 7s-6-2-7-7l-2-11c-4 0-7-3-7-9z"/>',
   couteau: '<path d="M6 30 34 6c6 4 8 12 4 18L22 32zM18 34l-9 9-4-4 8-8z"/>',
   flocon: '<path d="M24 4v40M7 14l34 20M41 14 7 34M24 12l-5-5M24 12l5-5M24 36l-5 5M24 36l5 5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/>',

@@ -7,6 +7,7 @@ Documents comptables **fictifs** générés pour la démo. Tout est inventé : s
 ```
 minervia/
 ├── clients/
+│   ├── jb-pastor/               même organisation, 2 664 documents
 │   ├── siamp-cedap/             même organisation, 2 713 documents
 │   └── groupe-giraudi/          2 318 documents
 │       ├── index.csv            valeurs attendues de chaque document (vérité terrain)
@@ -41,10 +42,11 @@ minervia/
 |---|---|---|---|---|---|
 | Groupe Giraudi | viande et épicerie fine | Groupe Girandole SAM | 2 318 | 1 936 | 382 |
 | SIAMP-CEDAP | mécanismes de chasse et robinetterie | Sirocane-Cédrat SAM | 2 713 | 2 184 | 529 |
+| J.B. Pastor & Fils | bâtiment : travaux, préfabrication, métallerie | Bastérane & Fils SAM | 2 664 | 1 963 | 701 |
 
-Il y a un document pour chaque ligne du classeur `Prosperify-Preparation-Demo-complet-v6.xlsx`. Les pièces ajoutées (bulletins de paie, frais généraux, livres, société, production) sont celles qu'un dossier réel contient et que la v4 ne prévoyait pas ; les onglets « Changements » du classeur en donnent la liste.
+Il y a un document pour chaque ligne du classeur `Prosperify-Preparation-Demo-complet-v7.xlsx`. Les pièces ajoutées (bulletins de paie, frais généraux, livres, société, production) sont celles qu'un dossier réel contient et que la v4 ne prévoyait pas ; les onglets « Changements » du classeur en donnent la liste.
 
-Dans chaque société, tous les chiffres viennent d'une seule comptabilité : le relevé, le rapprochement, la balance, la TVA, la paie et les comptes annuels concordent au centime. Chez SIAMP-CEDAP, les achats de matières, les ordres de fabrication, les lots et les stocks suivent aussi les ventes.
+Dans chaque société, tous les chiffres viennent d'une seule comptabilité : le relevé, le rapprochement, la balance, la TVA, la paie et les comptes annuels concordent au centime. Chez SIAMP-CEDAP, les achats de matières, les ordres de fabrication, les lots et les stocks suivent aussi les ventes. Chez J.B. Pastor & Fils, s'y ajoutent les chantiers : équipes, heures, matériaux posés et réception.
 
 Les noms de fichiers écrivent les types en toutes lettres (« Bon de commande » au lieu de « BDC »). La colonne `nom_classeur` de `index.csv` donne le nom d'origine.
 

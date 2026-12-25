@@ -126,3 +126,17 @@ Le RCI (`00 S 00000`) et la TVA (`FR 00 000 000 000`) respectent la forme observ
 - **Impôt sur les bénéfices :** la société est présentée comme non soumise, tous ses clients étant à Monaco.
 - **Registre des déchets et preuves de conformité :** forme légale et preuves exigées dans les pays de vente à confirmer.
 - **Fiches de données de sécurité :** contenu inventé, à ne jamais utiliser comme consigne de sécurité.
+
+## Particularités de J.B. Pastor & Fils (Bastérane & Fils, bâtiment)
+
+« Lu » : dans le Code des taxes fourni. « Extrait » : vu dans un résultat de recherche seulement, à valider.
+
+- **TVA à 10 % (lu, art. 56 bis) :** travaux d'amélioration ou d'entretien dans un logement achevé depuis plus de deux ans. Le client le certifie sur le devis et sur la facture, et dans une attestation séparée. Tous les autres travaux et toutes les livraisons sont à 20 %.
+- **Exigibilité (lu, art. 40, 2, c, et annexe A-64) :** les factures de travaux portent « TVA acquittée d'après les débits » ; celles des éléments livrés, non.
+- **Sous-traitance (lu, art. 62, 4 sexies) :** aucune dans ce dossier ; la règle d'autoliquidation n'est donc pas illustrée.
+- **Clients sans RCI :** syndicats de copropriété, particuliers et sociétés civiles. Leurs pièces portent leur statut, sans capital, RCI ni TVA.
+- **Congés des ouvriers (extrait) :** caisse de congés payés du bâtiment, cotisation de 21,50 % depuis 2024, période du 1er mai au 30 avril. L'indemnité inscrite sur les certificats est une estimation.
+- **Chantiers (extrait) :** arrêtés ministériels n° 2018-1116 et 2018-1117 (horaires, bruit, mois d'août), demande d'occupation de la voie publique un mois avant, carte professionnelle (arrêté n° 2013-102).
+- **Responsabilité de dix ans (extrait) :** Code civil monégasque, art. 1630, à compter de la réception. L'assurance n'est pas présentée comme obligatoire.
+- **À valider en plus :** clauses des marchés de travaux, garantie contractuelle de 24 mois, plafonds et franchises d'assurance, forme du plan de sécurité et de la demande de voie publique, impôt sur les bénéfices (société présentée comme non soumise).
+- **Approximations connues :** le poids des éléments en béton sur les bons d'expédition est plus faible que celui de leur nomenclature, et certains ordres de fabrication sont rapides pour leur quantité.
