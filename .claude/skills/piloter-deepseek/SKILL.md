@@ -110,7 +110,7 @@ python .claude/skills/piloter-deepseek/scripts/controler.py <société> --fusion
 
 Avec `--part`, chaque processus écrit son propre index ; `--fusion` les réunit. Le script vérifie ensuite qu'aucun document ne manque, que les fichiers s'ouvrent, et que numéros et montants sont bien écrits dans les PDF. Il ne lit pas les scans ni les photos : ouvre toi-même un échantillon.
 
-Une ligne « À VOIR » n'est pas toujours une faute : ouvre le document avant de juger. Référence en décembre 2026 : aucune alerte pour `jb-pastor`, 11 documents pour `siamp-cedap` et 27 pour `groupe-giraudi` (surtout « compte de résultat », numéros de relevés et factures d'exportateur).
+Une ligne « À VOIR » n'est pas toujours une faute : ouvre le document avant de juger. Référence en décembre 2026 : aucune alerte pour `jb-pastor`, aucune pour `siamp-cedap`, 12 documents pour `groupe-giraudi` et 24 pour `besins-healthcare` (relevés qui affichent le mois au lieu d'un numéro).
 
 Vérifie aussi que les autres sociétés n'ont pas changé (`git status`), et mets à jour le tableau de `minervia/README.md`.
 
