@@ -21,7 +21,7 @@ def lire(a):
     if 'SPÉCIMEN' not in t: pb.append('mention SPÉCIMEN absente')
     if r['numero'] and serre(r['numero']) not in z: pb.append('numéro absent')
     for k in ('ht', 'ttc') if r['typologie'] in ('Facture', 'Devis', 'Bon de commande', 'Avoir client', 'Avoir fournisseur') else ('ttc',):
-        if r[k] and r[k].replace('.', ',').lstrip('-') not in z and str(round(float(r[k]))) not in z: pb.append(k + ' absent')
+        if r[k] and r[k].replace('.', ',').lstrip('-') not in z and str(round(float(r[k]))) not in z and not (r['typologie'] == 'Facture d’exportateur' and serre(f'{float(r[k]):,.2f}') in z): pb.append(k + ' absent')
     return pb
 
 def main():
