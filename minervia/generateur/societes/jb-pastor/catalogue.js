@@ -106,4 +106,20 @@ const PALETTES = [['#1b4965', '#ffb703'], ['#5f0f40', '#fb8b24'], ['#31572c', '#
 const TYPOS = [['Fraunces', 'DM Sans'], ['Archivo', 'Work Sans'], ['Cormorant Garamond', 'Work Sans'], ['Space Grotesk', 'IBM Plex Sans'], ['Playfair Display', 'Inter'], ['Barlow Condensed', 'DM Sans'], ['Bitter', 'Bitter'], ['IBM Plex Mono', 'Inter'], ['Josefin Sans', 'DM Sans'], ['Oswald', 'Work Sans'], ['Libre Baskerville', 'IBM Plex Sans']];
 const GABARITS_CLIENT = ['journal', 'cartouche', 'souche', 'bento', 'fiche', 'telecopie', 'japonais', 'reglette', 'tableur', 'anneau', 'kraft', 'synthese', 'carbone', 'paysage', 'onglets', 'listing', 'caisse', 'circuit', 'bordereau', 'erp', 'ossature'];
 
-module.exports = { POIDS, SOCIETE, NOMS, ENSEIGNES, FOURNISSEURS, EQUIPEMENTS, VENTES, NOMENCLATURES, NATURES, PROPRIETAIRES, SYNDICS, ANCIENNES, BANQUES, RUES, PERSONNES, CONTACTS, CONTACTS_CLIENT, PALETTES, TYPOS, GABARITS_CLIENT };
+// Un intervenant désigné par sa fonction (ou une raison sociale générique) prend son article après une préposition :
+// « par le service des achats », « du propriétaire de la villa », « auprès de l’Assureur du bâtiment SAM »
+const ARTICLES = { 'le ': ['Gestionnaire de la copropriété', 'Propriétaire de la villa', 'Responsable des achats', 'Responsable des approvisionnements', 'Responsable du compte', 'Responsable des ventes', 'Service des achats', 'Service des ventes', 'Président du conseil', 'Cabinet d’expertise comptable', 'Premier cabinet de syndic', 'Deuxième cabinet de syndic', 'Troisième cabinet de syndic'], 'la ': ['Gérance de la société', 'Direction de l’établissement'], 'l’': ['Assistant du service commercial', 'Actionnaire sans mandat', 'Assureur du bâtiment', 'Organisme de vérification'] };
+const SOCIETES = /^(Cabinet|Premier|Deuxième|Troisième|Assureur|Organisme)/; // raisons sociales : la majuscule reste
+const nommer = (n) => (SOCIETES.test(n) ? n : n[0].toLowerCase() + n.slice(1));
+const articleDe = (n) => Object.keys(ARTICLES).find((a) => ARTICLES[a].includes(n)) || '';
+const PHRASES = Object.values(ARTICLES).flat().map((n) => [new RegExp(`(?<![\\wà-ÿ])(?:(d’)|(de|à|[Pp]ar|[Pp]our|[Aa]vec|[Cc]hez|et|que|selon)(\\s))((?:<b>)?)${n}(?![\\wà-ÿ])`, 'g'), (_, d, prep, esp, gras) => {
+  const art = articleDe(n), p = d ? 'de' : prep, contracte = art === 'le ' && (p === 'de' || p === 'à');
+  return `${contracte ? (p === 'de' ? 'du ' : 'au ') : p + (d ? ' ' : esp) + art}${gras}${nommer(n)}`; }]);
+const phrases = (h) => PHRASES.reduce((s, [re, f]) => s.replace(re, f), h).replace(/(?<![\wà-ÿ])([Dd])e (Héloïse|Inès|Ilyes)(?![\wà-ÿ])/g, '$1’$2');
+// « représentée par son responsable des achats », « par sa gérance »
+const son = (n) => (/^(Responsable|Service|Gestionnaire)/.test(n) ? 'son ' + nommer(n) : /^Gérance/.test(n) ? 'sa gérance' : /^Direction/.test(n) ? 'la ' + nommer(n) : n);
+
+// En tête de phrase : « Le propriétaire de la villa reçoit les travaux »
+const sujet = (n) => (/^(Propriétaire|Gestionnaire|Responsable|Service)/.test(n) ? 'Le ' + nommer(n) : /^(Gérance|Direction)/.test(n) ? 'La ' + nommer(n) : n);
+
+module.exports = { phrases, son, sujet, POIDS, SOCIETE, NOMS, ENSEIGNES, FOURNISSEURS, EQUIPEMENTS, VENTES, NOMENCLATURES, NATURES, PROPRIETAIRES, SYNDICS, ANCIENNES, BANQUES, RUES, PERSONNES, CONTACTS, CONTACTS_CLIENT, PALETTES, TYPOS, GABARITS_CLIENT };

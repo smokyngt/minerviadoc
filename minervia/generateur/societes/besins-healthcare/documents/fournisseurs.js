@@ -22,6 +22,8 @@ const jo = O.ouvre;
 
 // ---------- Ce que le moteur ne connaît pas : gérant, associés, métier. Personnes désignées par leur fonction.
 const personne = (i, k) => C.PERSONNES[(i * 5 + k * 3) % C.PERSONNES.length];
+// Fonction précédée de son article : « par le responsable des achats »
+const le = (x) => (/^[AEIOUÉ]/.test(x) ? 'l’' : /^Direction/.test(x) ? 'la ' : 'le ') + x.charAt(0).toLowerCase() + x.slice(1);
 const [RAF, DIRPROD, ACH, QUAL] = C.PERSONNES;
 const lots = (x) => ['Certificat et traçabilité', `Chaque livraison est accompagnée d’un certificat de conformité qui indique la référence, le numéro de lot, la quantité et les valeurs mesurées. ${x} Le numéro de lot figure sur chaque sac, carton, bidon ou sachet. Le Fournisseur garde un échantillon et les relevés de chaque lot pendant trois ans.`];
 const plan = (x) => ['Spécifications et changements', `Les produits sont fabriqués selon la spécification d’achat de l’Acheteur, à l’indice porté sur le bon de commande. ${x} Le Fournisseur ne change ni la matière, ni le procédé, ni le lieu de fabrication sans accord écrit donné sur des échantillons types. Les spécifications restent la propriété de l’Acheteur et sont rendues ou détruites à la fin du contrat.`];
@@ -184,9 +186,9 @@ module.exports = (M) => {
 ${tete(G, S, `<b style="font-size:11pt">${no}</b><br>Classeur ${t.code}, rubrique Achats`, 34)}<h1>${esc(t.court)}</h1><div class="so">${esc(t.style.tag)} · ${esc(d.m.n)}</div>
 <div class="li">${z('01', 'Identité légale', kv(jur))}${z('02', 'Contact', kv(coo) + `<p style="margin:2mm 0 0">Activité : ${esc(d.m.a)}.</p>`)}</div><div class="li">${z('03', 'Banque', kv(bq))}${z('04', 'Règlement', kv(cond))}</div>
 ${z('05', 'Articles suivis et prix de référence', catal(nb))}<div class="li">${z('06', 'Associés déclarés', associes)}${z('07', 'Pièces reçues', kv(courtes))}</div>
-<div class="car"><div class="w2"><span>Objet</span><b>Fiche fournisseur</b></div><div><span>Repère</span><b>${t.code}</b></div><div><span>Compte de charge</span><b>${d.cpt}</b></div><div class="w2 sg"><span>Établi par ${d.visaA}, le ${bar(d.fiche)}</span>${signature(d.visaA, '#1b2f7a', 104)}</div><div class="w2 sg"><span>Validé par ${d.visaF}, le ${bar(jo(plus(d.fiche, 1)))}</span>${signature(d.visaF, '#1b2f7a', 104)}</div><div class="w4"><span>Sécurité</span>${rappel}</div></div>${pied(`${no} · dossier ${t.code}`, 1, 1)}`; }
+<div class="car"><div class="w2"><span>Objet</span><b>Fiche fournisseur</b></div><div><span>Repère</span><b>${t.code}</b></div><div><span>Compte de charge</span><b>${d.cpt}</b></div><div class="w2 sg"><span>Établi par ${le(d.visaA)}, le ${bar(d.fiche)}</span>${signature(d.visaA, '#1b2f7a', 104)}</div><div class="w2 sg"><span>Validé par ${le(d.visaF)}, le ${bar(jo(plus(d.fiche, 1)))}</span>${signature(d.visaF, '#1b2f7a', 104)}</div><div class="w4"><span>Sécurité</span>${rappel}</div></div>${pied(`${no} · dossier ${t.code}`, 1, 1)}`; }
     else if (v === 1) { cl = 'fo f-ecr dn'; pg = `<div class="bar"><div><h1>${esc(t.denom)}</h1>Code ${t.code} · Statut actif · Fournisseur depuis ${d.depuis}</div><div style="text-align:right"><b>${esc(G.court)}</b>${mentions(G)}</div></div><div class="ong"><span class="on">Fiche fournisseur</span><span>Achats</span><span>Règlements</span><span>Pièces jointes</span></div><main>
-<div style="display:flex;justify-content:space-between"><b>Fiche n° ${no}</b><span>Mise à jour le ${bar(d.fiche)} par ${esc(d.visaA)}</span></div>
+<div style="display:flex;justify-content:space-between"><b>Fiche n° ${no}</b><span>Mise à jour le ${bar(d.fiche)} par ${esc(le(d.visaA))}</span></div>
 <div class="li"><div class="pan"><h4>Données légales</h4>${kv(jur.slice(1))}</div><div class="pan"><h4>Coordonnées</h4>${kv(coo)}<h4 style="margin-top:3mm">Règlement</h4>${kv(cond)}</div></div>
 <div class="li"><div class="pan"><h4>Banque</h4>${kv(bq)}</div><div class="pan"><h4>Comptabilité</h4>${kv(compta)}</div></div>
 <div class="pan"><h4>Articles suivis</h4>${catal(nb)}</div>

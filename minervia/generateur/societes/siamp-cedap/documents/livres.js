@@ -37,7 +37,7 @@ module.exports = (M) => {
 
   /* ------------------------------------------------- Livre-journal ------------------------------------------------- */
   const NJ = { AN: 'À nouveaux', AC: 'Achats', VE: 'Ventes', ...Object.fromEntries(CLES.map((c) => [c, 'Banque ' + nc(c)])), OD: 'Op. diverses' };
-  const court = (s) => s.replace('VIR SEPA EMIS', 'Virement à').replace('VIR SEPA RECU', 'Virement de').replace(/ VIR26\d+$/, '').replace(/ (REF|MOTIF) /, ', ').replace(/^PRLV /, 'Prélèvement ').replace('VIR INTERNE EMIS VERS COMPTE', 'Virement interne vers').replace('VIR INTERNE RECU DU COMPTE', 'Virement interne du').replace('DIRECTION DES SERVICES FISCAUX', 'Services fiscaux');
+  const court = (s) => s.replace('VIR SEPA EMIS', 'Virement à').replace('VIR SEPA RECU', 'Virement de').replace(/ VIR26\d+$/, '').replace(/ (REF|MOTIF) /, ', ').replace(/^PRLV /, 'Prélèvement ').replace(/ EXERCICE (?=\d{4}$)/, ' ').replace('VIR INTERNE EMIS VERS COMPTE', 'Virement interne vers').replace('VIR INTERNE RECU DU COMPTE', 'Virement interne du').replace('DIRECTION DES SERVICES FISCAUX', 'Services fiscaux');
   D['Livre-journal'] = () => { const J = K.journal(), no = 'LJ-2026', CAP = 55, deb = (e) => som(e.l, (x) => x.debit), JN = Object.keys(NJ), cols = [{ h: [], n: 0 }]; let cum = 0;
     const der = () => cols[cols.length - 1], met = (h, k) => { if (der().n + k > CAP) cols.push({ h: [], n: 0, av: cum }); der().h.push(h); der().n += k; };
     for (let m = 1; m <= 12; m++) { const E = K.ecritures(m); if (der().n + 8 > CAP) cols.push({ h: [], n: 0, av: cum }); met(`<div class="ms">${maj(MOIS[m - 1])} 2026</div>`, 1.7);

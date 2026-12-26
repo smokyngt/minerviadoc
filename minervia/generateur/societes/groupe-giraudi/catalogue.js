@@ -103,4 +103,11 @@ const PALETTES = [['#7b2d26', '#e0a458'], ['#22577a', '#57cc99'], ['#3c1642', '#
 const TYPOS = [['Inter', 'Inter'], ['Playfair Display', 'Work Sans'], ['Oswald', 'DM Sans'], ['Bitter', 'Bitter'], ['Space Grotesk', 'IBM Plex Sans'], ['Josefin Sans', 'Josefin Sans'], ['Fraunces', 'DM Sans'], ['Barlow Condensed', 'Archivo'], ['Libre Baskerville', 'Libre Baskerville'], ['IBM Plex Mono', 'IBM Plex Mono'], ['Abril Fatface', 'Work Sans']];
 const GABARITS_CLIENT = ['suisse', 'lateral', 'erp', 'galerie', 'carnet', 'diagonale', 'cartes', 'artisan', 'bandeau', 'plan', 'etal', 'lettre', 'kraft', 'bulle', 'affiche', 'domaine', 'matrice'];
 
-module.exports = { conserver, POIDS, SOCIETE, NOMS, ENSEIGNES, FOURNISSEURS, VENTES, NATURES, BANQUES, RUES, PERSONNES, CONTACTS, CONTACTS_CLIENT, PALETTES, TYPOS, GABARITS_CLIENT };
+// Dans une phrase, une personne désignée par sa fonction prend son article (« le responsable des achats ») ; un nom de personne reste tel quel
+const lArticle = (q) => (/^(Responsable|Service|Direction|Comptable|Technicien|Président|Gérant|Administrateur|Actionnaire)/.test(q) ? (q[0] === 'A' ? 'l’' : /^Direction/.test(q) ? 'la ' : 'le ') + q[0].toLowerCase() + q.slice(1) : q);
+const auNomDe = (q) => lArticle(q).replace(/^le /, 'au ').replace(/^(?=la |l’)/, 'à ');
+const deLa = (q) => lArticle(q).replace(/^le /, 'du ').replace(/^(?=la |l’)/, 'de ');
+// « de Ubac » s’écrit « d’Ubac »
+const de = (x) => (/^[AEIOUYÀÂÉÈÊÎÔ]/.test(x) ? 'd’' : 'de ') + x;
+
+module.exports = { lArticle, auNomDe, deLa, de, conserver, POIDS, SOCIETE, NOMS, ENSEIGNES, FOURNISSEURS, VENTES, NATURES, BANQUES, RUES, PERSONNES, CONTACTS, CONTACTS_CLIENT, PALETTES, TYPOS, GABARITS_CLIENT };

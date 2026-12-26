@@ -29,10 +29,12 @@ module.exports = function modele(lignes) {
     const m = l.typologie === 'Facture' && l.nom.match(/^(\d\d)-2026-Facture ([FC]\d+)-/); if (m) moisDe[m[2]] = { mois: +m[1], tiers: l.tiers };
   }
 
+  let coord = null; // adresse et téléphone propres à chaque tiers
   function tiers(nom) {
+    coord = coord || O.coordonneesUniques([...nomsF, ...nomsC], 'mim-tiers', C.RUES, __dirname);
     const f = nomsF.indexOf(nom), k = f >= 0 ? f : nomsC.indexOf(nom), r = rng('mim-tiers' + nom);
     const slug = nom.replace(/^SARL | Monaco$/g, '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z]+/g, '-');
-    const base = { nom, denom: nom, court: nom.replace(/^SARL | Monaco$/g, ''), adresse: [`${r.int(2, 48)} ${r.un(C.RUES)}`, '98000 Monaco'], tel: '+377 00 00 ' + p2(r.int(10, 99)) + ' ' + p2(r.int(10, 99)),
+    const base = { nom, denom: nom, court: nom.replace(/^SARL | Monaco$/g, ''), adresse: [`${r.int(2, 48)} ${r.un(C.RUES)}`, '98000 Monaco'], tel: '+377 00 00 ' + p2(r.int(10, 99)) + ' ' + p2(r.int(10, 99)), ...(coord[nom] && { adresse: [coord[nom].adresse, '98000 Monaco'], tel: coord[nom].tel }),
       mail: `contact@${slug}.example`, site: `www.${slug}.example`, rci: `00 S ${r.int(10000, 99999)}`, tva: `FR 00 000 ${r.int(100, 999)} ${r.int(100, 999)}`, capital: r.un(['15 000', '30 000', '50 000', '150 000']),
       contact: r.un(f >= 0 ? C.CONTACTS : C.CONTACTS_CLIENT), banque: banqueDe[nom], iban: iban('mim' + nom, banqueDe[nom]), bic: (banqueDe[nom] + 'XXXX').slice(0, 4) + 'MC00', code: (f >= 0 ? 'F' : 'C') + p2(k + 1) };
     if (f >= 0) return { ...base, style: C.FOURNISSEURS[f] };
@@ -91,6 +93,8 @@ module.exports = function modele(lignes) {
   const lieu = (c, ach) => (c.achat ? [C.SOCIETE.nom, ...C.SOCIETE.atelier] : [ach.nom, ...ach.adresse]).join(', '); // une vente est livrée chez le client ; // tous les achats arrivent à l'entrepôt
   const brut = (c) => { const net = c.L.reduce((s, l) => s + l.q * C.POIDS[l.ref], 0), palettes = Math.max(1, Math.ceil(net / 320)), colis = c.L.reduce((s, l) => s + Math.ceil(l.q / (C.POIDS[l.ref] > 5 ? 1 : C.POIDS[l.ref] > 1 ? 10 : 50)), 0); return { palettes, colis, poids: Math.ceil((net + palettes * 22) * 10) / 10 }; };
   const froid = (c) => [...new Set(c.L.map((l) => C.FROID[l.ref]).filter(Boolean))].sort().join(' et '); // température de transport du frais et du surgelé
+  // Un contact désigné par sa fonction prend l'article
+  const le = (x) => (/^(Responsable|Service)/.test(x) ? 'le ' : /^Direction/.test(x) ? 'la ' : /^Assistant/.test(x) ? 'l’' : '') + x[0].toLowerCase() + x.slice(1);
   const PRIX = ['ref', 'des', 'q', 'un', 'pu', 'tva', 'ht'];
   function commercial(typ, c) {
     const F = c.tiers, G = c.ens, o = (emet, dest, style, x) => ({ genre: 'commercial', typ, em: emet, de: { ...dest, nom: dest.denom, adresse: dest.enseigne ? [dest.enseigne, ...dest.adresse] : dest.adresse, tvaVisible: /^(Facture|Avoir)/.test(typ) }, s: style, lab: LIBELLES[style.lab], lignes: c.L, cols: PRIX, tot: c.tot, chaine: c, encarts: [], signe: [], ...x });
@@ -99,7 +103,7 @@ module.exports = function modele(lignes) {
     const cond = `Paiement à ${c.delai} jours par virement.`;
     switch (typ) {
       case 'Devis': return o(vend, ach, vend.style, { titre: 'Devis', no: c.no.devis, date: c.d.devis, meta: [['Valable jusqu’au', plus(c.d.devis, 30)], ['Votre contact', vend.contact]], note: `${cond} Prix fermes pendant 30 jours.`, signe: ['Bon pour accord, date et signature'], encarts: [['Conditions', c.service ? 'Intervention sous 5 jours ouvrés après accord. Toute prestation ajoutée fait l’objet d’un nouveau devis.' : 'Livraison comprise à Monaco. Délai de 8 jours ouvrés après accord, selon stock. Quantités arrondies au conditionnement.']] });
-      case 'BDC': return o(ach, vend, ach.style, { titre: 'Bon de commande', no: c.no.bdc, date: c.d.bdc, meta: [['Suivant devis', c.no.devis], [ferme(c) ? 'Livraison souhaitée' : 'Exécution souhaitée', c.d.bl]], note: `${cond} Merci de rappeler le numéro de commande sur vos documents.`, encarts: [[ferme(c) ? 'Lieu de livraison' : 'Lieu d’exécution', lieu(c, ach)]], signe: ['Validé par ' + ach.contact], paraphe: ach.contact, destTitre: 'Fournisseur' });
+      case 'BDC': return o(ach, vend, ach.style, { titre: 'Bon de commande', no: c.no.bdc, date: c.d.bdc, meta: [['Suivant devis', c.no.devis], [ferme(c) ? 'Livraison souhaitée' : 'Exécution souhaitée', c.d.bl]], note: `${cond} Merci de rappeler le numéro de commande sur vos documents.`, encarts: [[ferme(c) ? 'Lieu de livraison' : 'Lieu d’exécution', lieu(c, ach)]], signe: ['Validé par ' + le(ach.contact)], paraphe: ach.contact, destTitre: 'Fournisseur' });
       case 'BDL': { const st = { ...vend.style, g: vend.style.bl || vend.style.g };
         return o(vend, ach, st, { titre: 'Bon de livraison', no: c.no.bl, date: c.d.bl, tot: null, cols: ['ref', 'des', 'q', 'un', 'lot'], meta: [['Commande', c.no.bdc], ['Expédié le', c.d.bl], ['Tournée', 'T' + (1 + c.n % 6)], ...(froid(c) ? [['Température', froid(c)]] : [])], encarts: c.achat ? [['Lieu de livraison', lieu(c, ach)]] : [['Traçabilité', 'Le numéro de lot figure sur chaque carton. Le garder avec ce bon pour toute réclamation ou tout rappel de lot.']], note: 'Réserves à noter sur ce bon au moment de la livraison.', signe: ['Livreur', 'Réception, nom et cachet'], paraphe: vend.contact, paraphe2: ach.contact, tampon: ['Reçu', O.date(c.d.bl)], bl: true }); }
       case 'BDS': return o(vend, ach, vend.style, { titre: 'Bon de service', no: c.no.bl.replace('BL', 'BS'), date: c.d.bl, tot: null, cols: ['ref', 'des', 'q', 'un', 'fait'], meta: [['Commande', c.no.bdc], ['Intervenant', vend.contact], ['Horaires', `${8 + c.n % 3} h 00 – ${15 + c.n % 4} h 30`]], encarts: [['Lieu d’exécution', lieu(c, ach)], ['Observations', 'Prestation réalisée conformément à la commande. Aucune réserve du client.']], signe: ['Intervenant', 'Client, service fait'], paraphe: vend.contact, paraphe2: ach.contact, bl: true });

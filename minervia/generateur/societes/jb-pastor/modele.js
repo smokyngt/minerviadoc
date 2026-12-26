@@ -30,11 +30,13 @@ module.exports = function modele(lignes) {
     const m = l.typologie === 'Facture' && l.nom.match(/^(\d\d)-2026-Facture ([FC]\d+)-/); if (m) moisDe[m[2]] = { mois: +m[1], tiers: l.tiers };
   }
 
+  let coord = null; // adresse et téléphone propres à chaque tiers
   function tiers(nom) {
+    coord = coord || O.coordonneesUniques([...nomsF, ...nomsC], 'pastor-tiers', C.RUES, __dirname);
     const f = nomsF.indexOf(nom), k = f >= 0 ? f : nomsC.indexOf(nom), r = rng('pastor-tiers' + nom);
     const slug = nom.replace(/^SARL | Monaco$/g, '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z]+/g, '-');
     const nat = f >= 0 ? null : C.NATURES[nom.split(' ')[0]], syndic = C.SYNDICS[Math.floor(k / 5) % C.SYNDICS.length], forme = nat ? nat.forme : 'sarl';
-    const base = { nom, forme, denom: f >= 0 ? nom : { civile: nom, copropriete: `Syndicat des copropriétaires ${nom}`, sarl: nom + ' SARL', sam: nom + ' SAM', particulier: `${nom} – Propriétaire occupant` }[forme], court: nom.replace(/^SARL | Monaco$/g, ''), adresse: [`${r.int(2, 48)} ${r.un(C.RUES)}`, '98000 Monaco'], tel: '+377 00 00 ' + p2(r.int(10, 99)) + ' ' + p2(r.int(10, 99)),
+    const base = { nom, forme, denom: f >= 0 ? nom : { civile: nom, copropriete: `Syndicat des copropriétaires ${nom}`, sarl: nom + ' SARL', sam: nom + ' SAM', particulier: `${nom} – Propriétaire occupant` }[forme], court: nom.replace(/^SARL | Monaco$/g, ''), adresse: [`${r.int(2, 48)} ${r.un(C.RUES)}`, '98000 Monaco'], tel: '+377 00 00 ' + p2(r.int(10, 99)) + ' ' + p2(r.int(10, 99)), ...(coord[nom] && { adresse: [coord[nom].adresse, '98000 Monaco'], tel: coord[nom].tel }),
       mail: `contact@${slug}.example`, site: `www.${slug}.example`, rci: `00 S ${r.int(10000, 99999)}`, tva: `FR 00 000 ${r.int(100, 999)} ${r.int(100, 999)}`, capital: r.un(['15 000', '30 000', '50 000', '150 000']),
       contact: r.un(f >= 0 ? C.CONTACTS : forme === 'copropriete' ? ['Gestionnaire de la copropriété'] : forme === 'civile' ? ['Gérance de la société'] : C.CONTACTS_CLIENT), banque: banqueDe[nom], iban: iban('pastor' + nom, banqueDe[nom]), bic: (banqueDe[nom] + 'XXXX').slice(0, 4) + 'MC00', code: (f >= 0 ? 'F' : 'C') + p2(k + 1) };
     if (forme === 'sam') base.capital = r.un(['150 000', '300 000', '600 000']);
@@ -144,7 +146,7 @@ module.exports = function modele(lignes) {
   let libres = null; const dossierDocs = require('path').join(__dirname, 'documents');
   const charger = () => { if (libres) return; libres = {}; for (const f of require('fs').readdirSync(dossierDocs).filter((x) => x.endsWith('.js')).sort()) try { Object.assign(libres, require('./documents/' + f)(api)); } catch (e) { console.error(`Famille ${f} ignorée : ${e.message}`); } };
   function construire(l) {
-    charger(); const f = libres[l.typologie]; if (f) { const n = l.nom.match(/ ([FC]\d{3})-/), t = l.nom.match(/^T(\d)-/), mm = l.nom.match(/^(\d\d)-2026/); const d = f(l, { mois: mm ? +mm[1] : null, trimestre: t ? +t[1] : null, chaine: n && moisDe[n[1]] ? chaine(n[1]) : null, tiers: l.dossier === 'Interne' ? null : tiers(l.tiers) }); return d && (d.genre ? d : { genre: 'libre', ...d, typ: l.typologie }); }
+    charger(); const f = libres[l.typologie]; if (f) { const n = l.nom.match(/ ([FC]\d{3})-/), t = l.nom.match(/^T(\d)-/), mm = l.nom.match(/^(\d\d)-2026/); const d = f(l, { mois: mm ? +mm[1] : null, trimestre: t ? +t[1] : null, chaine: n && moisDe[n[1]] ? chaine(n[1]) : null, tiers: l.dossier === 'Interne' ? null : tiers(l.tiers) }); if (d && d.pages) d.pages = d.pages.map(C.phrases); return d && (d.genre ? d : { genre: 'libre', ...d, typ: l.typologie }); }
     if (l.typologie === 'Facture de l’exercice précédent') { const c = K().anciennes.find((x) => l.nom.includes(x.no.facture)); return { ...commercial('Facture', c), typ: 'Facture' }; }
     const m = l.nom.match(/ ([FC]\d{3})-/);
     if (m && moisDe[m[1]]) return commercial(l.typologie, chaine(m[1]));

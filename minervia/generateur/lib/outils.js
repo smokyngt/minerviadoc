@@ -50,9 +50,21 @@ function qr(g, t = 78) { // motif décoratif, non lisible par un lecteur
   for (const [x, y] of [[0, 0], [n - 7, 0], [0, n - 7]]) o += `<path d="M${x} ${y}h7v7h-7zM${x + 1} ${y + 1}v5h5v-5z" fill-rule="evenodd"/><rect x="${x + 2}" y="${y + 2}" width="3" height="3"/>`;
   return `<svg class="qr" viewBox="0 0 ${n} ${n}" width="${t}" height="${t}">${o}</svg>`;
 }
+// Vrai nom de personne (« Prénom Nom »), et non une fonction ou un numéro : seul un nom peut être écrit dans une signature
+const estNom = (g) => /^\p{Lu}[\p{Ll}-]+ \p{Lu}[\p{L}-]+$/u.test(String(g));
+// Paraphe : initiales d'une personne, trait de plume pour quelqu'un désigné par sa fonction
+const paraphe = (g, ecrire, coul) => (estNom(g) ? ecrire(String(g).split(/[ -]/).map((x) => x[0]).join('')) : `<span style="display:inline-block;width:15mm;vertical-align:middle">${signature(g, coul, 46)}</span>`);
+// Adresses et téléphones des tiers : jamais deux fois la même, ni celle d'une adresse déjà écrite dans les modèles de la société
+function coordonneesUniques(noms, graine, rues, dossier) {
+  const fs = require('fs'), path = require('path'), pris = new Set(), tels = new Set(), T = {}, p2 = (n) => String(n).padStart(2, '0');
+  const lire = (d) => { for (const f of fs.readdirSync(d, { withFileTypes: true })) { const q = path.join(d, f.name); if (f.isDirectory()) lire(q); else if (f.name.endsWith('.js')) for (const m of fs.readFileSync(q, 'utf8').matchAll(/\d+ [a-zà-ÿ]+ de Démonstration/g)) pris.add(m[0]); } }; lire(dossier);
+  for (const nom of new Set(noms)) { const r = rng(graine + nom), s = rng('coordonnees' + graine + nom); let a = `${r.int(2, 48)} ${r.un(rues)}`, b = `${p2(r.int(10, 99))} ${p2(r.int(10, 99))}`;
+    while (pris.has(a)) a = `${s.int(2, 98)} ${s.un(rues)}`; while (tels.has(b)) b = `${s.int(10, 99)} ${s.int(10, 99)}`; pris.add(a); tels.add(b); T[nom] = { adresse: a, tel: '+377 00 00 ' + b }; }
+  return T;
+}
 // Une personne garde toujours la même signature ; trois familles de tracé.
 function signature(g, coul = '#1b2f7a', w = 130) {
-  const r = rng('sig' + g), mots = String(g).split(' ');
+  const r = rng('sig' + g), mots = estNom(g) ? String(g).split(' ') : [];
   if (mots.length === 2 && hash(g) % 3 !== 0) { const f = r.un(['Caveat', 'Reenie Beanie', 'Nothing You Could Do']), t = hash(g) % 2 ? `${mots[0][0]}. ${mots[1]}` : mots[0], y = r.int(40, 47);
     return `<svg class="sig" viewBox="0 0 140 60" width="${w}"><g transform="rotate(${r.int(-9, -2)} 70 30)" fill="${coul}"><text x="6" y="34" font-family="${f}" font-size="${f[0] === 'N' ? 19 : 31}">${esc(t)}</text><path d="M${r.int(2, 22)} ${y} q${r.int(30, 60)} ${r.int(-14, 12)} ${r.int(84, 112)} -3 t-${r.int(20, 60)} 6" fill="none" stroke="${coul}" stroke-width="1.5" stroke-linecap="round"/></g></svg>`; }
   let x = 8, d = `M${x} ${r.int(26, 38)}`;
@@ -127,5 +139,5 @@ const BAL = '((?:\\s|<[^>]*>)*)', TOURNURES = [
   [`Administrateur délégué unique${BAL},\\s*(détient|préside)`, 'L’administrateur délégué$1 $2'], [`Administrateur sans délégation${BAL},\\s*(détient|préside)`, 'L’administrateur sans délégation$1 $2'],
   [`Second associé du cabinet${BAL},\\s*assure`, 'Le second associé du cabinet$1 assure'], [`, L’administrateur (délégué|sans)`, ', l’administrateur $1'],
 ].map(([a, b]) => [new RegExp(a, 'g'), b]);
-const tournures = (p) => TOURNURES.reduce((s, [a, b]) => s.replace(a, b), p);
-module.exports = { tournures, estOuvre, hash, rng, cent, esc, MOIS, p2, jour, plus, ouvre, iso, date, nombre, qte, iban, codeBarres, qr, signature, tampon, picto };
+const tournures = (p) => TOURNURES.reduce((s, [a, b]) => s.replace(a, b), p).replace(/([a-zà-ÿ])[ \u00a0]+((?:<\/[a-z]+>)*)([,.])(?=[ <])/g, '$1$2$3');
+module.exports = { paraphe, coordonneesUniques, tournures, estOuvre, hash, rng, cent, esc, MOIS, p2, jour, plus, ouvre, iso, date, nombre, qte, iban, codeBarres, qr, signature, tampon, picto };

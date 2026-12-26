@@ -21,8 +21,11 @@ if (part) choix = choix.filter((_, i) => i % part[1] === part[0] - 1);
 
 const polices = fs.readdirSync(path.join(ICI, 'polices')).filter((f) => f.endsWith('.woff2')).map((f) => { const [, fam, sub, w] = f.match(/^(.*?)-(latin-ext|latin)-(\d+)-/); const nom = { 'ibm-plex-sans': 'IBM Plex Sans', 'ibm-plex-mono': 'IBM Plex Mono', 'dm-sans': 'DM Sans', vt323: 'VT323' }[fam] || fam.split('-').map((x) => x[0].toUpperCase() + x.slice(1)).join(' ');
   return `@font-face{font-family:'${nom}';font-weight:${w};src:url('${pathToFileURL(path.join(ICI, 'polices', f))}') format('woff2');${sub === 'latin-ext' ? 'unicode-range:U+0100-02BA,U+1E00-1E9F,U+2C60-2C7F;' : ''}}`; }).join('\n');
+// Polices où le 0 se lit comme un O : leurs chiffres viennent d'une police voisine, partout sur la page
+const CHIFFRES = [['DM Sans', 'ibm-plex-sans'], ['Space Grotesk', 'ibm-plex-sans']].flatMap(([nom, src]) => fs.readdirSync(path.join(ICI, 'polices')).map((f) => [f, f.match(new RegExp(`^${src}-latin-(\\d+)-.*woff2$`))]).filter(([, m]) => m).map(([f, m]) => `@font-face{font-family:'${nom}';font-weight:${m[1]};src:url('${pathToFileURL(path.join(ICI, 'polices', f))}') format('woff2');unicode-range:U+30-39}`)).join('\n');
 const BASE = `${polices}
-*{box-sizing:border-box;-webkit-print-color-adjust:exact}html,body{margin:0;background:#fff}body{font:9.3pt/1.42 var(--x),'Work Sans',sans-serif;color:#1d1d1f}
+${CHIFFRES}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact}html,body{margin:0;background:#fff}body{font:9.3pt/1.42 var(--x),'Work Sans',sans-serif;color:#1d1d1f;font-feature-settings:'lnum'}
 .page{width:210mm;height:297mm;position:relative;overflow:hidden;display:flex;flex-direction:column;background:#fff;break-after:page}.page:last-child{break-after:auto}
 .spec{position:absolute;left:0;right:0;bottom:2.2mm;text-align:center;font:600 6.6pt 'Work Sans';color:#8a8a8a;z-index:9}.bulle .spec{color:#fff}
 table{border-spacing:0}.lignes{width:100%;border-collapse:collapse;table-layout:fixed;font-size:inherit}.lignes th{text-align:left;font-size:.88em;vertical-align:bottom}.lignes td{vertical-align:top;overflow-wrap:anywhere}.lignes small{display:block;font-size:.86em;opacity:.72}
@@ -76,17 +79,19 @@ const emetteurDe = (d, l) => { const c = d.champs || {}; if (d.em) return d.em.d
   return c.exportateur || c.prestataire || (/immatriculation|répertoire du commerce/i.test(l.typologie) ? 'Répertoire du Commerce et de l’Industrie' : /Accusé de dépôt TVA/.test(l.typologie) ? 'Direction des Services Fiscaux' : ''); };
 // « valeurs » ne garde que ce qu'un lecteur peut voir sur la page. Le reste (compte comptable, code interne, liste recomposée, montant plus précis que l'affichage) va dans « hors_document ».
 const MOIS = 'janvier février mars avril mai juin juillet août septembre octobre novembre décembre'.split(' '), EN = 'january february march april may june july august september october november december'.split(' '), serrer = (s) => String(s).toLowerCase().replace(/[\s\u00a0\u202f'’−-]/g, '').replace(/(\d)\.(?=\d{3}(\D|$))/g, '$1');
-function visible(v, z) {
-  if (typeof v === 'boolean' || v === null) return false; const s = String(v), dedans = (x) => z.includes(serrer(x)); if (/^-?\d{1,2}(\.0+)?$/.test(s)) return true; // trop court pour juger : gardé
+function visible(v, z, brut = z) {
+  if (typeof v === 'boolean' || v === null) return false; const s = String(v), dedans = (x) => z.includes(serrer(x)); if (/^-?\d{1,2}(\.0+)?$/.test(s)) return new RegExp(`(?<![\\d,.])0?${s.replace(/^-|\.0+$/g, '')}(?!\\d|[,.][1-9])`).test(brut); // nombre court : cherché seul, pas à l'intérieur d'un autre
   let m; if ((m = s.match(/^(\d{4})-(\d\d)-(\d\d)$/))) { const [, a, b, j] = m, n = +j === 1 ? '1er' : +j; return [`${j}/${b}`, `${j}.${b}`, `${n}${MOIS[b - 1]}`, `${j}${MOIS[b - 1]}`, `${+j}/${+b}`, `${j}${b}${a}`, `${a}${b}${j}`].some((x) => z.includes(serrer(x))) || [`${+j}${EN[b - 1]}${a}`, `${EN[b - 1]}${+j},${a}`].some((x) => z.includes(x)); }
   if ((m = s.match(/^(\d{4})-(\d\d)$/))) return [`${MOIS[m[2] - 1]}${m[1]}`, `${m[2]}/${m[1]}`, `${m[1]}${m[2]}`, MOIS[m[2] - 1]].some((x) => z.includes(serrer(x)));
   if (/^-?\d+(\.\d+)?$/.test(s)) { const [e, c = ''] = s.replace('-', '').split('.'); return [`${e},${c.padEnd(2, '0')}`, `${e}.${c.padEnd(2, '0')}`, ...(+c ? [] : [e]), ...(c[1] === '0' && +c ? [`${e},${c[0]}`] : []), `${(+e).toLocaleString('en-US')}.${c.padEnd(2, '0')}`].some(dedans); }
   return dedans(s); }
-function trier(r, texte) { const z = serrer(texte), ok = {}, non = {}; for (const [k, v] of Object.entries(r.valeurs ? JSON.parse(r.valeurs) : {})) (v === '' || visible(v, z) ? ok : non)[k] = v;
+function trier(r, texte) { const z = serrer(texte), ok = {}, non = {}; for (const [k, v] of Object.entries(r.valeurs ? JSON.parse(r.valeurs) : {})) (v === '' || visible(v, z, texte) ? ok : non)[k] = v;
   for (const k of Object.keys(non)) if (/^base_/.test(k)) { // la page montre la base exacte : c'est elle qu'on attend, pas l'arrondi
     const vus = new Set([...texte.matchAll(/(?<![\d,.])\d{1,3}(?:[\s\u00a0\u202f]?\d{3})*,\d\d(?!\d)/g)].map((m) => +m[0].replace(/[\s\u00a0\u202f]/g, '').replace(',', '.')).filter((x) => Math.round(x) === +non[k]));
     const calc = [...vus].filter((x) => serrer(texte).includes(serrer(`${x.toFixed(2).replace('.', ',')}×`))), seul = vus.size === 1 ? [...vus] : calc;
     if (seul.length === 1) { ok[k] = seul[0].toFixed(2); delete non[k]; } }
+  // Une colonne n'attend, elle aussi, que ce qui est écrit sur la page
+  for (const k of ['date', 'echeance', 'ht', 'tva', 'ttc', 'solde_final', 'iban', 'facture_liee', 'date_paiement', 'montant_paye']) if (r[k] && !visible(r[k], z, texte)) { non[k] = r[k]; r[k] = ''; }
   if (r.emetteur && !z.includes(serrer(r.emetteur))) { non.emetteur = r.emetteur; r.emetteur = ''; r.rci_emetteur = ''; }
   r.valeurs = Object.keys(ok).length ? JSON.stringify(ok) : ''; r.hors_document = Object.keys(non).length ? JSON.stringify(non) : ''; return r; }
 // IBAN, numéros et dates seuls dans leur case : jamais coupés sur deux lignes
@@ -101,6 +106,14 @@ const recoller = (refs) => { let n = 0; const T = [], W = document.createTreeWal
     const e = document.createElement('span'); if (rond) e.style.fontFamily = "'IBM Plex Sans'"; if (!coupe) { g.surroundContents(e); n++; continue; } e.style.cssText += ';' + 'white-space:nowrap;overflow-wrap:normal;word-break:normal;display:inline-block'; g.surroundContents(e); let b = e.parentElement; while (getComputedStyle(b).display === 'inline') b = b.parentElement;
     const cs = getComputedStyle(b), droite = b.getBoundingClientRect().right - parseFloat(cs.paddingRight), f = parseFloat(getComputedStyle(e).fontSize); let k = 1; while (k > 0.7 && e.getBoundingClientRect().right > droite + 0.5) { k -= 0.03; e.style.fontSize = f * k + 'px'; e.style.letterSpacing = '0'; } n++; }
   return n; };
+// Dans les phrases aussi : IBAN, RCI, références, montants, dates et téléphones restent d'un seul tenant
+const souder = () => { let n = 0; const T = [], W = document.createTreeWalker(document.body, 4); while (W.nextNode()) T.push(W.currentNode);
+  const V = /[A-Z]{2}00(?:[\s\u00a0]\d{3,4})+|\b\d{2}[\s\u00a0]S[\s\u00a0]\d{5}\b|\+377(?:[\s\u00a0]\d\d){4}|\b[A-Z]{1,5}[\d.]*(?:-[A-Z]{0,5}\d[\dA-Z]*)+\b|\b\d{1,2}[/.]\d\d[/.](?:\d{4}|\d\d)\b|(?<![\d,.])[-−]?\d{1,3}(?:[\s\u00a0\u202f.’']\d{3})*,\d\d(?:[\s\u00a0\u202f]€)?|(?<![\d,.])\d{1,3}(?:[\s\u00a0\u202f]\d{3})+(?:[\s\u00a0\u202f]€)?/g;
+  for (const t of T) { if (t.parentElement.closest('style,svg,pre,.spec') || /vertical/.test(getComputedStyle(t.parentElement).writingMode)) continue;
+    for (const m of [...t.data.matchAll(V)].reverse()) { const g = document.createRange(); g.setStart(t, m.index); g.setEnd(t, m.index + m[0].length); const R = [...g.getClientRects()].filter((q) => q.width > 1); if (R.length < 2 || Math.max(...R.map((q) => q.top)) - Math.min(...R.map((q) => q.top)) < 4) continue;
+      const e = document.createElement('span'); e.style.cssText = 'white-space:nowrap;overflow-wrap:normal;word-break:normal'; g.surroundContents(e); let b = e.parentElement; while (getComputedStyle(b).display === 'inline') b = b.parentElement;
+      const cs = getComputedStyle(b), droite = b.getBoundingClientRect().right - parseFloat(cs.paddingRight), f = parseFloat(getComputedStyle(e).fontSize); let k = 1; while (k > 0.7 && e.getBoundingClientRect().right > droite + 0.5) { k -= 0.03; e.style.fontSize = f * k + 'px'; e.style.letterSpacing = '0'; } n++; } }
+  return n; };
 const net = (s) => s.replace(/[\\/:*?"<>|]/g, '-').trim();
 const csv = (v) => { v = String(v ?? ''); return /[;"\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v; };
 (async () => {
@@ -110,7 +123,7 @@ const csv = (v) => { v = String(v ?? ''); return /[;"\n]/.test(v) ? `"${v.replac
     const d = M.construire(l); if (!d) { refus[l.typologie] = (refus[l.typologie] || 0) + 1; continue; }
     const { html, format, gabarit, nb } = dessiner(d); fs.writeFileSync(tmp, html);
     await pg.setViewportSize({ width: format[0], height: format[1] || 1123 }); await pg.goto(pathToFileURL(tmp).href); await pg.evaluate(() => document.fonts.ready);
-    const ch0 = d.chaine && d.chaine.no ? Object.values(d.chaine.no).filter((x) => typeof x === 'string') : [], colles = await pg.evaluate(recoller, [d.no, ...ch0].filter(Boolean).map(String)); if (colles) recolles.push(`${l.nom} [${gabarit}]`);
+    const ch0 = d.chaine && d.chaine.no ? Object.values(d.chaine.no).filter((x) => typeof x === 'string') : [], colles = await pg.evaluate(recoller, [d.no, ...ch0].filter(Boolean).map(String)) + await pg.evaluate(souder); if (colles) recolles.push(`${l.nom} [${gabarit}]`);
     // Trop de contenu : on retire le talon, puis on réduit l'échelle comme le ferait « ajuster à la page ».
     let deb = await pg.evaluate(mesurer);
     if (deb.some((q) => q[0] > 1 || q[3])) { await pg.evaluate(() => document.querySelectorAll('.talon').forEach((e) => e.remove())); deb = await pg.evaluate(mesurer); }
