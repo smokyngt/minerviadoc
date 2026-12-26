@@ -91,7 +91,7 @@ function trier(r, texte) { const z = serrer(texte), ok = {}, non = {}; for (cons
     const calc = [...vus].filter((x) => serrer(texte).includes(serrer(`${x.toFixed(2).replace('.', ',')}×`))), seul = vus.size === 1 ? [...vus] : calc;
     if (seul.length === 1) { ok[k] = seul[0].toFixed(2); delete non[k]; } }
   // Une colonne n'attend, elle aussi, que ce qui est écrit sur la page
-  for (const k of ['date', 'echeance', 'ht', 'tva', 'ttc', 'solde_final', 'iban', 'facture_liee', 'date_paiement', 'montant_paye']) if (r[k] && !visible(r[k], z, texte)) { non[k] = r[k]; r[k] = ''; }
+  for (const k of ['date', 'echeance', 'ht', 'tva', 'ttc', 'solde_final', 'iban', 'facture_liee', 'date_paiement', 'montant_paye']) if (r[k] && !(k === 'facture_liee' ? texte.replace(/\s/g, '').toLowerCase().includes(r[k].replace(/\s/g, '').toLowerCase()) : visible(r[k], z, texte))) { non[k] = r[k]; r[k] = ''; }
   if (r.emetteur && !z.includes(serrer(r.emetteur))) { non.emetteur = r.emetteur; r.emetteur = ''; r.rci_emetteur = ''; }
   r.valeurs = Object.keys(ok).length ? JSON.stringify(ok) : ''; r.hors_document = Object.keys(non).length ? JSON.stringify(non) : ''; return r; }
 // IBAN, numéros et dates seuls dans leur case : jamais coupés sur deux lignes

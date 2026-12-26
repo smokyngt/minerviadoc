@@ -73,7 +73,7 @@ Commencez par les six premiers : ils correspondent à la demande du cabinet (col
 
 Trois entreprises **fictives**, 7 695 fichiers, dans [`minervia/clients/`](../minervia/README.md) : `groupe-giraudi` (alimentaire), `siamp-cedap` (équipement sanitaire), `jb-pastor` (bâtiment).
 
-- Dans chaque dossier, `index.csv` donne les bonnes réponses : numéro, date, montants, facture liée. Il sert à vérifier une lecture, pas à la remplacer.
+- Dans chaque dossier, `index.csv` donne les bonnes réponses : numéro, date, montants. Les informations absentes de la page (souvent la facture liée ou le paiement) sont dans `hors_document` : ne les comptez pas comme des erreurs de lecture. Il sert à vérifier une lecture, pas à la remplacer.
 - La colonne `chaine` relie les pièces d'une même affaire. Exemple : `C003` réunit le devis, la commande, la livraison, la facture et l'avoir. `C` = client, `F` = fournisseur. Le même code existe dans chaque entreprise : filtrez toujours aussi par entreprise.
 - Une fiche ne liste que les documents rattachés directement au processus. Les autres pièces de l'affaire se trouvent avec `chaine`.
 
