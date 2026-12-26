@@ -14,7 +14,7 @@ let choix = lignes;
 if (opt('echantillon')) { const noms = JSON.parse(fs.readFileSync(path.join(DOS, 'echantillon.json'), 'utf8')); const inconnus = noms.filter((n) => !lignes.some((l) => l.nom === n)); if (inconnus.length) throw new Error('Noms absents du classeur : ' + inconnus.join(', ')); choix = lignes.filter((l) => noms.includes(l.nom)); }
 else if (opt('typologie')) choix = lignes.filter((l) => opt('typologie').split(',').includes(l.typologie)).filter((l, i, t) => !opt('max') || t.slice(0, i).filter((x) => x.typologie === l.typologie).length < +opt('max'));
 else if (opt('filtre')) choix = lignes.filter((l) => (l.dossier + '/' + l.tiers + '/' + l.nom).includes(opt('filtre')));
-else if (!opt('tout')) { console.log('Usage : node generer.js [--societe <dossier>] --echantillon | --filtre <texte> | --tout   [--part 1/4] [--controle] [--sortie <dossier>]'); process.exit(1); }
+else if (!opt('tout')) { console.log('Usage : node generer.js [--societe <dossier>] --echantillon | --filtre <texte> | --tout   [--part 1/4] [--controle | --reparer] [--sortie <dossier>]'); process.exit(1); }
 
 const part = opt('part') && opt('part').split('/').map(Number); // --part 1/4 : pour lancer plusieurs processus en parallèle
 if (part) choix = choix.filter((_, i) => i % part[1] === part[0] - 1);
@@ -71,15 +71,46 @@ const verifier = ([a, noms]) => { const N = (s) => String(s).toLowerCase().repla
 // Valeurs attendues d'un modèle libre : colonnes communes si elles existent, le reste dans « valeurs »
 const COMMUNS = ['numero', 'date', 'echeance', 'ht', 'tva', 'ttc', 'solde_final', 'iban', 'chaine', 'facture_liee', 'date_paiement', 'montant_paye'];
 const champsDe = (d) => { if (!d.champs) return {}; const v = (x) => x instanceof Date ? O.iso(x) : typeof x === 'number' && !Number.isInteger(x) ? x.toFixed(2) : x, o = {}, r = {}; for (const [k, x] of Object.entries(d.champs)) (COMMUNS.includes(k) ? o : r)[k] = COMMUNS.includes(k) && ['ht', 'tva', 'ttc', 'solde_final', 'montant_paye'].includes(k) ? (+x).toFixed(2) : v(x); if (Object.keys(r).length) o.valeurs = JSON.stringify(r); return o; };
+// Émetteur d'une pièce venue d'un tiers sans fiche société. Un nom absent de la page n'est jamais attendu.
+const emetteurDe = (d, l) => { const c = d.champs || {}; if (d.em) return d.em.denom; if (d.b) return C.BANQUES[d.b].nom; if (d.genre === 'frais' || !d.champs) return C.SOCIETE.denom;
+  return c.exportateur || c.prestataire || (/immatriculation|répertoire du commerce/i.test(l.typologie) ? 'Répertoire du Commerce et de l’Industrie' : /Accusé de dépôt TVA/.test(l.typologie) ? 'Direction des Services Fiscaux' : ''); };
+// « valeurs » ne garde que ce qu'un lecteur peut voir sur la page. Le reste (compte comptable, code interne, liste recomposée, montant plus précis que l'affichage) va dans « hors_document ».
+const MOIS = 'janvier février mars avril mai juin juillet août septembre octobre novembre décembre'.split(' '), EN = 'january february march april may june july august september october november december'.split(' '), serrer = (s) => String(s).toLowerCase().replace(/[\s\u00a0\u202f'’−-]/g, '').replace(/(\d)\.(?=\d{3}(\D|$))/g, '$1');
+function visible(v, z) {
+  if (typeof v === 'boolean' || v === null) return false; const s = String(v), dedans = (x) => z.includes(serrer(x)); if (/^-?\d{1,2}(\.0+)?$/.test(s)) return true; // trop court pour juger : gardé
+  let m; if ((m = s.match(/^(\d{4})-(\d\d)-(\d\d)$/))) { const [, a, b, j] = m, n = +j === 1 ? '1er' : +j; return [`${j}/${b}`, `${j}.${b}`, `${n}${MOIS[b - 1]}`, `${j}${MOIS[b - 1]}`, `${+j}/${+b}`, `${j}${b}${a}`, `${a}${b}${j}`].some((x) => z.includes(serrer(x))) || [`${+j}${EN[b - 1]}${a}`, `${EN[b - 1]}${+j},${a}`].some((x) => z.includes(x)); }
+  if ((m = s.match(/^(\d{4})-(\d\d)$/))) return [`${MOIS[m[2] - 1]}${m[1]}`, `${m[2]}/${m[1]}`, `${m[1]}${m[2]}`, MOIS[m[2] - 1]].some((x) => z.includes(serrer(x)));
+  if (/^-?\d+(\.\d+)?$/.test(s)) { const [e, c = ''] = s.replace('-', '').split('.'); return [`${e},${c.padEnd(2, '0')}`, `${e}.${c.padEnd(2, '0')}`, ...(+c ? [] : [e]), ...(c[1] === '0' && +c ? [`${e},${c[0]}`] : []), `${(+e).toLocaleString('en-US')}.${c.padEnd(2, '0')}`].some(dedans); }
+  return dedans(s); }
+function trier(r, texte) { const z = serrer(texte), ok = {}, non = {}; for (const [k, v] of Object.entries(r.valeurs ? JSON.parse(r.valeurs) : {})) (v === '' || visible(v, z) ? ok : non)[k] = v;
+  for (const k of Object.keys(non)) if (/^base_/.test(k)) { // la page montre la base exacte : c'est elle qu'on attend, pas l'arrondi
+    const vus = new Set([...texte.matchAll(/(?<![\d,.])\d{1,3}(?:[\s\u00a0\u202f]?\d{3})*,\d\d(?!\d)/g)].map((m) => +m[0].replace(/[\s\u00a0\u202f]/g, '').replace(',', '.')).filter((x) => Math.round(x) === +non[k]));
+    const calc = [...vus].filter((x) => serrer(texte).includes(serrer(`${x.toFixed(2).replace('.', ',')}×`))), seul = vus.size === 1 ? [...vus] : calc;
+    if (seul.length === 1) { ok[k] = seul[0].toFixed(2); delete non[k]; } }
+  if (r.emetteur && !z.includes(serrer(r.emetteur))) { non.emetteur = r.emetteur; r.emetteur = ''; r.rci_emetteur = ''; }
+  r.valeurs = Object.keys(ok).length ? JSON.stringify(ok) : ''; r.hors_document = Object.keys(non).length ? JSON.stringify(non) : ''; return r; }
+// IBAN, numéros et dates seuls dans leur case : jamais coupés sur deux lignes
+const recoller = (refs) => { let n = 0; const T = [], W = document.createTreeWalker(document.body, 4); while (W.nextNode()) T.push(W.currentNode);
+  const IB = /[A-Z]{2}00(?:[\s\u00a0]\d{4}){5}[\s\u00a0]\d{3}/, DT = /^(\d{1,2}|1er)[\s\u00a0][a-zéû]+\.?[\s\u00a0]\d{4}$/i;
+  for (const t of T) { const x = t.data, m = x.match(IB), v = x.trim(), cible = m ? m[0] : refs.includes(v) || DT.test(v) ? v : refs.find((q) => q.length > 6 && x.includes(q)) || null; if (!cible || t.parentElement.closest('style,svg,pre,.spec')) continue;
+    let bl = t.parentElement; while (getComputedStyle(bl).display === 'inline') bl = bl.parentElement;
+    const rond = m && /^["']?(DM Sans|Space Grotesk)/.test(getComputedStyle(t.parentElement).fontFamily); // polices où le 0 se lit comme un O
+    const phrase = getComputedStyle(bl).textAlign === 'justify' || bl.textContent.trim().length > 160;
+    const i = x.indexOf(cible), g = document.createRange(); g.setStart(t, i); g.setEnd(t, i + cible.length); const R = [...g.getClientRects()].filter((q) => q.width > 1); const coupe = !phrase && R.length > 1 && Math.max(...R.map((q) => q.top)) - Math.min(...R.map((q) => q.top)) >= 4; if (!coupe && !rond) continue;
+    if (/vertical/.test(getComputedStyle(t.parentElement).writingMode)) continue;
+    const e = document.createElement('span'); if (rond) e.style.fontFamily = "'IBM Plex Sans'"; if (!coupe) { g.surroundContents(e); n++; continue; } e.style.cssText += ';' + 'white-space:nowrap;overflow-wrap:normal;word-break:normal;display:inline-block'; g.surroundContents(e); let b = e.parentElement; while (getComputedStyle(b).display === 'inline') b = b.parentElement;
+    const cs = getComputedStyle(b), droite = b.getBoundingClientRect().right - parseFloat(cs.paddingRight), f = parseFloat(getComputedStyle(e).fontSize); let k = 1; while (k > 0.7 && e.getBoundingClientRect().right > droite + 0.5) { k -= 0.03; e.style.fontSize = f * k + 'px'; e.style.letterSpacing = '0'; } n++; }
+  return n; };
 const net = (s) => s.replace(/[\\/:*?"<>|]/g, '-').trim();
 const csv = (v) => { v = String(v ?? ''); return /[;"\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v; };
 (async () => {
   const nav = await chromium.launch(), pg = await nav.newPage({ deviceScaleFactor: 2 }), tmp = path.join(require('os').tmpdir(), `doc-${process.pid}.html`);
-  const index = [], refus = {}, soucis = [], manques = [], reduits = []; let n = 0;
+  const index = [], refus = {}, soucis = [], manques = [], reduits = [], recolles = []; let n = 0;
   for (const l of choix) {
     const d = M.construire(l); if (!d) { refus[l.typologie] = (refus[l.typologie] || 0) + 1; continue; }
     const { html, format, gabarit, nb } = dessiner(d); fs.writeFileSync(tmp, html);
     await pg.setViewportSize({ width: format[0], height: format[1] || 1123 }); await pg.goto(pathToFileURL(tmp).href); await pg.evaluate(() => document.fonts.ready);
+    const ch0 = d.chaine && d.chaine.no ? Object.values(d.chaine.no).filter((x) => typeof x === 'string') : [], colles = await pg.evaluate(recoller, [d.no, ...ch0].filter(Boolean).map(String)); if (colles) recolles.push(`${l.nom} [${gabarit}]`);
     // Trop de contenu : on retire le talon, puis on réduit l'échelle comme le ferait « ajuster à la page ».
     let deb = await pg.evaluate(mesurer);
     if (deb.some((q) => q[0] > 1 || q[3])) { await pg.evaluate(() => document.querySelectorAll('.talon').forEach((e) => e.remove())); deb = await pg.evaluate(mesurer); }
@@ -88,23 +119,26 @@ const csv = (v) => { v = String(v ?? ''); return /[;"\n]/.test(v) ? `"${v.replac
     deb.forEach((q, i) => { if (q[0] > 1 || q[1] > 1 || q[2] || q[3]) soucis.push(`${l.nom} p.${i + 1} [${gabarit}] bas ${q[0]} droite ${q[1]} cellules ${q[2]} pied ${!!q[3]}`); });
     const abs = await pg.evaluate(verifier, [mentionsDe(d).map((x) => (C.SOCIETE.tournures && x === 'Administrateur délégué unique' ? 'administrateur délégué' : x)), C.SOCIETE.interdits]); if (abs.length) manques.push(`${l.nom} [${gabarit}] ${abs.join(' | ')}`);
     if (opt('controle')) { n++; continue; }
+    const texte = await pg.evaluate(() => [...document.querySelectorAll('.page')].map((e) => e.innerText || e.textContent).join(' ') + ' ' + [...document.querySelectorAll('.page')].map((e) => e.textContent).join(' ')); // avant numérisation
+    const ecrire = !opt('reparer') || colles;
     const boite = await pg.evaluate(() => { const r = document.querySelector('.page').getBoundingClientRect(); return [Math.ceil(r.width), Math.ceil(r.height)]; });
     const r = O.rng('support' + l.nom), em = d.em && d.em.style, recu = d.em && d.em.code !== C.SOCIETE.code;
     let support = recu && em ? em.support || r.un(['pdf', 'pdf', 'scan', 'photo']) : 'pdf'; if (d.bl && recu) support = r.un(['scan', 'photo']); if (d.typ === 'Bon de réception' || d.typ === 'BDS') support = 'scan'; if (d.genre === 'frais') support = 'scan'; if (gabarit === 'ticket') support = 'photo'; if (d.genre === 'libre') support = d.support || 'pdf'; if (gabarit === 'carnet' && support === 'pdf') support = 'scan'; if (d.typ === 'Devis' && recu) support = 'pdf';
     const dos = path.join(SORTIE, net(l.dossier), l.dossier === 'Interne' ? '' : M.tiers(l.tiers).code + ' - ' + net(l.tiers), net(l.groupe)); fs.mkdirSync(dos, { recursive: true });
     const ext = support === 'photo' ? '.jpg' : '.pdf', f = path.join(dos, net(complet(l)) + ext);
-    if (support === 'pdf') await pg.pdf({ path: f, width: boite[0] + 'px', height: boite[1] + 'px', printBackground: true, pageRanges: nb === 1 ? '1' : '' });
+    if (!ecrire) ; else if (support === 'pdf') await pg.pdf({ path: f, width: boite[0] + 'px', height: boite[1] + 'px', printBackground: true, pageRanges: nb === 1 ? '1' : '' });
     else { const im = []; for (const e of await pg.$$('.page')) im.push((await e.screenshot()).toString('base64'));
       if (support === 'photo') { const p = photo(im[0], r, boite[0], boite[1]); await pg.setViewportSize({ width: p.W, height: p.H }); await pg.setContent(p.html); await pg.screenshot({ path: f, type: 'jpeg', quality: 78 }); }
       else { const o = []; await pg.setViewportSize({ width: boite[0], height: boite[1] }); for (const b of im) { await pg.setContent(scan(b, r, boite[0], boite[1])); o.push((await pg.screenshot({ type: 'jpeg', quality: 72 })).toString('base64')); }
         await pg.setContent(`<style>*{margin:0}img{display:block;width:${boite[0]}px;height:${boite[1]}px;break-after:page}img:last-child{break-after:auto}</style>` + o.map((b) => `<img src="data:image/jpeg;base64,${b}">`).join('')); await pg.pdf({ path: f, width: boite[0] + 'px', height: boite[1] + 'px', printBackground: true, pageRanges: `1-${o.length}` }); } }
     // Vérité terrain : ce qu'un lecteur automatique doit retrouver
     const t = d.tot || d.fr, c = d.chaine, visible = d.genre === 'commercial' && d.typ !== 'Relance de paiement';
-    index.push({ fichier: path.relative(SORTIE, f), dossier: l.dossier, tiers: l.tiers, typologie: C.NOMS[l.typologie] || l.typologie.replace(/^RIB/, C.NOMS.RIB), nom_classeur: l.nom, support: { pdf: 'PDF texte', scan: 'PDF scanné', photo: 'Photo JPG' }[support], gabarit, pages: nb, emetteur: d.em ? d.em.denom : d.b ? C.BANQUES[d.b].nom : C.SOCIETE.denom, rci_emetteur: d.b ? '' : d.em ? d.em.rci || '' : C.SOCIETE.rci, numero: d.no || (d.r ? `${d.r.mois}/2026` : ''), date: d.date ? O.iso(d.date) : '', echeance: d.ech ? O.iso(d.ech) : '',
-      ht: visible && t ? t.ht.toFixed(2) : d.fr ? t.ht.toFixed(2) : '', tva: visible && t ? t.mt.toFixed(2) : d.fr ? t.mt.toFixed(2) : '', ttc: d.genre === 'avis' ? c.regle.toFixed(2) : d.somme ? d.somme.toFixed(2) : t ? t.ttc.toFixed(2) : '', solde_final: d.r ? d.r.cloture.toFixed(2) : '', iban: d.iban || (d.r && d.r.iban) || (d.pay && d.pay.iban) || '', chaine: c ? c.num : '', facture_liee: c ? c.no.facture : '', date_paiement: c && c.d.paie.getUTCFullYear() === 2026 ? O.iso(c.d.paie) : '', montant_paye: c ? c.regle.toFixed(2) : '', valeurs: '', ...champsDe(d) });
+    index.push(trier({ fichier: path.relative(SORTIE, f), dossier: l.dossier, tiers: l.tiers, typologie: C.NOMS[l.typologie] || l.typologie.replace(/^RIB/, C.NOMS.RIB), nom_classeur: l.nom, support: { pdf: 'PDF texte', scan: 'PDF scanné', photo: 'Photo JPG' }[support], gabarit, pages: nb, emetteur: emetteurDe(d, l), rci_emetteur: d.b ? '' : d.em ? d.em.rci || '' : emetteurDe(d, l) === C.SOCIETE.denom ? C.SOCIETE.rci : '', numero: d.no || (d.r ? `${d.r.mois}/2026` : ''), date: d.date ? O.iso(d.date) : '', echeance: d.ech ? O.iso(d.ech) : '',
+      ht: visible && t ? t.ht.toFixed(2) : d.fr ? t.ht.toFixed(2) : '', tva: visible && t ? t.mt.toFixed(2) : d.fr ? t.mt.toFixed(2) : '', ttc: d.genre === 'avis' ? c.regle.toFixed(2) : d.somme ? d.somme.toFixed(2) : t ? t.ttc.toFixed(2) : '', solde_final: d.r ? d.r.cloture.toFixed(2) : '', iban: d.iban || (d.r && d.r.iban) || (d.pay && d.pay.iban) || '', chaine: c ? c.num : '', facture_liee: c ? c.no.facture : '', date_paiement: c && c.d.paie.getUTCFullYear() === 2026 ? O.iso(c.d.paie) : '', montant_paye: c ? c.regle.toFixed(2) : '', valeurs: '', ...champsDe(d) }, texte));
     if (++n % 50 === 0) console.log(n, 'documents');
   }
   await nav.close(); fs.rmSync(tmp, { force: true });
   if (index.length) fs.writeFileSync(path.join(SORTIE, part ? `index-${part[0]}.csv` : 'index.csv'), '\ufeff' + [Object.keys(index[0]).join(';'), ...index.map((x) => Object.values(x).map(csv).join(';'))].join('\n') + '\n');
+  if (recolles.length) console.log('Coupures évitées :', recolles.length, recolles.slice(0, 40).join(' ; '));
   console.log(`${n} documents ${opt('controle') ? 'contrôlés' : 'créés dans ' + SORTIE}`); console.log('Gabarits :', [...new Set(index.map((x) => x.gabarit))].length); if (Object.keys(refus).length) console.log('Typologies pas encore prises en charge :', refus); if (manques.length) console.log('Mentions manquantes :\n' + manques.join('\n')); else console.log('Mentions : aucune manquante'); if (reduits.length) console.log(`Pages réduites pour tenir : ${reduits.length}\n` + reduits.join('\n')); if (soucis.length) console.log('Débordements à corriger :\n' + soucis.join('\n'));
 })().catch((e) => { console.error(e); process.exit(1); });

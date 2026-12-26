@@ -54,7 +54,7 @@ Il y a un document pour chaque ligne du classeur `Prosperify-Preparation-Demo-co
 
 Dans chaque société, tous les chiffres viennent d'une seule comptabilité : le relevé, le rapprochement, la balance, la TVA, la paie et les comptes annuels concordent au centime. Chez SIAMP-CEDAP, les achats de matières, les ordres de fabrication, les lots et les stocks suivent aussi les ventes. Chez J.B. Pastor & Fils, s'y ajoutent les chantiers : équipes, heures, matériaux posés et réception. Chez Besins Healthcare, les lots, les essais internes et les dates de péremption suivent les ordres de fabrication ; les personnes sont désignées par leur fonction, et les tiers portent les noms du classeur. Chez Mercure International of Monaco, chaque article vendu a d'abord été acheté : le stock suit les bons de réception et de livraison. Chez Dietsmann Monte-Carlo, il n’y a pas de stock : les missions commencées et pas encore facturées sont évaluées à chaque fin de mois.
 
-Les noms de fichiers écrivent les types en toutes lettres (« Bon de commande » au lieu de « BDC »). La colonne `nom_classeur` de `index.csv` donne le nom d'origine.
+Les noms de fichiers écrivent les types en toutes lettres (« Bon de commande » au lieu de « BDC »). Dans `index.csv`, `valeurs` ne contient que ce qui se lit sur la page. `hors_document` contient les informations internes (compte comptable, code du tiers, listes recomposées) : elles ne doivent pas compter comme des erreurs de lecture. `emetteur` est le nom imprimé sur la page ; s'il n'y figure pas, la case est vide. La colonne `nom_classeur` de `index.csv` donne le nom d'origine.
 
 Les mentions obligatoires et leurs sources sont dans [MENTIONS.md](MENTIONS.md).
 
@@ -68,7 +68,7 @@ node generer.js --societe siamp-cedap --tout --controle
 ```
 
 Même commande, mêmes documents : le tirage aléatoire est fixé par le nom de chaque pièce.
-Sans `--societe`, la commande porte sur `groupe-giraudi`. `--controle` vérifie la mise en page et la présence des mentions, sans rien écrire. `--part` permet de lancer plusieurs processus à la fois.
+Sans `--societe`, la commande porte sur `groupe-giraudi`. `--controle` vérifie la mise en page et la présence des mentions, sans rien écrire. `--reparer` ne réécrit que les documents où un IBAN, un numéro ou une date était coupé ou ambigu, et refait l'index. `--part` permet de lancer plusieurs processus à la fois.
 
 ## Conventions
 
